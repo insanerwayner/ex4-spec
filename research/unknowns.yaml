@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "kind": "unknowns",
+  "provenance": {"source":"AEX4 FINDINGS, ROADMAP, STATUS, and sanitized research summaries","source_status":"known-unknown","as_of":"2026-12-18"},
+  "policy":"Unknown is not reserved. Proposed experiments are recorded only when they already existed in AEX4; none are authorized or performed here.",
+  "items":[
+    {"id":"U-ADDR-001","category":"unknown addresses","description":"Meaning of unidentified regions 40-43 and the attachment-related one-byte area","related_findings":["F-0019"],"existing_proposals":["Attachment review in AEX4; no new procedure here"]},
+    {"id":"U-BYTE-001","category":"unexplained bytes","description":"SYSTEM bytes 10 00 60 04 and 05 that changed between dumps","related_findings":["F-0008"],"existing_proposals":["A dedicated read-only SYSTEM investigation was recorded; no write"]},
+    {"id":"U-BIT-001","category":"unknown bit fields","description":"The semantic decomposition of the three routing-code bytes beyond the supported layout fit","related_findings":["F-0015"],"existing_proposals":["Existing routing-layout walk only; routing writes remain blocked"]},
+    {"id":"U-ENC-001","category":"unverified encodings","description":"Memory extent nibble versus seven-bit interpretation and general index behavior","related_findings":["F-0013","F-0014"],"existing_proposals":["Existing A1 extent experiment record; changed extent would require separate approval"]},
+    {"id":"U-ENUM-001","category":"incomplete enumerations","description":"Algorithm-dependent COMPRESSOR parameter lists and unverified parameter values","related_findings":["F-0012"],"existing_proposals":["Existing algorithm enumeration walk proposal"]},
+    {"id":"U-REL-001","category":"suspected parameter relationships","description":"Utility PLACE and CHAIN ordering rule, including shared placement and initialization","related_findings":["F-0005","F-0016","F-0018"],"existing_proposals":["Existing R3 candidate; use captured links and do not generalize"]},
+    {"id":"U-ALG-001","category":"algorithm-specific uncertainties","description":"General applicability of fields when a TYPE selector changes","related_findings":["F-0009","F-0012"],"existing_proposals":["Existing R6 algorithm walk and disabled-slot replacement study"]},
+    {"id":"U-CON-001","category":"conflicting interpretations","description":"Single-byte STRUCTURE selector versus three-byte divider/mixer code","related_findings":["F-0001","F-0015"],"existing_proposals":["Preserve both source label and corrected evidence; no silent merge"]},
+    {"id":"U-WRITE-001","category":"unverified write behavior","description":"Stored-memory, SYSTEM, routing, GEAR SUITE, attachment, and bulk-load writes","related_findings":["F-0008","F-0015","F-0019"],"existing_proposals":["AEX4 maintains separate gates; none are authorized by this repository"]},
+    {"id":"U-FW-001","category":"unknown firmware differences","description":"Firmware versions are generally unrecorded and no difference matrix exists","related_findings":["F-0014","F-0015","F-0020"],"existing_proposals":[]},
+    {"id":"U-ROUTE-001","category":"unresolved routing behavior","description":"General CHAIN order, node 8, utility identity in all positions, and audio behavior","related_findings":["F-0003","F-0016","F-0018"],"existing_proposals":["Existing R3 and routing-layout-walk records; no new experiment"]},
+    {"id":"U-PROTO-001","category":"protocol research questions","description":"Late traffic, exact timing bounds, and bulk-load recovery semantics","related_findings":["F-0019"],"existing_proposals":["Existing timing and synchronization records; this baseline conducts no timing work"]},
+    {"id":"U-MIDI-001","category":"MEMORY MIDI","description":"When Bank Select is transmitted without PC/CC and what PC OFF means; sets 2-4 behavior","related_findings":["F-0007"],"existing_proposals":["Existing U006 observation and U003 comparison; no new listening"]},
+    {"id":"U-GEAR-001","category":"GEAR SUITE","description":"Region 40-43 entry structure, identities, links, favorite state, browse/recall/save semantics","related_findings":[],"existing_proposals":["Existing A6 offline investigation proposal; no transmissions"]},
+    {"id":"U-PERSIST-001","category":"persistence","description":"Whether any mapped field other than recorded TEMP cases can be safely persisted and recovered","related_findings":["F-0010","F-0011"],"existing_proposals":["Existing deployment gates and recovery plan"]}
+  ]
+}

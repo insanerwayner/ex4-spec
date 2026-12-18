@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "kind": "gear-suite",
+  "provenance": {
+    "source": "AEX4 roadmap and protocol records",
+    "source_status": "known-unknown"
+  },
+  "source_status": "unknown",
+  "known": "The two larger private captures contained 100 records in regions 40-43, split into adjacent 240-byte frames; the purpose remains unknown",
+  "excluded": "No records, private captures, names, or proprietary editor resources are included",
+  "blocked_questions": [
+    "entry boundaries",
+    "identifiers and names",
+    "favorite flags",
+    "slot links",
+    "browse versus recall versus save/update semantics"
+  ],
+  "write_policy": "No GEAR SUITE transmissions or changes are authorized"
+}

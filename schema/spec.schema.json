@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/spec.schema.json",
+  "title": "BOSS EX-4 specification module",
+  "type": "object",
+  "required": ["schema_version", "kind", "provenance"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"type": "string", "minLength": 1},
+    "provenance": {
+      "type": "object",
+      "required": ["source", "source_status"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "source_status": {"type": "string", "minLength": 1},
+        "as_of": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

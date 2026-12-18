@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "kind": "encodings",
+  "provenance": {
+    "source": "AEX4 mapping codecs and protocol implementation",
+    "source_status": "documented"
+  },
+  "address": {
+    "name": "base128",
+    "width_bytes": 4,
+    "digit_range": "0x00-0x7F",
+    "carry": "base-128 carry, not ordinary hexadecimal integer arithmetic"
+  },
+  "field_encodings": {
+    "u8": "one 7-bit byte; meaning is field-specific",
+    "nib2": "two 4-bit nibbles, most-significant nibble first, carried in two 7-bit bytes",
+    "nib3": "three 4-bit nibbles, most-significant nibble first",
+    "nib4": "four 4-bit nibbles, most-significant nibble first",
+    "ascii_padded": "printable ASCII padded with spaces to fixed width",
+    "index": "zero-based or field-specific index into an explicitly named enumeration"
+  },
+  "evidence_rule": "Existence, meaning, encoding, display correlation, boundaries, temporary write, restoration, persistent write, and audio behavior are tracked independently",
+  "unknown_rule": "Unknown bytes and fields remain unknown; they are not called reserved without evidence"
+}

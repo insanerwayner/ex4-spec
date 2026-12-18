@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.0",
+  "kind": "memory",
+  "provenance": {
+    "source": "AEX4 local mapping and AEX4 sparse layout",
+    "source_status": "upstream-derived"
+  },
+  "memory": {
+    "base_U001": "30 04 00 00",
+    "stride": "+4 on address byte 2 (7-bit carry); U128 = 34 00 00 00",
+    "size_bytes": 1731,
+    "source_status": "confirmed",
+    "fields": {
+      "name": {
+        "offset": "00 00 00",
+        "length": 16,
+        "encoding": "ascii, rechts aangevuld met spaties",
+        "source_status": "confirmed"
+      },
+      "MASTER MEM LEVEL": {
+        "offset": "02 00 04",
+        "encoding": "nib2",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 1,
+          "max": 200,
+          "add": 0,
+          "nibbles": 2
+        }
+      },
+      "MASTER BPM": {
+        "offset": "02 00 06",
+        "encoding": "nib2",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 40,
+          "max": 250,
+          "add": 0,
+          "nibbles": 2
+        }
+      },
+      "MASTER KEY": {
+        "offset": "02 00 08",
+        "encoding": "u8, chromatisch",
+        "values": [
+          "C (Am)",
+          "C# (A#m)",
+          "D (Bm)",
+          "Eb (Cm)",
+          "E (C#m)",
+          "F (Dm)",
+          "F# (D#m)",
+          "G (Em)",
+          "Ab (Fm)",
+          "A (F#m)",
+          "Bb (Gm)",
+          "B (G#m)"
+        ],
+        "source_status": "assumed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "MASTER CARRYOVER": {
+        "offset": "02 00 09",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "MASTER TEMPO HOLD": {
+        "offset": "02 00 0a",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "MASTER SEAM LEVEL": {
+        "offset": "02 00 0b",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "MASTER ALL BYPASS": {
+        "offset": "02 00 0c",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "assumed"
+      },
+      "FV PLACE": {
+        "offset": "02 00 03",
+        "encoding": "u8, index",
+        "values": [
+          "INPUT",
+          "FX1",
+          "FX2",
+          "FX3",
+          "FX4",
+          "SEND/RETURN",
+          "DIV(A)",
+          "DIV(B)",
+          "MIX",
+          "OUTPUT"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "FV POSITION": {
+        "offset": "01 20 00",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "FV MIN": {
+        "offset": "01 20 01",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "FV MAX": {
+        "offset": "01 20 02",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "FV CURVE": {
+        "offset": "01 20 03",
+        "encoding": "u8, index",
+        "values": [
+          "SLOW1",
+          "SLOW2",
+          "NORMAL",
+          "FAST"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "NS1 SW": {
+        "offset": "01 30 00",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "NS1 THRESHOLD": {
+        "offset": "01 30 01",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "NS1 RELEASE": {
+        "offset": "01 30 02",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "NS1 DETECT": {
+        "offset": "01 30 03",
+        "encoding": "u8, index",
+        "values": [
+          "INPUT",
+          "NS INPUT"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "CHAIN": {
+        "offset": "00 10 00",
+        "encoding": "16 bytes: linked list; byte i = ID of the block that follows block i. 12-15 point to themselves (unused).",
+        "source_status": "assumed",
+        "ids_vermoed": {
+          "0": "INPUT/OUTPUT (start and end of the chain)",
+          "1": "FX1",
+          "2": "FX2",
+          "3": "FX3",
+          "4": "FX4",
+          "5": "NS1",
+          "6": "NS2",
+          "7": "FV",
+          "8": "S/R"
+        }
+      },
+      "S/R SW": {
+        "offset": "01 70 00",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "S/R MODE": {
+        "offset": "01 70 01",
+        "encoding": "u8, index",
+        "values": [
+          "NORMAL",
+          "DIRECT MIX"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "S/R SEND LEVEL": {
+        "offset": "01 70 02",
+        "encoding": "nib2",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 200,
+          "add": 0,
+          "nibbles": 2
+        }
+      },
+      "S/R RETURN LEVEL": {
+        "offset": "01 70 04",
+        "encoding": "nib2",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 200,
+          "add": 0,
+          "nibbles": 2
+        }
+      },
+      "S/R ADJUST": {
+        "offset": "01 70 06",
+        "encoding": "u8, 0 = OFF, 1-101 = 0-100",
+        "values": [
+          "OFF",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89",
+          "90",
+          "91",
+          "92",
+          "93",
+          "94",
+          "95",
+          "96",
+          "97",
+          "98",
+          "99",
+          "100"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "S/R INVERT": {
+        "offset": "01 70 07",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "01 50 00": {
+        "offset": "01 50 00",
+        "encoding": "u8",
+        "source_status": "unknown"
+      },
+      "NS1 PLACE": {
+        "offset": "02 00 01",
+        "encoding": "u8, index (same list as FV PLACE)",
+        "values": [
+          "INPUT",
+          "FX1",
+          "FX2",
+          "FX3",
+          "FX4",
+          "SEND/RETURN",
+          "DIV(A)",
+          "DIV(B)",
+          "MIX",
+          "OUTPUT"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "STRUCTURE": {
+        "offset": "02 00 00",
+        "encoding": "u8, index",
+        "values": [
+          "SERIAL1",
+          "SERIAL2",
+          "PARALLEL1",
+          "PARALLEL2",
+          "PARALLEL3"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "NS2 PLACE": {
+        "offset": "02 00 02",
+        "encoding": "u8, index",
+        "values": [
+          "INPUT",
+          "FX1",
+          "FX2",
+          "FX3",
+          "FX4",
+          "SEND/RETURN",
+          "DIV(A)",
+          "DIV(B)",
+          "MIX",
+          "OUTPUT"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "NS2 SW": {
+        "offset": "01 40 00",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "NS2 THRESHOLD": {
+        "offset": "01 40 01",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "NS2 RELEASE": {
+        "offset": "01 40 02",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "NS2 DETECT": {
+        "offset": "01 40 03",
+        "encoding": "u8, index",
+        "values": [
+          "INPUT",
+          "NS INPUT"
+        ],
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "MIXER MODE": {
+        "offset": "01 60 00",
+        "encoding": "u8, index",
+        "values": [
+          "STEREO",
+          "PAN L/R"
+        ],
+        "source_status": "assumed",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "MIXER A LEVEL": {
+        "offset": "01 60 01",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "MIXER B LEVEL": {
+        "offset": "01 60 02",
+        "encoding": "u8",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "MIXER A/B BALANCE": {
+        "offset": "01 60 03",
+        "encoding": "u8 0-100; shown as A:B = (100-value):value",
+        "source_status": "assumed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        }
+      },
+      "MIXER SPREAD": {
+        "offset": "01 60 04",
+        "encoding": "nib2, 0-200; 100 = 0:0 (midden)",
+        "source_status": "assumed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 200,
+          "add": 0,
+          "nibbles": 2
+        }
+      }
+    },
+    "fx_blocks": {
+      "_doc": "FX1-FX4. 'header' = [ON/OFF, TYPE]; 'params' = parameter block of 355 bytes (split over 243 + 112 data bytes).",
+      "FX1": {
+        "header": "00 20 00",
+        "params": "00 30 00"
+      },
+      "FX2": {
+        "header": "00 40 00",
+        "params": "00 50 00"
+      },
+      "FX3": {
+        "header": "00 60 00",
+        "params": "00 70 00"
+      },
+      "FX4": {
+        "header": "01 00 00",
+        "params": "01 10 00"
+      },
+      "source_status": "confirmed",
+      "header_fields": {
+        "on_off": {
+          "index": 0,
+          "range": [
+            0,
+            1
+          ],
+          "values": {
+            "0": "OFF",
+            "1": "ON"
+          },
+          "source_status": "confirmed"
+        },
+        "type": {
+          "index": 1,
+          "encoding": "typecode, zie fx_types",
+          "source_status": "confirmed"
+        }
+      },
+      "_params_note": "Changing the type only changes the TYPE byte; the parameter block keeps the settings of all types (confirmed)."
+    }
+  }
+}

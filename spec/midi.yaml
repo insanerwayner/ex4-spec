@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "kind": "memory-midi",
+  "provenance": {
+    "source": "AEX4 local mapping and MEMORY MIDI listening records",
+    "source_status": "upstream-derived"
+  },
+  "memory_midi": {
+    "_doc": "MEMORY MIDI 1-4 at 02 10 00, 13 bytes per set (set n at +13·(n-1), assumed for 2-4)",
+    "fields": {
+      "CH": {
+        "offset": 0,
+        "encoding": "u8, 0 = OFF, 1-16 = CH1-CH16",
+        "source_status": "confirmed",
+        "values": [
+          "OFF",
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "CH5",
+          "CH6",
+          "CH7",
+          "CH8",
+          "CH9",
+          "CH10",
+          "CH11",
+          "CH12",
+          "CH13",
+          "CH14",
+          "CH15",
+          "CH16"
+        ],
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "BANK MSB": {
+        "offset": 1,
+        "encoding": "nib2, 0 = OFF, otherwise = display",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 1,
+          "max": 127,
+          "add": 0,
+          "nibbles": 2,
+          "off": 0
+        }
+      },
+      "BANK LSB": {
+        "offset": 3,
+        "encoding": "nib2, 0 = OFF, otherwise = display",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 1,
+          "max": 127,
+          "add": 0,
+          "nibbles": 2,
+          "off": 0
+        }
+      },
+      "PC#": {
+        "offset": 5,
+        "encoding": "nib2, 0 = OFF, otherwise = display (1-128)",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 1,
+          "max": 128,
+          "add": 0,
+          "nibbles": 2,
+          "off": 0
+        }
+      },
+      "CC1#": {
+        "offset": 7,
+        "encoding": "nib2, 0 = OFF, anders = CC + 1",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 127,
+          "add": 1,
+          "nibbles": 2,
+          "off": 0
+        }
+      },
+      "CC1 VALUE": {
+        "offset": 9,
+        "encoding": "u8 0-127",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 127,
+          "add": 0
+        }
+      },
+      "CC2#": {
+        "offset": 10,
+        "encoding": "nib2, 0 = OFF, anders = CC + 1",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 127,
+          "add": 1,
+          "nibbles": 2,
+          "off": 0
+        }
+      },
+      "CC2 VALUE": {
+        "offset": 12,
+        "encoding": "u8 0-127",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 127,
+          "add": 0
+        }
+      }
+    }
+  }
+}

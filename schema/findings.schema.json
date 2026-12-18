@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/findings.schema.json",
+  "title": "BOSS EX-4 finding index",
+  "type": "object",
+  "required": ["schema_version", "kind", "provenance", "findings"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"const": "findings"},
+    "provenance": {"type": "object"},
+    "classification_vocabulary": {"type": "array", "items": {"type": "string"}},
+    "verification_axes": {"type": "array", "items": {"type": "string"}},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "classification", "attribution", "method", "scope", "limitations", "verification"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^F-[0-9]{4}$"},
+          "title": {"type": "string"},
+          "classification": {"type": "string"},
+          "verification": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

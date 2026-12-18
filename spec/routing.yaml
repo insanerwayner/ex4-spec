@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "kind": "routing",
+  "provenance": {
+    "source": "AEX4 independent findings F-0015 through F-0018 and routing evidence record",
+    "source_status": "observed; supported but not fully verified"
+  },
+  "write_policy": {
+    "routing_writes": "blocked",
+    "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied"
+  },
+  "layout_code": {
+    "offsets": [
+      "02 00 00",
+      "01 50 03",
+      "01 60 00"
+    ],
+    "upstream_labels": [
+      "STRUCTURE",
+      "unmapped",
+      "MIXER MODE"
+    ],
+    "observed_codes": {
+      "SERIAL1": [
+        "0",
+        "0",
+        "0"
+      ],
+      "SERIAL2": [
+        "1",
+        "1",
+        "1"
+      ],
+      "PARALLEL1": [
+        "1",
+        "0",
+        "0"
+      ],
+      "PARALLEL2": [
+        "1",
+        "0",
+        "1"
+      ],
+      "PARALLEL3": [
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    "interpretation": "The three-byte code fits divider/mixer properties described in the recorded BOSS Parameter Guide reading; it was not audibly or electrically verified",
+    "scope": "One temporary preset, one unrecorded firmware, with offline corpus correlations",
+    "source_status": "supported",
+    "related_findings": [
+      "F-0001",
+      "F-0002",
+      "F-0004",
+      "F-0015"
+    ]
+  },
+  "chain": {
+    "offset": "00 10 00",
+    "length": 16,
+    "reading": "successor list: byte i is the node that follows node i; 0C-0F point to themselves",
+    "nodes": {
+      "0": "IN/OUT",
+      "1": "FX1",
+      "2": "FX2",
+      "3": "FX3",
+      "4": "FX4",
+      "5": "NS1",
+      "6": "NS2",
+      "7": "FV",
+      "8": "S/R",
+      "9": "DIV",
+      "10": "BRANCH-BOUNDARY",
+      "11": "MIX"
+    },
+    "source_status": "observed on U005; node 8 and general placement rules remain uncertain",
+    "related_findings": [
+      "F-0003",
+      "F-0016",
+      "F-0017",
+      "F-0018"
+    ]
+  },
+  "utilities": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved"
+}

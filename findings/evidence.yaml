@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "kind": "evidence-overlay",
+  "provenance": {"source":"Existing AEX4 findings F-0001 through F-0020; field join is a sanitized consolidation","source_status":"independently documented","as_of":"2026-12-18"},
+  "entries": [
+    {"field":"memory.name","evidence":"replicated","verified":true,"temporary_write":true,"persistent_write":false,"finding":"F-0010","scope":"TEMP name transaction"},
+    {"field":"memory.master_bpm","evidence":"replicated","verified":true,"temporary_write":true,"persistent_write":false,"finding":"F-0010","scope":"TEMP BPM transaction"},
+    {"field":"memory.fx2_enabled","evidence":"replicated","verified":true,"temporary_write":true,"persistent_write":false,"finding":"F-0011","scope":"TEMP FX2 TREMOLO switch"},
+    {"field":"memory.fx3.plate_level","evidence":"replicated","verified":true,"temporary_write":true,"persistent_write":false,"finding":"F-0011","scope":"TEMP FX3 PLATE level"},
+    {"field":"memory.fx1.type","evidence":"replicated","verified":true,"temporary_write":true,"persistent_write":false,"finding":"F-0009","scope":"TEMP disabled FX1 PAN/DELAY"},
+    {"field":"system.memory_extent_min","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0014","scope":"one read/display correlation"},
+    {"field":"system.memory_extent_max","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0014","scope":"one read/display correlation"},
+    {"field":"routing.structure_code","evidence":"replicated","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0015","scope":"five displayed layouts; routing writes blocked"},
+    {"field":"routing.divider_code","evidence":"replicated","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0015","scope":"five displayed layouts; routing writes blocked"},
+    {"field":"routing.mixer_code","evidence":"replicated","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0015","scope":"five displayed layouts; routing writes blocked"},
+    {"field":"memory.chain","evidence":"inferred","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0016","scope":"observed on-screen arrangements"},
+    {"field":"memory.ns1_place","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0018","scope":"U005 SERIAL2 placement walk"},
+    {"field":"memory.ns2_place","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0018","scope":"U005 SERIAL2 placement walk"},
+    {"field":"memory.fv_place","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0018","scope":"U005 SERIAL2 placement walk"},
+    {"field":"memory.ns1_enabled","evidence":"observed","verified":false,"temporary_write":false,"persistent_write":false,"finding":"F-0018","scope":"placement walk sample"},
+    {"field":"effects.PAN.RATE","evidence":"observed","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0020","scope":"display-correlated raw values"},
+    {"field":"effects.TREMOLO.RATE","evidence":"observed","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0020","scope":"display-correlated endpoints and subdivisions"},
+    {"field":"effects.CHORUS.RATE","evidence":"observed","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0020","scope":"display-correlated raw values"},
+    {"field":"effects.VIBRATO.RATE","evidence":"observed","verified":true,"temporary_write":false,"persistent_write":false,"finding":"F-0020","scope":"display-correlated raw values"}
+  ]
+}

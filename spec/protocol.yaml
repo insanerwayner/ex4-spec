@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "kind": "protocol",
+  "provenance": {
+    "source": "AEX4 docs/PROTOCOL.md and protocol implementation",
+    "source_status": "documented"
+  },
+  "framing": {
+    "sysex_start": "F0",
+    "manufacturer": "41",
+    "device_id": "7-bit; default 10",
+    "model_id": "01 06 14",
+    "commands": {
+      "RQ1": "11",
+      "DT1": "12"
+    },
+    "terminator": "F7",
+    "interior_bytes": "7-bit only"
+  },
+  "rq1": {
+    "body": "four 7-bit address bytes followed by four 7-bit length bytes",
+    "echo": "An RQ1 echo is not DT1 readback"
+  },
+  "dt1": {
+    "body": "four address bytes followed by 7-bit payload",
+    "readback": "Match command, device, model, address, payload length and checksum"
+  },
+  "checksum": {
+    "formula": "(-sum(address_and_data_body)) & 0x7f",
+    "equivalent": "(sum(body) + checksum) mod 128 == 0"
+  },
+  "transport": {
+    "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
+    "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity",
+    "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent"
+  },
+  "bulk": {
+    "observed": "Native bulk capture records are documented in AEX4; payloads and private captures are excluded",
+    "caution": "Do not replay a bulk dump automatically"
+  }
+}

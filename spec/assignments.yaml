@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "kind": "assignments",
+  "provenance": {
+    "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+    "source_status": "upstream-derived"
+  },
+  "assignments": {
+    "_doc": "ASSIGN 1-8: 22 bytes each at 02 20, 02 30, 02 40, 02 50, 02 60, 02 70, 03 00, 03 10",
+    "fields": {
+      "SW": {
+        "offset": 0,
+        "encoding": "u8 0/1",
+        "source_status": "assumed",
+        "ui": {
+          "kind": "bool"
+        }
+      },
+      "PREF?": {
+        "offset": 5,
+        "encoding": "u8",
+        "source_status": "assumed"
+      },
+      "SOURCE": {
+        "offset": 3,
+        "encoding": "u8, index: PDL1 0 … WAVE PEDAL 6, then CC#1-31, CC#64-95 (order of the parameter guide)",
+        "source_status": "assumed",
+        "values": [
+          "PDL1",
+          "PDL2",
+          "CTL1(3)",
+          "CTL2(4)",
+          "EXP",
+          "INT PEDAL",
+          "WAVE PEDAL",
+          "CC#1",
+          "CC#2",
+          "CC#3",
+          "CC#4",
+          "CC#5",
+          "CC#6",
+          "CC#7",
+          "CC#8",
+          "CC#9",
+          "CC#10",
+          "CC#11",
+          "CC#12",
+          "CC#13",
+          "CC#14",
+          "CC#15",
+          "CC#16",
+          "CC#17",
+          "CC#18",
+          "CC#19",
+          "CC#20",
+          "CC#21",
+          "CC#22",
+          "CC#23",
+          "CC#24",
+          "CC#25",
+          "CC#26",
+          "CC#27",
+          "CC#28",
+          "CC#29",
+          "CC#30",
+          "CC#31",
+          "CC#64",
+          "CC#65",
+          "CC#66",
+          "CC#67",
+          "CC#68",
+          "CC#69",
+          "CC#70",
+          "CC#71",
+          "CC#72",
+          "CC#73",
+          "CC#74",
+          "CC#75",
+          "CC#76",
+          "CC#77",
+          "CC#78",
+          "CC#79",
+          "CC#80",
+          "CC#81",
+          "CC#82",
+          "CC#83",
+          "CC#84",
+          "CC#85",
+          "CC#86",
+          "CC#87",
+          "CC#88",
+          "CC#89",
+          "CC#90",
+          "CC#91",
+          "CC#92",
+          "CC#93",
+          "CC#94",
+          "CC#95"
+        ],
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "ASSIGN MODE": {
+        "offset": 4,
+        "encoding": "u8: PRESET 0, MANUAL 1",
+        "source_status": "confirmed",
+        "values": [
+          "PRESET",
+          "MANUAL"
+        ],
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "PRESET": {
+        "offset": 2,
+        "encoding": "u8, index in the preset list of the parameter guide (ALL BYPASS 0 … FX4 PEDALBEND 25)",
+        "source_status": "confirmed",
+        "values": [
+          "ALL BYPASS",
+          "MEMORY É",
+          "MEMORY Ç",
+          "MEMORY/MANUAL",
+          "TAP TEMPO",
+          "FX1 OFF/ON",
+          "FX2 OFF/ON",
+          "FX3 OFF/ON",
+          "FX4 OFF/ON",
+          "SND/RTN OFF/ON",
+          "FX1 TRIGGER",
+          "FX2 TRIGGER",
+          "FX3 TRIGGER",
+          "FX4 TRIGGER",
+          "NS1 OFF/ON",
+          "NS2 OFF/ON",
+          "MIX AB BALANCE",
+          "FV PDL POSITION",
+          "FX1 WAH",
+          "FX2 WAH",
+          "FX3 WAH",
+          "FX4 WAH",
+          "FX1 PEDALBEND",
+          "FX2 PEDALBEND",
+          "FX3 PEDALBEND",
+          "FX4 PEDALBEND"
+        ],
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "MODE": {
+        "offset": 1,
+        "encoding": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
+        "source_status": "confirmed",
+        "values": [
+          "TOGGLE",
+          "MOMENT"
+        ],
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "TARGET": {
+        "offset": 6,
+        "length": 3,
+        "encoding": "nib3 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX)",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "readonly",
+          "nibbles": 3
+        }
+      },
+      "MIN": {
+        "offset": 9,
+        "length": 4,
+        "encoding": "nib4",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "readonly",
+          "nibbles": 4
+        }
+      },
+      "MAX": {
+        "offset": 13,
+        "length": 4,
+        "encoding": "nib4",
+        "source_status": "confirmed",
+        "ui": {
+          "kind": "readonly",
+          "nibbles": 4
+        }
+      },
+      "17-21": {
+        "offset": 17,
+        "length": 5,
+        "source_status": "unknown"
+      }
+    }
+  }
+}
