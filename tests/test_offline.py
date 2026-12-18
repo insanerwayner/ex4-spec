@@ -65,7 +65,25 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(self.modules["effects"]["fx_params"]["_documentation"]["DELAY"]["only_for"], "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows")
         normalized = next(row for row in normalized_definitions(self.modules) if row["id"] == "system:SYSTEM-ASSIGN 1-8")
         self.assertEqual(normalized["address"]["offset"]["representation"], "repeated-base128")
-        self.assertEqual(normalized["address"]["offset"]["count"], 8)
+        repeated = normalized["address"]["offset"]
+        self.assertEqual(repeated["count"], 8)
+        self.assertEqual(repeated["stride"], "00 10 00")
+        self.assertEqual(repeated["addressing"], "base128")
+        self.assertEqual(repeated["calculated_end"], repeated["end"])
+        self.assertEqual(repeated["calculated_end_numeric"], repeated["end_numeric"])
+
+    def test_repeated_offset_validation_rejects_wrong_count_or_end(self):
+        schema = load_data(ROOT / "schema" / "spec.schema.json")
+        bad = copy.deepcopy(self.modules["system"])
+        bad["area"]["fields"]["SYSTEM-ASSIGN 1-8"]["offset"]["count"] = 7
+        errors = []
+        validate_definitions({"system": bad}, errors)
+        self.assertTrue(any("end does not equal" in error for error in errors))
+        errors = []
+        bad["area"]["fields"]["SYSTEM-ASSIGN 1-8"]["offset"]["count"] = 8
+        bad["area"]["fields"]["SYSTEM-ASSIGN 1-8"]["offset"]["stride"] = "00 11 00"
+        validate_definitions({"system": bad}, errors)
+        self.assertTrue(any("end does not equal" in error for error in errors))
 
     def test_full_schema_rejects_the_two_original_malformed_definitions(self):
         schema = load_data(ROOT / "schema" / "spec.schema.json")

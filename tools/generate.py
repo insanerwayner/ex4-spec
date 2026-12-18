@@ -25,6 +25,26 @@ def export_mapping(modules):
     return {
         "schema_version": "2.0",
         "kind": "developer-mapping",
+        "artifact_version": 1,
+        "revision": "s3",
+        "metadata": {
+            "addressing_convention": {
+                "encoding": "base-128",
+                "digits": "quoted hexadecimal 7-bit digits, most-significant first",
+                "relative_offsets": "numeric offsets are added with base-128 carry and re-encoded; they are not hexadecimal byte offsets",
+                "repeated_offsets": "start + stride * (count - 1) in the declared addressing system; end is inclusive",
+            },
+            "source_status_vocabulary": {
+                "confirmed": "supported by the source record or an explicit verification record",
+                "assumed": "carried from an upstream or documented interpretation without complete independent verification",
+                "unknown": "no reliable interpretation is claimed",
+                "documented": "present in a source document; not a hardware qualification",
+                "upstream-derived": "imported from an upstream/local mapping source",
+                "observed": "seen in an observation record; scope remains limited to that record",
+                "supported": "supported by correlated evidence but not fully verified",
+            },
+            "claim_layers": "source_claim preserves upstream status; interpretation preserves the specification's authoritative reading; evidence_refs preserve independent hardware evidence",
+        },
         "source_artifacts": provenance,
         "modules": {key: modules[key] for key in sorted(modules)},
         # Preserve the historical top-level module names for simple clients.
@@ -137,11 +157,11 @@ def coverage_text(modules):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["json", "csv", "markdown", "coverage", "check"])
+    parser.add_argument("command", choices=["json", "canonical", "csv", "markdown", "coverage", "check"])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     modules = load_modules()
-    if args.command == "json":
+    if args.command in {"json", "canonical"}:
         text = dump_data(export_mapping(modules))
     elif args.command == "csv":
         text = csv_text(modules)

@@ -142,6 +142,7 @@ def validate_against_schema(value: Any, schema: dict[str, Any], path: str, error
 def validate_draft_schema(value: Any, schema: dict[str, Any], path: str, errors: list[str]) -> bool:
     if Draft202012Validator is None:
         return False
+    Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     for error in sorted(validator.iter_errors(value), key=lambda item: list(item.path)):
         location = ".".join(str(part) for part in error.path)
@@ -341,6 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     modules: dict[str, Any] = {}
     generic_schema = load_data(ROOT / "schema" / "spec.schema.json")
+    normalized_schema = load_data(ROOT / "schema" / "normalized.schema.json")
     findings_schema = load_data(ROOT / "schema" / "findings.schema.json")
     evidence_schema = load_data(ROOT / "schema" / "evidence.schema.json")
     if generic_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
@@ -349,6 +351,8 @@ def main(argv: list[str] | None = None) -> int:
         fail(errors, "schema/findings.schema.json: not JSON Schema Draft 2020-12")
     if evidence_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         fail(errors, "schema/evidence.schema.json: not JSON Schema Draft 2020-12")
+    if normalized_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+        fail(errors, "schema/normalized.schema.json: not JSON Schema Draft 2020-12")
     for path in spec_files():
         try:
             data = load_data(path)
@@ -374,6 +378,10 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:
             fail(errors, f"{path.relative_to(ROOT)}: parse error: {exc}")
     validate_definitions(modules, errors)
+    from generate import export_mapping
+    generated = export_mapping(modules)
+    if not validate_draft_schema(generated, normalized_schema, "generated canonical export", errors):
+        validate_against_schema(generated, normalized_schema, "generated canonical export", errors)
     validate_ids(errors)
     validate_evidence(modules, errors)
     validate_links(errors)

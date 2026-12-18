@@ -23,11 +23,13 @@ The original imported mapping revision is recorded as `hungryjos/ex4-editor` `80
 
 ## Consume and generate
 
+The versioned consumer artifact is `canonical/ex4-spec.json`. It is implementation-independent and preserves source status, interpretation, evidence and uncertainty layers.
+
 The authoritative specification is modular YAML 1.2 in the JSON-compatible subset. The files use quoted strings for hexadecimal addresses and are parsed with duplicate-key rejection. No YAML package or network connection is required.
 
 ```sh
 python tools/validate.py
-python tools/generate.py json --output generated/mapping.json
+python tools/generate.py canonical --output canonical/ex4-spec.json
 python tools/generate.py csv --output generated/parameters.csv
 python tools/generate.py markdown --output generated/parameters.md
 python tools/generate.py coverage --output generated/coverage.md

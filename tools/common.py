@@ -113,6 +113,10 @@ def normalized_offset(raw_offset: Any) -> dict[str, Any]:
             return {"representation": "composite", "digits": raw_offset, "parts": parts, "width_bytes": None}
         return {"representation": "base128", "digits": raw_offset, "numeric": address_value(raw_offset), "width_bytes": len(raw_offset.split())}
     if isinstance(raw_offset, dict):
+        calculated_end = address_value(raw_offset["start"]) + address_value(raw_offset["stride"]) * (raw_offset["count"] - 1)
+        width = len(raw_offset["start"].split())
+        encoded = format_address(calculated_end).split()
+        calculated_end_text = " ".join(encoded[-width:])
         return {
             "representation": "repeated-base128",
             "addressing": raw_offset["addressing"],
@@ -123,6 +127,8 @@ def normalized_offset(raw_offset: Any) -> dict[str, Any]:
             "stride_numeric": address_value(raw_offset["stride"]),
             "end": raw_offset["end"],
             "end_numeric": address_value(raw_offset["end"]),
+            "calculated_end": calculated_end_text,
+            "calculated_end_numeric": calculated_end,
             "width_bytes": len(raw_offset["start"].split()),
         }
     return {"representation": "relative-bytes", "numeric": raw_offset, "width_bytes": 1}

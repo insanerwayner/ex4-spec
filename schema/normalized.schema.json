@@ -3,11 +3,18 @@
   "$id": "https://example.invalid/boss-ex4-spec/schema/normalized.schema.json",
   "title": "EX-4 normalized developer mapping",
   "type": "object",
-  "required": ["schema_version", "kind", "source_artifacts", "definitions", "evidence"],
+  "required": ["schema_version", "kind", "artifact_version", "revision", "metadata", "source_artifacts", "definitions", "evidence", "protocol", "routing", "enumerations", "effects"],
   "properties": {
     "schema_version": {"const": "2.0"},
     "kind": {"const": "developer-mapping"},
+    "artifact_version": {"const": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "metadata": {"$ref": "#/$defs/metadata"},
     "source_artifacts": {"type": "object"},
+    "protocol": {"$ref": "#/$defs/protocol"},
+    "routing": {"$ref": "#/$defs/routing"},
+    "enumerations": {"$ref": "#/$defs/enumerations"},
+    "effects": {"$ref": "#/$defs/effects"},
     "definitions": {"type": "array", "items": {"$ref": "#/$defs/definition"}},
     "evidence": {"type": "object"}
   },
@@ -27,6 +34,55 @@
         "source_claim": {"type": "object", "required": ["status"]},
         "interpretation": {"type": "object", "required": ["status", "authoritative"]},
         "evidence_refs": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["addressing_convention", "source_status_vocabulary", "claim_layers"],
+      "properties": {
+        "addressing_convention": {"type": "object", "required": ["encoding", "digits", "relative_offsets", "repeated_offsets"]},
+        "source_status_vocabulary": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+        "claim_layers": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["framing", "rq1", "dt1", "checksum", "transport"],
+      "properties": {
+        "framing": {"type": "object", "required": ["sysex_start", "manufacturer", "model_id", "terminator"]},
+        "rq1": {"type": "object", "required": ["body"]},
+        "dt1": {"type": "object", "required": ["body"]},
+        "checksum": {"type": "object", "required": ["formula"]},
+        "transport": {"type": "object", "required": ["validation"]}
+      },
+      "additionalProperties": true
+    },
+    "routing": {
+      "type": "object",
+      "required": ["layout_code", "chain", "utilities", "write_policy"],
+      "properties": {
+        "layout_code": {"type": "object", "required": ["offsets", "observed_codes", "interpretation_status"]},
+        "chain": {"type": "object", "required": ["offset", "length", "interpretation_status"]},
+        "utilities": {"type": "object", "required": ["interpretation_status"]},
+        "write_policy": {"type": "object", "required": ["routing_writes"]}
+      },
+      "additionalProperties": true
+    },
+    "enumerations": {
+      "type": "object",
+      "required": ["tables"],
+      "properties": {"tables": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["values", "source_status"]}}},
+      "additionalProperties": true
+    },
+    "effects": {
+      "type": "object",
+      "required": ["fx_types", "fx_params", "fx_type_display_order"],
+      "properties": {
+        "fx_types": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["name", "source_status"]}},
+        "fx_params": {"type": "object", "minProperties": 1},
+        "fx_type_display_order": {"type": "object", "required": ["names"]}
       },
       "additionalProperties": true
     }
