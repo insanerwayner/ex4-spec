@@ -1,7 +1,8 @@
 {
   "kind": "structural-example",
   "description": "A non-device, non-capture shape for a validated RQ1/DT1 exchange",
-  "rq1": {"command": "11", "address": "30 00 00 00", "length": "00 00 00 10"},
-  "dt1": {"command": "12", "address": "30 00 00 00", "payload": "<16 seven-bit bytes>", "checksum": "<computed>"},
-  "warning": "This example is not a captured frame and grants no device access."
+  "rq1": {"command": "11", "address": "30 02 00 06", "length": "00 00 00 02", "frame": "F0 41 10 01 06 14 11 30 02 00 06 00 00 00 02 46 F7", "checksum": "46"},
+  "dt1": {"command": "12", "address": "30 02 00 06", "payload": "07 04", "frame": "F0 41 10 01 06 14 12 30 02 00 06 07 04 3D F7", "checksum": "3D"},
+  "independent_test": "sum([0x30,0x02,0x00,0x06,0x00,0x00,0x00,0x02,0x46]) % 128 == 0 and sum([0x30,0x02,0x00,0x06,0x07,0x04,0x3D]) % 128 == 0",
+  "warning": "This is a synthetic frame example, not a capture; it grants no device access."
 }

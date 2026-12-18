@@ -112,6 +112,9 @@
           "OUTPUT"
         ],
         "source_status": "confirmed",
+        "interpretation_status": "correlated",
+        "authoritative": true,
+        "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported.",
         "ui": {
           "kind": "list",
           "values": "self"
@@ -210,8 +213,11 @@
       },
       "CHAIN": {
         "offset": "00 10 00",
-        "encoding": "16 bytes: linked list; byte i = ID of the block that follows block i. 12-15 point to themselves (unused).",
+        "encoding": "16 bytes: observed successor list for the on-screen block arrangement; bytes 0C-0F point to themselves in the recorded corpus; branch markers are interpreted only within the recorded scope",
         "source_status": "assumed",
+        "interpretation_status": "inferred",
+        "authoritative": true,
+        "uncertainty": "The successor-list reading and selected branch markers are supported by corpus and on-screen observations; general placement, all node identities, and audio routing are not established.",
         "ids_vermoed": {
           "0": "INPUT/OUTPUT (start and end of the chain)",
           "1": "FX1",
@@ -411,6 +417,9 @@
           "OUTPUT"
         ],
         "source_status": "confirmed",
+        "interpretation_status": "correlated",
+        "authoritative": true,
+        "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported.",
         "ui": {
           "kind": "list",
           "values": "self"
@@ -418,19 +427,28 @@
       },
       "STRUCTURE": {
         "offset": "02 00 00",
-        "encoding": "u8, index",
-        "values": [
-          "SERIAL1",
-          "SERIAL2",
-          "PARALLEL1",
-          "PARALLEL2",
-          "PARALLEL3"
-        ],
+        "encoding": "u8, first byte of the observed three-byte layout code; 0 or 1 in the recorded layouts",
+        "values": [0, 1],
         "source_status": "confirmed",
-        "ui": {
-          "kind": "list",
-          "values": "self"
-        }
+        "interpretation_status": "contradicted",
+        "authoritative": false,
+        "superseded_by": "routing.layout_code",
+        "superseded_claim": {
+          "encoding": "u8 index",
+          "values": ["SERIAL1", "SERIAL2", "PARALLEL1", "PARALLEL2", "PARALLEL3"],
+          "status": "contradicted by F-0015"
+        },
+        "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked."
+      },
+      "ROUTING DIVIDER CODE": {
+        "offset": "01 50 03",
+        "encoding": "u8, second byte of the observed three-byte layout code; 0 or 1 in the recorded layouts",
+        "values": [0, 1],
+        "source_status": "unknown",
+        "interpretation_status": "supported",
+        "authoritative": true,
+        "condition": "Interpret only together with 02 00 00 and 01 60 00; not an independent layout selector",
+        "evidence_refs": ["F-0015", "U-BIT-001"]
       },
       "NS2 PLACE": {
         "offset": "02 00 02",
@@ -448,6 +466,9 @@
           "OUTPUT"
         ],
         "source_status": "confirmed",
+        "interpretation_status": "correlated",
+        "authoritative": true,
+        "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported.",
         "ui": {
           "kind": "list",
           "values": "self"

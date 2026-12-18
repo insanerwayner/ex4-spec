@@ -7,6 +7,19 @@
     "as_of": "2026-12-18"
   },
   "address_encoding": "base-128, four 7-bit digits; address strings are quoted hexadecimal byte sequences",
+  "arithmetic": {
+    "value": "a0*128^3 + a1*128^2 + a2*128 + a3",
+    "digit_range": [0, 127],
+    "addition": "add numeric offsets with base-128 carry and re-encode four digits; do not use ordinary hexadecimal carry",
+    "length": "RQ1 lengths use the same four-digit base-128 representation"
+  },
+  "regions": [
+    {"name": "TEMP", "base": "30 00 00 00", "description": "current temporary sound; may contain unsaved changes", "status": "documented"},
+    {"name": "stored memories", "base": "30 04 00 00", "description": "sparse stored preset slots using the recorded stride", "status": "documented"},
+    {"name": "SYSTEM", "base": "10 00 00 00", "description": "system settings; some meanings and write behavior remain unknown", "status": "observed"},
+    {"name": "GEAR SUITE candidate regions", "base": "40 00 00 00", "end": "43 7F 7F 7F", "description": "existing records identify regions 40-43 but not their identities or semantics", "status": "unknown"},
+    {"name": "attachment candidate", "base": "7F 00 00 01", "description": "one existing one-byte read returned zero; attachment meaning and writes are unknown", "status": "unknown"}
+  ],
   "memory": {
     "temporary_base": "30 00 00 00",
     "first_stored_base": "30 04 00 00",

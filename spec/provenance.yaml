@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "kind": "provenance",
+  "provenance": {
+    "source": "AEX4 local provenance and release-readiness records",
+    "source_status": "documented",
+    "as_of": "2026-12-18"
+  },
+  "source_artifacts": {
+    "original_import": {
+      "repository": "hungryjos/ex4-editor",
+      "revision": "804ca6c",
+      "role": "original imported mapping revision recorded by the AEX4 independence audit",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 The EX-4 editor contributors"
+    },
+    "local_aex4_mapping": {
+      "role": "normalized local mapping record used as read-only consolidation input",
+      "sha256": "7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a",
+      "status": "source artifact identity, not an independent hardware claim"
+    },
+    "later_audits": {
+      "role": "AEX4 evidence and interpretation revisions, including F-0001 through F-0020",
+      "status": "local audit layer; not an upstream source revision",
+      "recorded_revision_examples": [{"revision": "c8b7381", "role": "later audit record that independently reproduced the three-byte routing code"}]
+    }
+  },
+  "claim_layers": [
+    "source_claim",
+    "current_interpretation",
+    "evidence",
+    "uncertainty",
+    "superseded_claim"
+  ],
+  "redistribution": {
+    "upstream_notice_restored": true,
+    "manufacturer_derived_material": "unresolved",
+    "publication_blocker": true,
+    "note": "The upstream MIT notice does not settle rights in manufacturer-derived names, tables, or manual-derived value content."
+  }
+}

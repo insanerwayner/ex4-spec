@@ -19,11 +19,25 @@
   },
   "rq1": {
     "body": "four 7-bit address bytes followed by four 7-bit length bytes",
-    "echo": "An RQ1 echo is not DT1 readback"
+    "echo": "An RQ1 echo is not DT1 readback",
+    "synthetic_example": {
+      "frame": "F0 41 10 01 06 14 11 30 02 00 06 00 00 00 02 46 F7",
+      "address": "30 02 00 06",
+      "length": "00 00 00 02",
+      "checksum": "46",
+      "status": "synthetic; independently checksum-tested"
+    }
   },
   "dt1": {
     "body": "four address bytes followed by 7-bit payload",
-    "readback": "Match command, device, model, address, payload length and checksum"
+    "readback": "Match command, device, model, address, payload length and checksum",
+    "synthetic_example": {
+      "frame": "F0 41 10 01 06 14 12 30 02 00 06 07 04 3D F7",
+      "address": "30 02 00 06",
+      "payload": "07 04",
+      "checksum": "3D",
+      "status": "synthetic; independently checksum-tested"
+    }
   },
   "checksum": {
     "formula": "(-sum(address_and_data_body)) & 0x7f",
@@ -32,7 +46,18 @@
   "transport": {
     "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
     "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity",
-    "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent"
+    "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
+    "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
+    "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
+    "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
+    "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
+    "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback."
+  },
+  "semantics": {
+    "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot.",
+    "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof.",
+    "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+    "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone."
   },
   "bulk": {
     "observed": "Native bulk capture records are documented in AEX4; payloads and private captures are excluded",

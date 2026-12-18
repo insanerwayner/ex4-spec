@@ -48,6 +48,7 @@
       ]
     },
     "interpretation": "The three-byte code fits divider/mixer properties described in the recorded BOSS Parameter Guide reading; it was not audibly or electrically verified",
+    "interpretation_status": "supported",
     "scope": "One temporary preset, one unrecorded firmware, with offline corpus correlations",
     "source_status": "supported",
     "related_findings": [
@@ -70,12 +71,19 @@
       "5": "NS1",
       "6": "NS2",
       "7": "FV",
-      "8": "S/R",
+      "8": "S/R (source label; identity not directly established)",
       "9": "DIV",
       "10": "BRANCH-BOUNDARY",
       "11": "MIX"
     },
     "source_status": "observed on U005; node 8 and general placement rules remain uncertain",
+    "interpretation_status": "inferred",
+    "node_uncertainty": {
+      "8": {"candidate_source_label": "S/R", "status": "disputed", "reason": "The node is present in the successor-list reading, but it was not directly shown on the CHAIN screen in the existing walk.", "unknown_ref": "U-ROUTE-001"},
+      "9": {"candidate": "DIV", "status": "supported", "scope": "recorded U005 arrangements only"},
+      "10": {"candidate": "branch boundary", "status": "supported", "scope": "recorded U005 arrangements only"},
+      "11": {"candidate": "MIX", "status": "supported", "scope": "recorded U005 arrangements only"}
+    },
     "related_findings": [
       "F-0003",
       "F-0016",
@@ -83,5 +91,5 @@
       "F-0018"
     ]
   },
-  "utilities": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved"
+  "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"}
 }

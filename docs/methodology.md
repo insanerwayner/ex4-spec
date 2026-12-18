@@ -16,6 +16,8 @@ For each field, keep these questions separate:
 | Persistent write | unknown |
 | Audio behavior | unknown |
 
+The evidence overlay additionally separates source status, semantic confidence, front-panel observation, host-issued read verification, host-issued temporary-write verification, restoration verification, persistent-write verification, audio verification, and independent replication. A front-panel observation is never represented as a host-issued write.
+
 The finding index records the applicable values. A claim can be `documented` in a source record and still be `unknown` for independent behavior. Direct demonstrations are scoped to the preset, slot, firmware, and operation recorded by AEX4; generalizations from a codec class or corpus are labeled as such.
 
 ## Publication hygiene
