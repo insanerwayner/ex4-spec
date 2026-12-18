@@ -34,7 +34,7 @@ python tools/generate.py coverage --output generated/coverage.md
 python -m unittest discover -s tests -v
 ```
 
-`tools/validate.py` uses a locally available `jsonschema` Draft 2020-12 validator when installed. This checkout has no such dependency, so it reports and uses a tested standard-library semantic fallback; full Draft 2020-12 compliance is not claimed. See [docs/validation.md](docs/validation.md).
+`tools/validate.py` requires the declared `jsonschema` dependency and uses its genuine Draft 2020-12 validator for release and integration acceptance. A standard-library structural fallback is available only for explicit diagnostics with `--allow-fallback`; it never counts as full schema validation. See [docs/validation.md](docs/validation.md).
 
 Generated files are deterministic and ignored by Git. Other languages can consume the `.yaml` modules as JSON-compatible YAML or use the generated JSON export.
 

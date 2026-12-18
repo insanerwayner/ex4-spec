@@ -48,6 +48,39 @@ def validate_address(value: Any, location: str, errors: list[str]) -> None:
         fail(errors, f"{location}: {exc}")
 
 
+def validate_offset(value: Any, location: str, errors: list[str]) -> None:
+    """Validate scalar offsets and the explicit repeated-address form."""
+    if isinstance(value, str):
+        validate_address(value, location, errors)
+        return
+    if isinstance(value, int) and not isinstance(value, bool):
+        if value < 0:
+            fail(errors, f"{location}: relative offset must not be negative")
+        return
+    if not isinstance(value, dict):
+        fail(errors, f"{location}: offset must be a string, integer, or repeated-address object")
+        return
+    required = ("addressing", "start", "count", "stride", "end")
+    for key in required:
+        if key not in value:
+            fail(errors, f"{location}: repeated address missing {key}")
+    if value.get("addressing") != "base128":
+        fail(errors, f"{location}.addressing: expected 'base128'")
+    for key in ("start", "stride", "end"):
+        if key in value:
+            validate_address(value[key], f"{location}.{key}", errors)
+    count = value.get("count")
+    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+        fail(errors, f"{location}.count: expected a positive integer")
+    if all(key in value and isinstance(value[key], str) for key in ("start", "stride", "end")) and isinstance(count, int) and count >= 1:
+        try:
+            expected_end = address_value(value["start"]) + address_value(value["stride"]) * (count - 1)
+            if expected_end != address_value(value["end"]):
+                fail(errors, f"{location}: end does not equal start + stride * (count - 1)")
+        except ValueError:
+            pass
+
+
 def validate_schema_shape(data: Any, path: Path, errors: list[str]) -> None:
     if not isinstance(data, dict):
         fail(errors, f"{path}: top level must be an object")
@@ -124,8 +157,8 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
         status = row.get("source_status")
         if status not in STATUSES:
             fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: invalid source_status {status!r}")
-        if "offset" in row and isinstance(row["offset"], str):
-            validate_address(row["offset"], f"{row['domain']}:{row['field']}.offset", errors)
+        if "offset" in row:
+            validate_offset(row["offset"], f"{row['domain']}:{row['field']}.offset", errors)
         interpretation = row.get("interpretation_status", "source_only")
         if interpretation not in INTERPRETATIONS:
             fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: invalid interpretation_status {interpretation!r}")
@@ -155,6 +188,8 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
             fail(errors, f"{row['domain']}:{row['field']}: conditional only_for must be a non-empty list")
     effects = modules.get("effects", {}).get("fx_params", {})
     for family, fields in effects.items():
+        if family == "_documentation":
+            continue
         if not isinstance(fields, dict):
             fail(errors, f"effects:{family}: parameter group must be an object")
             continue
@@ -297,7 +332,12 @@ def validate_git_metadata(errors: list[str]) -> None:
         fail(errors, "git metadata audit: no recent commits found")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    arguments = set(sys.argv[1:] if argv is None else argv)
+    allow_fallback = "--allow-fallback" in arguments
+    if Draft202012Validator is None and not allow_fallback:
+        print("ERROR: jsonschema with Draft202012Validator is required; use --allow-fallback only for explicitly non-release diagnostics")
+        return 2
     errors: list[str] = []
     modules: dict[str, Any] = {}
     generic_schema = load_data(ROOT / "schema" / "spec.schema.json")
@@ -343,7 +383,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    mode = "Draft 2020-12" if Draft202012Validator is not None else "fallback structural (jsonschema package unavailable; full Draft 2020-12 validation not claimed)"
+    mode = "full Draft 2020-12 validation (jsonschema Draft202012Validator)" if Draft202012Validator is not None else "fallback structural validation (explicitly allowed; full Draft 2020-12 validation not claimed)"
     print(f"validated {len(spec_files())} spec modules, {len(definition_rows(modules))} mapped definitions, {len(finding_data().get('findings', []))} findings; {mode}")
     return 0
 

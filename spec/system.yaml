@@ -62,7 +62,14 @@
         "source_status": "assumed"
       },
       "SYSTEM-ASSIGN 1-8": {
-        "offset": "00 70 00 … 01 60 00",
+        "offset": {
+          "addressing": "base128",
+          "start": "00 70 00",
+          "count": 8,
+          "stride": "00 10 00",
+          "end": "01 60 00"
+        },
+        "length": 23,
         "encoding": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
         "source_status": "confirmed"
       },

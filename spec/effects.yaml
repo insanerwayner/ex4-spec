@@ -192,6 +192,13 @@
     }
   },
   "fx_params": {
+    "_documentation": {
+      "DELAY": {
+        "only_for": "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows",
+        "source": "AEX4 local mapping and parameter guide footnotes",
+        "source_status": "upstream-derived"
+      }
+    },
     "COMPRESSOR": {
       "TYPE": {
         "offset": 0,
@@ -1112,7 +1119,6 @@
           "add": 0
         }
       },
-      "_only_for_doc": "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows",
       "REVERSE TRIGGER": {
         "offset": 309,
         "range": [

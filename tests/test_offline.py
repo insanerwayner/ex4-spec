@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from common import (  # noqa: E402
     load_data,
     normalized_definitions,
 )
-from validate import validate_against_schema, validate_definitions, validate_evidence  # noqa: E402
+from validate import validate_against_schema, validate_definitions, validate_draft_schema, validate_evidence  # noqa: E402
 
 
 class OfflineSpecTests(unittest.TestCase):
@@ -51,6 +52,34 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(structure["interpretation"]["superseded_by"], "routing.layout_code")
         rate = next(row for row in normalized if row["id"] == "effect:TREMOLO:RATE")
         self.assertEqual(rate["evidence_refs"][0]["finding"], "F-0020")
+
+    def test_repeated_system_assignment_address_is_structured(self):
+        field = self.modules["system"]["area"]["fields"]["SYSTEM-ASSIGN 1-8"]
+        self.assertEqual(field["offset"], {
+            "addressing": "base128",
+            "start": "00 70 00",
+            "count": 8,
+            "stride": "00 10 00",
+            "end": "01 60 00",
+        })
+        self.assertEqual(self.modules["effects"]["fx_params"]["_documentation"]["DELAY"]["only_for"], "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows")
+        normalized = next(row for row in normalized_definitions(self.modules) if row["id"] == "system:SYSTEM-ASSIGN 1-8")
+        self.assertEqual(normalized["address"]["offset"]["representation"], "repeated-base128")
+        self.assertEqual(normalized["address"]["offset"]["count"], 8)
+
+    def test_full_schema_rejects_the_two_original_malformed_definitions(self):
+        schema = load_data(ROOT / "schema" / "spec.schema.json")
+        effects = copy.deepcopy(self.modules["effects"])
+        effects["fx_params"]["DELAY"]["_only_for_doc"] = "metadata accidentally placed among fields"
+        errors = []
+        self.assertTrue(validate_draft_schema(effects, schema, "effects", errors))
+        self.assertTrue(any("_only_for_doc" in error and "object" in error for error in errors))
+
+        system = copy.deepcopy(self.modules["system"])
+        system["area"]["fields"]["SYSTEM-ASSIGN 1-8"]["offset"] = "00 70 00 … 01 60 00"
+        errors = []
+        self.assertTrue(validate_draft_schema(system, schema, "system", errors))
+        self.assertTrue(any("SYSTEM-ASSIGN 1-8.offset" in error and "valid" in error for error in errors))
 
     def test_address_arithmetic_and_checksum(self):
         self.assertEqual(address_value("30 00 00 00"), 0x30 * 128**3)
@@ -89,13 +118,20 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(load_data(ROOT / "research" / "unknowns.yaml")["items"][-1]["id"], "U-PERSIST-001")
 
     def test_validation_command(self):
-        result = subprocess.run([sys.executable, "-S", str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)
+        result = subprocess.run([sys.executable, str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("not claimed", result.stdout)
+        self.assertIn("full Draft 2020-12 validation", result.stdout)
+
+    def test_fallback_validation_requires_explicit_opt_in(self):
+        blocked = subprocess.run([sys.executable, "-S", str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(blocked.returncode, 2)
+        allowed = subprocess.run([sys.executable, "-S", str(TOOLS / "validate.py"), "--allow-fallback"], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
+        self.assertIn("fallback structural validation", allowed.stdout)
 
     def test_generation_is_deterministic_across_processes(self):
-        first = subprocess.run([sys.executable, "-S", str(TOOLS / "generate.py"), "json"], cwd=ROOT, text=True, capture_output=True, check=True)
-        second = subprocess.run([sys.executable, "-S", str(TOOLS / "generate.py"), "json"], cwd=ROOT, text=True, capture_output=True, check=True)
+        first = subprocess.run([sys.executable, str(TOOLS / "generate.py"), "json"], cwd=ROOT, text=True, capture_output=True, check=True)
+        second = subprocess.run([sys.executable, str(TOOLS / "generate.py"), "json"], cwd=ROOT, text=True, capture_output=True, check=True)
         self.assertEqual(first.stdout, second.stdout)
         data = json.loads(first.stdout)
         self.assertEqual(data["kind"], "developer-mapping")
@@ -107,7 +143,7 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(schema_errors, [])
 
     def test_generation_check_command(self):
-        result = subprocess.run([sys.executable, "-S", str(TOOLS / "generate.py"), "check"], cwd=ROOT, text=True, capture_output=True)
+        result = subprocess.run([sys.executable, str(TOOLS / "generate.py"), "check"], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

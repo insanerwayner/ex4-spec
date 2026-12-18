@@ -68,6 +68,8 @@ def definition_rows(modules: dict[str, Any]) -> list[dict[str, Any]]:
     add_fields("system", system.get("fields"))
     effects = modules.get("effects", {}).get("fx_params", {})
     for family, fields in effects.items():
+        if family == "_documentation":
+            continue
         add_fields("effect", fields, family)
     return rows
 
@@ -103,6 +105,29 @@ def format_address(value: int) -> str:
     return " ".join(f"{digit:02X}" for digit in digits)
 
 
+def normalized_offset(raw_offset: Any) -> dict[str, Any]:
+    """Normalize a source offset while retaining repeated-address definitions."""
+    if isinstance(raw_offset, str):
+        if "/" in raw_offset or "…" in raw_offset or "..." in raw_offset:
+            parts = [part.strip() for part in re.split(r"\s*/\s*|\s*…\s*|\s*\.\.\.\s*", raw_offset) if part.strip()]
+            return {"representation": "composite", "digits": raw_offset, "parts": parts, "width_bytes": None}
+        return {"representation": "base128", "digits": raw_offset, "numeric": address_value(raw_offset), "width_bytes": len(raw_offset.split())}
+    if isinstance(raw_offset, dict):
+        return {
+            "representation": "repeated-base128",
+            "addressing": raw_offset["addressing"],
+            "start": raw_offset["start"],
+            "start_numeric": address_value(raw_offset["start"]),
+            "count": raw_offset["count"],
+            "stride": raw_offset["stride"],
+            "stride_numeric": address_value(raw_offset["stride"]),
+            "end": raw_offset["end"],
+            "end_numeric": address_value(raw_offset["end"]),
+            "width_bytes": len(raw_offset["start"].split()),
+        }
+    return {"representation": "relative-bytes", "numeric": raw_offset, "width_bytes": 1}
+
+
 def checksum(body: list[int] | tuple[int, ...]) -> int:
     if any(not isinstance(byte, int) or not 0 <= byte <= 0x7F for byte in body):
         raise ValueError("checksum body must contain seven-bit integers")
@@ -130,12 +155,8 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
     for row in definition_rows(modules):
         source_id = f"{row['domain']}:{row['family']}:{row['field']}" if row["family"] else f"{row['domain']}:{row['field']}"
         raw_offset = row.get("offset")
-        if isinstance(raw_offset, str):
-            if "/" in raw_offset or "…" in raw_offset or "..." in raw_offset:
-                parts = [part.strip() for part in re.split(r"\s*/\s*|\s*…\s*|\s*\.\.\.\s*", raw_offset) if part.strip()]
-                offset = {"representation": "composite", "digits": raw_offset, "parts": parts, "width_bytes": None}
-            else:
-                offset = {"representation": "base128", "digits": raw_offset, "numeric": address_value(raw_offset), "width_bytes": len(raw_offset.split())}
+        if isinstance(raw_offset, (str, dict)):
+            offset = normalized_offset(raw_offset)
             space = "preset-relative" if row["domain"] == "memory" else "system-relative"
         else:
             offset = {"representation": "relative-bytes", "numeric": raw_offset, "width_bytes": 1}

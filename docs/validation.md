@@ -1,7 +1,7 @@
 # Validation contract
 
-The committed schemas declare JSON Schema Draft 2020-12 and now describe field-level offsets, widths, encodings, conditions, provenance, interpretation status, evidence references, and findings axes. `tools/validate.py` uses the locally installed `jsonschema` package and `Draft202012Validator` when available.
+The committed schemas declare JSON Schema Draft 2020-12 and describe field-level offsets, widths, encodings, conditions, provenance, interpretation status, evidence references, and findings axes. `tools/validate.py` requires the installed `jsonschema` package and uses `Draft202012Validator` by default.
 
-This checkout does not have `jsonschema` installed. The validator therefore runs its explicit standard-library fallback: duplicate-key rejection, envelope checks, field shape checks, base-128 arithmetic, width/range checks, conditional overlap checks, reference joins, contradicted-definition checks, evidence consistency, links, and privacy scans. The fallback is not a complete implementation of JSON Schema Draft 2020-12, and the command reports that limitation. No full-compliance claim is made.
+Release and integration acceptance must run `python tools/validate.py` with a working `jsonschema` installation and require the output to report `full Draft 2020-12 validation`. If the dependency is unavailable, the command exits nonzero rather than silently accepting the fallback.
 
-The fallback is deliberately tested with both valid and invalid examples. Installing a locally approved `jsonschema` dependency in a future environment activates genuine Draft 2020-12 validation without changing the specification data.
+The fallback remains deliberately available for offline diagnostics as `python tools/validate.py --allow-fallback`. It performs duplicate-key rejection, envelope checks, field shape checks, base-128 arithmetic, width/range checks, conditional overlap checks, reference joins, contradicted-definition checks, evidence consistency, links, and privacy scans, but it is not a complete implementation of JSON Schema Draft 2020-12 and is explicitly labeled as such.

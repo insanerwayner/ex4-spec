@@ -6,4 +6,4 @@ All address strings in `spec/` are quoted byte sequences. See `spec/addresses.ya
 
 For digits `a b c d`, the numeric address is `a×128³+b×128²+c×128+d`. A length uses the same four-digit base-128 representation. Add offsets numerically and carry at 128; ordinary hexadecimal arithmetic is wrong at a seven-bit boundary. Memory and effect addresses are separate contexts: a relative effect offset is not a device address until its slot's parameter-block base is applied.
 
-The structured export exposes both original digits and computed numeric offsets, field width, address space, and conditional context. Composite source ranges remain composite and are not silently made contiguous.
+The structured export exposes both original digits and computed numeric offsets, field width, address space, and conditional context. Composite source ranges remain composite and are not silently made contiguous. Repeated ranges are represented explicitly with `addressing`, `start`, `count`, `stride`, and `end`; the SYSTEM assignment range uses the recorded eight-record base-128 sequence from `00 70 00` through `01 60 00` with stride `00 10 00`.

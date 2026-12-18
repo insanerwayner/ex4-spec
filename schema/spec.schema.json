@@ -12,7 +12,14 @@
     "area": {"$ref": "#/$defs/container"},
     "assignments": {"$ref": "#/$defs/container"},
     "memory_midi": {"$ref": "#/$defs/container"},
-    "fx_params": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}}}
+    "fx_params": {
+      "type": "object",
+      "properties": {
+        "_documentation": {"type": "object", "additionalProperties": {"$ref": "#/$defs/documentation"}}
+      },
+      "patternProperties": {"^(?!_documentation$).*": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}}},
+      "additionalProperties": false
+    }
   },
   "additionalProperties": true,
   "$defs": {
@@ -20,6 +27,14 @@
       "type": "object",
       "required": ["source", "source_status"],
       "properties": {"source": {"type": "string", "minLength": 1}, "source_status": {"type": "string", "minLength": 1}, "as_of": {"type": "string"}},
+      "additionalProperties": true
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "only_for": {"type": "string", "minLength": 1}
+      },
+      "required": ["only_for"],
       "additionalProperties": true
     },
     "container": {
@@ -33,7 +48,11 @@
       "type": "object",
       "required": ["offset", "source_status"],
       "properties": {
-        "offset": {"oneOf": [{"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}(?:\\s*/\\s*[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3})*$"}, {"type": "integer", "minimum": 0}]},
+        "offset": {"oneOf": [
+          {"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}(?:\\s*/\\s*[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3})*$"},
+          {"type": "integer", "minimum": 0},
+          {"$ref": "#/$defs/repeated_offset"}
+        ]},
         "length": {"type": "integer", "minimum": 1},
         "encoding": {"type": "string"},
         "source_status": {"type": "string", "minLength": 1},
@@ -45,6 +64,18 @@
         "ui": {"type": "object"}
       },
       "additionalProperties": true
+    },
+    "repeated_offset": {
+      "type": "object",
+      "required": ["addressing", "start", "count", "stride", "end"],
+      "properties": {
+        "addressing": {"const": "base128"},
+        "start": {"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}$"},
+        "count": {"type": "integer", "minimum": 1},
+        "stride": {"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}$"},
+        "end": {"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}$"}
+      },
+      "additionalProperties": false
     }
   }
 }
