@@ -9,6 +9,7 @@ The reference currently documents:
 - Sanitized AEX4 findings F-0001 through F-0020, including the verified temporary-only write cases and the routing/STRUCTURE correction.
 - A separate evidence model for source provenance, independent observation, display correlation, temporary writes, restoration, persistence, and audio behavior.
 - Known unknowns, contradictions, blocked operations, and publication gaps.
+- A sanitized E4 qualification summary: 44 direct field/slot demonstrations, 44 temporary edits, 44 restorations, and byte-identical final comparisons.
 
 The reference deliberately does not document personal captures, preset or song names, raw hardware journals, private qualification ledgers, credentials, serial numbers, proprietary manuals, or personal filesystem paths. It also does not grant permission to write a device. Routing, SYSTEM, stored-memory, GEAR SUITE, bulk-load, and persistent operations remain blocked or unverified where the research records say so.
 
@@ -17,6 +18,8 @@ The reference deliberately does not document personal captures, preset or song n
 Every structured module has a `provenance` object. Mapping entries retain `source_status` from the AEX4 source mapping (`confirmed`, `assumed`, or `unknown`). Findings use a separate classification vocabulary: `unknown`, `hypothesis`, `inferred`, `documented`, `observed`, `replicated`, and `disputed`.
 
 These axes are intentionally not merged. An upstream `confirmed` label is not independent hardware verification. A field can have a known address but unknown meaning, a documented encoding but no display correlation, or a temporary write verification without persistent-write evidence.
+
+The original imported mapping revision is recorded as `hungryjos/ex4-editor` `804ca6c`; the local AEX4 mapping digest and later audit interpretations are separate records. The generated developer mapping carries normalized addresses, widths, conditions, interpretation status, and joined evidence. Contradicted definitions are retained for provenance but cannot be consumed as authoritative.
 
 ## Consume and generate
 
@@ -30,6 +33,8 @@ python tools/generate.py markdown --output generated/parameters.md
 python tools/generate.py coverage --output generated/coverage.md
 python -m unittest discover -s tests -v
 ```
+
+`tools/validate.py` uses a locally available `jsonschema` Draft 2020-12 validator when installed. This checkout has no such dependency, so it reports and uses a tested standard-library semantic fallback; full Draft 2020-12 compliance is not claimed. See [docs/validation.md](docs/validation.md).
 
 Generated files are deterministic and ignored by Git. Other languages can consume the `.yaml` modules as JSON-compatible YAML or use the generated JSON export.
 

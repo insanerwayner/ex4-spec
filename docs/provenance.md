@@ -1,5 +1,15 @@
 # Provenance classes
 
+## Source timeline
+
+| Layer | Identity | Meaning |
+| --- | --- | --- |
+| Original imported mapping | `hungryjos/ex4-editor` `804ca6c` | The upstream revision recorded by the AEX4 independence audit. |
+| Local AEX4 mapping copy | semantic digest `7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a` | The normalized local record from which these modules were consolidated. |
+| Later audit material | AEX4 revisions and findings, including F-0001–F-0020; the local record also cites later audit revision `c8b7381` | Local corrections, observations, and qualification summaries; the later citation is not substituted for the original imported revision. |
+
+The earlier imported revision and later audited revisions must not be collapsed into one “source revision”. A source label such as `confirmed` is retained as a source claim only.
+
 The consolidation uses these classes without silently resolving disagreements:
 
 | Class | Where it appears here | Treatment |
@@ -12,5 +22,11 @@ The consolidation uses these classes without silently resolving disagreements:
 | Previously identified contradictions | F-0001/F-0015 and CHAIN/PLACE limits | Never silently merged |
 | Existing hypotheses | `research/unknowns.yaml` and finding classifications | Recorded as open; no experiment is started here |
 | Known unknowns | `research/unknowns.yaml` | First-class records, not reserved bytes or empty table cells |
+
+Interpretation status is a separate axis from source status and evidence. The normalized export uses `supported`, `observed`, `correlated`, `inferred`, `contradicted`, `disputed`, and `unknown`; a contradicted definition is retained for provenance but marked non-authoritative.
+
+## Redistribution blocker
+
+The upstream MIT notice is restored locally, but MIT does not resolve whether upstream or this consolidation has rights to redistribute manufacturer-derived names, tables, or manual-derived value content. That question remains open and blocks publication. This repository records the issue; it does not declare it settled.
 
 This classification describes the existing record. It is not a new confidence judgment and does not authorize hardware access or writes.

@@ -5,6 +5,7 @@ dist/
 build/
 generated/
 private/
+.privacy-denylist
 *.syx
 *.mid
 *.midi
