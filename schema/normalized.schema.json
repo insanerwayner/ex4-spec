@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/normalized.schema.json",
+  "title": "EX-4 normalized developer mapping",
+  "type": "object",
+  "required": ["schema_version", "kind", "source_artifacts", "definitions", "evidence"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "kind": {"const": "developer-mapping"},
+    "source_artifacts": {"type": "object"},
+    "definitions": {"type": "array", "items": {"$ref": "#/$defs/definition"}},
+    "evidence": {"type": "object"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "definition": {
+      "type": "object",
+      "required": ["id", "domain", "field", "address", "encoding", "source_claim", "interpretation", "evidence_refs"],
+      "properties": {
+        "id": {"type": "string"},
+        "domain": {"type": "string"},
+        "family": {"type": "string"},
+        "field": {"type": "string"},
+        "address": {"type": "object", "required": ["space", "offset", "width_bytes"]},
+        "encoding": {"type": "object", "required": ["name", "width_bytes"]},
+        "condition": {},
+        "source_claim": {"type": "object", "required": ["status"]},
+        "interpretation": {"type": "object", "required": ["status", "authoritative"]},
+        "evidence_refs": {"type": "array"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

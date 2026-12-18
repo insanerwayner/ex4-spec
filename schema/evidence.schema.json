@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/evidence.schema.json",
+  "title": "EX-4 field evidence overlay",
+  "type": "object",
+  "required": ["schema_version", "kind", "provenance", "axes", "entries"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"const": "evidence-overlay"},
+    "provenance": {"type": "object"},
+    "axes": {"type": "array", "items": {"type": "string"}},
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["field", "definition_ref", "finding", "scope"],
+      "properties": {
+        "field": {"type": "string", "minLength": 1},
+        "definition_ref": {"type": "string", "minLength": 1},
+        "finding": {"type": "string", "pattern": "^F-[0-9]{4}$"},
+        "scope": {"type": "string", "minLength": 1},
+        "condition": {"type": "object"}
+      },
+      "patternProperties": {"^(source_status|semantic_confidence|front_panel_observation|host_read|host_temporary_write|restoration|persistent_write|audio_verification|independent_replication)$": {"type": "string"}},
+      "additionalProperties": true
+    }
+  }
+}

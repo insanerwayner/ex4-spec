@@ -4,16 +4,24 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-from common import ROOT, definition_rows, evidence_data, finding_data, load_data, spec_files, walk
+from common import ROOT, address_value, definition_reference_set, definition_rows, evidence_data, finding_data, load_data, normalized_definitions, spec_files, walk
+
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:  # optional offline dependency
+    Draft202012Validator = None
 
 HEX_ADDRESS = re.compile(r"^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){0,3}$")
 LINK = re.compile(r"\[[^]]+\]\(([^)]+)\)")
-STATUSES = {"confirmed", "assumed", "unknown"}
+STATUSES = {"confirmed", "assumed", "unknown", "documented", "upstream-derived", "observed", "supported", "known-unknown", "independently documented", "observed; supported but not fully verified"}
 CLASSIFICATIONS = {"unknown", "hypothesis", "inferred", "documented", "observed", "replicated", "disputed"}
+INTERPRETATIONS = {"source_only", "supported", "observed", "correlated", "inferred", "contradicted", "disputed", "unknown"}
+EVIDENCE_STATUSES = {"not_tested", "documented", "observed", "correlated", "supported", "inferred", "verified", "contradicted", "disputed", "replicated", "unknown"}
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -34,6 +42,10 @@ def validate_address(value: Any, location: str, errors: list[str]) -> None:
         return
     if any(int(part, 16) > 0x7F for part in value.split()):
         fail(errors, f"{location}: address digit outside 7-bit range")
+    try:
+        address_value(value)
+    except ValueError as exc:
+        fail(errors, f"{location}: {exc}")
 
 
 def validate_schema_shape(data: Any, path: Path, errors: list[str]) -> None:
@@ -77,24 +89,51 @@ def validate_against_schema(value: Any, schema: dict[str, Any], path: str, error
             if key not in value:
                 fail(errors, f"{path}: missing required property {key}")
         properties = schema.get("properties", {})
+        patterns = [(re.compile(pattern), child) for pattern, child in schema.get("patternProperties", {}).items()]
         for key, child in value.items():
             if key in properties:
                 validate_against_schema(child, properties[key], f"{path}.{key}", errors)
-            elif schema.get("additionalProperties") is False:
-                fail(errors, f"{path}: unexpected property {key}")
+            else:
+                matched = False
+                for pattern, pattern_schema in patterns:
+                    if pattern.search(key):
+                        matched = True
+                        validate_against_schema(child, pattern_schema, f"{path}.{key}", errors)
+                if not matched and schema.get("additionalProperties") is False:
+                    fail(errors, f"{path}: unexpected property {key}")
     if isinstance(value, list) and isinstance(schema.get("items"), dict):
         for index, child in enumerate(value):
             validate_against_schema(child, schema["items"], f"{path}[{index}]", errors)
 
 
+def validate_draft_schema(value: Any, schema: dict[str, Any], path: str, errors: list[str]) -> bool:
+    if Draft202012Validator is None:
+        return False
+    validator = Draft202012Validator(schema)
+    for error in sorted(validator.iter_errors(value), key=lambda item: list(item.path)):
+        location = ".".join(str(part) for part in error.path)
+        fail(errors, f"{path}{'.' + location if location else ''}: {error.message}")
+    return True
+
+
 def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
     rows = definition_rows(modules)
+    finding_ids = {item.get("id") for item in finding_data().get("findings", [])}
+    unknown_ids = {item.get("id") for item in load_data(ROOT / "research" / "unknowns.yaml").get("items", [])}
     for row in rows:
         status = row.get("source_status")
         if status not in STATUSES:
             fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: invalid source_status {status!r}")
         if "offset" in row and isinstance(row["offset"], str):
             validate_address(row["offset"], f"{row['domain']}:{row['field']}.offset", errors)
+        interpretation = row.get("interpretation_status", "source_only")
+        if interpretation not in INTERPRETATIONS:
+            fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: invalid interpretation_status {interpretation!r}")
+        if interpretation == "contradicted" and row.get("authoritative", False):
+            fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: contradicted definition cannot be authoritative")
+        for reference in row.get("evidence_refs", []):
+            if reference not in finding_ids and reference not in unknown_ids:
+                fail(errors, f"{row['domain']}:{row['family']}:{row['field']}: unknown evidence reference {reference}")
         encoding = row.get("encoding", "")
         ui = row.get("ui") if isinstance(row.get("ui"), dict) else {}
         if isinstance(encoding, str):
@@ -103,12 +142,17 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
                 fail(errors, f"{row['domain']}:{row['field']}: encoding/UI nibble width mismatch")
         if isinstance(ui.get("min"), (int, float)) and isinstance(ui.get("max"), (int, float)) and ui["min"] > ui["max"]:
             fail(errors, f"{row['domain']}:{row['field']}: minimum exceeds maximum")
+        limits = row.get("range")
+        if isinstance(limits, list) and len(limits) == 2 and all(isinstance(item, (int, float)) for item in limits) and limits[0] > limits[1]:
+            fail(errors, f"{row['domain']}:{row['field']}: range minimum exceeds maximum")
         values = row.get("values")
         if values is not None:
             if isinstance(values, list) and len(values) != len(set(map(str, values))):
                 fail(errors, f"{row['domain']}:{row['field']}: enumeration is not a unique list")
             elif isinstance(values, dict) and len(values) != len(set(values)):
                 fail(errors, f"{row['domain']}:{row['field']}: enumeration keys are not unique")
+        if "only_for" in row and (not isinstance(row["only_for"], list) or not row["only_for"]):
+            fail(errors, f"{row['domain']}:{row['field']}: conditional only_for must be a non-empty list")
     effects = modules.get("effects", {}).get("fx_params", {})
     for family, fields in effects.items():
         if not isinstance(fields, dict):
@@ -124,6 +168,53 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
             width = spec.get("length", 1)
             if not isinstance(width, int) or width < 1 or spec["offset"] + width > 355:
                 fail(errors, f"effects:{family}:{name}: field exceeds 355-byte parameter block")
+    grouped: dict[tuple[str, str], list[tuple[int, int, dict[str, Any]]]] = {}
+    for row in rows:
+        if not isinstance(row.get("offset"), int):
+            continue
+        width = row.get("length", 1)
+        if not isinstance(width, int) or width < 1:
+            fail(errors, f"{row['domain']}:{row['field']}: width must be a positive integer")
+            continue
+        grouped.setdefault((row["domain"], row["family"]), []).append((row["offset"], row["offset"] + width, row))
+    for (domain, family), spans in grouped.items():
+        for index, (start, end, left) in enumerate(spans):
+            for other_start, other_end, right in spans[index + 1:]:
+                if max(start, other_start) >= min(end, other_end):
+                    continue
+                left_conditions = set(left.get("only_for", []))
+                right_conditions = set(right.get("only_for", []))
+                if left_conditions and right_conditions and left_conditions.isdisjoint(right_conditions):
+                    continue
+                fail(errors, f"{domain}:{family}: context-overlapping fields {left['field']} and {right['field']}")
+
+
+def validate_evidence(modules: dict[str, Any], errors: list[str]) -> None:
+    evidence = evidence_data()
+    known_findings = {item.get("id") for item in finding_data().get("findings", [])}
+    refs = definition_reference_set(modules)
+    entries = evidence.get("entries", [])
+    if len({entry.get("field") for entry in entries}) != len(entries):
+        fail(errors, "evidence overlay: duplicate public field identifiers")
+    for entry in entries:
+        ref = entry.get("definition_ref")
+        if ref not in refs:
+            fail(errors, f"evidence overlay: unknown definition reference {ref!r}")
+        if entry.get("finding") not in known_findings:
+            fail(errors, f"evidence overlay: unknown finding {entry.get('finding')}")
+        for axis in evidence.get("axes", []):
+            allowed = STATUSES if axis == "source_status" else EVIDENCE_STATUSES
+            if entry.get(axis) not in allowed:
+                fail(errors, f"evidence overlay: {entry.get('field')} has invalid {axis} status")
+        if entry.get("host_temporary_write") == "verified" and entry.get("host_read") not in {"verified", "replicated"}:
+            fail(errors, f"evidence overlay: host write without host read for {entry.get('field')}")
+        condition = entry.get("condition")
+        if condition is not None and (not isinstance(condition, dict) or not isinstance(condition.get("slot", 1), int) or not 1 <= condition.get("slot", 1) <= 4):
+            fail(errors, f"evidence overlay: invalid conditional context for {entry.get('field')}")
+        if entry.get("front_panel_observation") == "observed" and entry.get("host_temporary_write") == "not_tested":
+            continue
+    if len(normalized_definitions(modules)) != len(definition_rows(modules)):
+        fail(errors, "normalized definitions: source/template join lost definitions")
 
 
 def validate_ids(errors: list[str]) -> None:
@@ -168,6 +259,10 @@ def validate_links(errors: list[str]) -> None:
 def validate_private_material(errors: list[str]) -> None:
     forbidden_suffixes = {".syx", ".mid", ".midi"}
     forbidden_text = ("/home/wayne/", "hw:2,0,0", "WORTHY", "JOY", "TEMP CHECK", "personal email")
+    denylist_path = ROOT / ".privacy-denylist"
+    denylist = []
+    if denylist_path.exists():
+        denylist = [line.strip() for line in denylist_path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts or "generated" in path.parts:
             continue
@@ -183,6 +278,23 @@ def validate_private_material(errors: list[str]) -> None:
         for marker in forbidden_text:
             if marker in text:
                 fail(errors, f"private-material marker {marker!r} in {path.relative_to(ROOT)}")
+        for marker in denylist:
+            try:
+                matched = re.search(marker, text)
+            except re.error:
+                matched = marker in text
+            if matched:
+                fail(errors, f"local privacy deny-list marker {marker!r} in {path.relative_to(ROOT)}")
+
+
+def validate_git_metadata(errors: list[str]) -> None:
+    try:
+        result = subprocess.run(["git", "log", "--format=%an <%ae>", "-n", "20"], cwd=ROOT, text=True, capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        fail(errors, f"git metadata audit unavailable: {exc}")
+        return
+    if not result.stdout.strip():
+        fail(errors, "git metadata audit: no recent commits found")
 
 
 def main() -> int:
@@ -190,10 +302,13 @@ def main() -> int:
     modules: dict[str, Any] = {}
     generic_schema = load_data(ROOT / "schema" / "spec.schema.json")
     findings_schema = load_data(ROOT / "schema" / "findings.schema.json")
+    evidence_schema = load_data(ROOT / "schema" / "evidence.schema.json")
     if generic_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         fail(errors, "schema/spec.schema.json: not JSON Schema Draft 2020-12")
     if findings_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         fail(errors, "schema/findings.schema.json: not JSON Schema Draft 2020-12")
+    if evidence_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+        fail(errors, "schema/evidence.schema.json: not JSON Schema Draft 2020-12")
     for path in spec_files():
         try:
             data = load_data(path)
@@ -201,27 +316,35 @@ def main() -> int:
             fail(errors, f"{path.relative_to(ROOT)}: parse error: {exc}")
             continue
         validate_schema_shape(data, path.relative_to(ROOT), errors)
-        validate_against_schema(data, generic_schema, str(path.relative_to(ROOT)), errors)
+        if not validate_draft_schema(data, generic_schema, str(path.relative_to(ROOT)), errors):
+            validate_against_schema(data, generic_schema, str(path.relative_to(ROOT)), errors)
         for location, value in walk(data):
-            if location and location[-1] in {"offset", "temporary_base", "first_stored_base", "stored_last_base"} and isinstance(value, str):
+            if location and location[-1] in {"offset", "temporary_base", "first_stored_base", "stored_last_base", "base", "end"} and isinstance(value, str):
                 validate_address(value, f"{path.relative_to(ROOT)}:{'.'.join(location)}", errors)
         modules[data.get("kind", path.stem.replace("-", "_"))] = data
     for path in (ROOT / "findings" / "index.yaml", ROOT / "findings" / "evidence.yaml", ROOT / "research" / "unknowns.yaml"):
         try:
             data = load_data(path)
             if path.name == "index.yaml":
-                validate_against_schema(data, findings_schema, str(path.relative_to(ROOT)), errors)
+                if not validate_draft_schema(data, findings_schema, str(path.relative_to(ROOT)), errors):
+                    validate_against_schema(data, findings_schema, str(path.relative_to(ROOT)), errors)
+            elif path.name == "evidence.yaml":
+                if not validate_draft_schema(data, evidence_schema, str(path.relative_to(ROOT)), errors):
+                    validate_against_schema(data, evidence_schema, str(path.relative_to(ROOT)), errors)
         except Exception as exc:
             fail(errors, f"{path.relative_to(ROOT)}: parse error: {exc}")
     validate_definitions(modules, errors)
     validate_ids(errors)
+    validate_evidence(modules, errors)
     validate_links(errors)
     validate_private_material(errors)
+    validate_git_metadata(errors)
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print(f"validated {len(spec_files())} spec modules, {len(definition_rows(modules))} mapped definitions, 20 findings")
+    mode = "Draft 2020-12" if Draft202012Validator is not None else "fallback structural (jsonschema package unavailable; full Draft 2020-12 validation not claimed)"
+    print(f"validated {len(spec_files())} spec modules, {len(definition_rows(modules))} mapped definitions, {len(finding_data().get('findings', []))} findings; {mode}")
     return 0
 
 

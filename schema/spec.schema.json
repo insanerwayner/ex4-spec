@@ -5,18 +5,46 @@
   "type": "object",
   "required": ["schema_version", "kind", "provenance"],
   "properties": {
-    "schema_version": {"type": "string"},
+    "schema_version": {"type": "string", "minLength": 1},
     "kind": {"type": "string", "minLength": 1},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "memory": {"$ref": "#/$defs/container"},
+    "area": {"$ref": "#/$defs/container"},
+    "assignments": {"$ref": "#/$defs/container"},
+    "memory_midi": {"$ref": "#/$defs/container"},
+    "fx_params": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}}}
+  },
+  "additionalProperties": true,
+  "$defs": {
     "provenance": {
       "type": "object",
       "required": ["source", "source_status"],
+      "properties": {"source": {"type": "string", "minLength": 1}, "source_status": {"type": "string", "minLength": 1}, "as_of": {"type": "string"}},
+      "additionalProperties": true
+    },
+    "container": {
+      "type": "object",
       "properties": {
-        "source": {"type": "string", "minLength": 1},
+        "fields": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}}
+      },
+      "additionalProperties": true
+    },
+    "field": {
+      "type": "object",
+      "required": ["offset", "source_status"],
+      "properties": {
+        "offset": {"oneOf": [{"type": "string", "pattern": "^[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3}(?:\\s*/\\s*[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){2,3})*$"}, {"type": "integer", "minimum": 0}]},
+        "length": {"type": "integer", "minimum": 1},
+        "encoding": {"type": "string"},
         "source_status": {"type": "string", "minLength": 1},
-        "as_of": {"type": "string"}
+        "interpretation_status": {"enum": ["source_only", "supported", "observed", "correlated", "inferred", "contradicted", "disputed", "unknown"]},
+        "authoritative": {"type": "boolean"},
+        "values": {"type": ["array", "object"]},
+        "condition": {"type": ["string", "object"]},
+        "only_for": {"type": "array"},
+        "ui": {"type": "object"}
       },
       "additionalProperties": true
     }
-  },
-  "additionalProperties": true
+  }
 }

@@ -9,7 +9,7 @@
     "kind": {"const": "findings"},
     "provenance": {"type": "object"},
     "classification_vocabulary": {"type": "array", "items": {"type": "string"}},
-    "verification_axes": {"type": "array", "items": {"type": "string"}},
+    "verification_axes": {"type": "array", "minItems": 1, "items": {"type": "string"}},
     "findings": {
       "type": "array",
       "items": {
@@ -19,7 +19,12 @@
           "id": {"type": "string", "pattern": "^F-[0-9]{4}$"},
           "title": {"type": "string"},
           "classification": {"type": "string"},
-          "verification": {"type": "object"}
+          "verification": {
+            "type": "object",
+            "required": ["address", "read_behavior", "encoding", "display_correlation", "numeric_boundaries", "temporary_write", "restoration", "persistent_write", "audio_behavior"],
+            "additionalProperties": false,
+            "patternProperties": {"^[a-z_]+$": {"type": "string"}}
+          }
         },
         "additionalProperties": true
       }

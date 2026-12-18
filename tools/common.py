@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -77,3 +78,100 @@ def finding_data() -> dict[str, Any]:
 
 def evidence_data() -> dict[str, Any]:
     return load_data(ROOT / "findings" / "evidence.yaml")
+
+
+def address_value(value: str | list[int] | tuple[int, ...]) -> int:
+    """Decode a 3- or 4-digit base-128 address/offset."""
+    digits = [int(part, 16) for part in value.split()] if isinstance(value, str) else [int(part) for part in value]
+    if len(digits) not in (3, 4):
+        raise ValueError(f"base-128 value needs 3 or 4 digits: {value!r}")
+    if any(not 0 <= digit <= 0x7F for digit in digits):
+        raise ValueError(f"base-128 digit outside 7-bit range: {value!r}")
+    result = 0
+    for digit in digits:
+        result = result * 128 + digit
+    return result
+
+
+def format_address(value: int) -> str:
+    if not isinstance(value, int) or value < 0 or value >= 128 ** 4:
+        raise ValueError(f"address outside four-digit base-128 range: {value!r}")
+    digits = []
+    for power in (3, 2, 1, 0):
+        divisor = 128 ** power
+        digits.append((value // divisor) % 128)
+    return " ".join(f"{digit:02X}" for digit in digits)
+
+
+def checksum(body: list[int] | tuple[int, ...]) -> int:
+    if any(not isinstance(byte, int) or not 0 <= byte <= 0x7F for byte in body):
+        raise ValueError("checksum body must contain seven-bit integers")
+    return (-sum(body)) & 0x7F
+
+
+def evidence_index() -> dict[str, list[dict[str, Any]]]:
+    result: dict[str, list[dict[str, Any]]] = {}
+    for entry in evidence_data().get("entries", []):
+        result.setdefault(entry.get("definition_ref", ""), []).append(entry)
+    return result
+
+
+def definition_reference_set(modules: dict[str, Any]) -> set[str]:
+    refs = {f"{row['domain']}:{row['family']}:{row['field']}" if row["family"] else f"{row['domain']}:{row['field']}" for row in definition_rows(modules)}
+    refs.update({f"memory-header:FX{slot}:{field}" for slot in range(1, 5) for field in ("ON/OFF", "TYPE")})
+    refs.add("interpretation:routing.layout_code")
+    return refs
+
+
+def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return stable field-level records for clients and coverage, with evidence joined by reference."""
+    joined = evidence_index()
+    result = []
+    for row in definition_rows(modules):
+        source_id = f"{row['domain']}:{row['family']}:{row['field']}" if row["family"] else f"{row['domain']}:{row['field']}"
+        raw_offset = row.get("offset")
+        if isinstance(raw_offset, str):
+            if "/" in raw_offset or "…" in raw_offset or "..." in raw_offset:
+                parts = [part.strip() for part in re.split(r"\s*/\s*|\s*…\s*|\s*\.\.\.\s*", raw_offset) if part.strip()]
+                offset = {"representation": "composite", "digits": raw_offset, "parts": parts, "width_bytes": None}
+            else:
+                offset = {"representation": "base128", "digits": raw_offset, "numeric": address_value(raw_offset), "width_bytes": len(raw_offset.split())}
+            space = "preset-relative" if row["domain"] == "memory" else "system-relative"
+        else:
+            offset = {"representation": "relative-bytes", "numeric": raw_offset, "width_bytes": 1}
+            space = {"memory-midi": "memory-midi-record", "assignment": "assignment-record", "effect": "effect-parameter-block"}.get(row["domain"], row["domain"])
+        width = row.get("length", 1)
+        ui = row.get("ui") if isinstance(row.get("ui"), dict) else {}
+        display_range = ui.get("min"), ui.get("max")
+        if display_range == (None, None) and isinstance(row.get("range"), list) and len(row["range"]) == 2:
+            display_range = tuple(row["range"])
+        raw_range = None
+        if display_range != (None, None) and all(isinstance(item, (int, float)) for item in display_range):
+            scale = ui.get("scale", 1)
+            add = ui.get("add", 0)
+            if isinstance(scale, (int, float)) and scale != 0 and isinstance(add, (int, float)):
+                raw_range = [display_range[0] / scale + add, display_range[1] / scale + add]
+        encoding = {
+            "name": row.get("encoding", "unknown"),
+            "width_bytes": width,
+            "nibbles": ui.get("nibbles"),
+            "display_range": list(display_range) if display_range != (None, None) else None,
+            "raw_range": raw_range,
+            "enumeration": row.get("values"),
+        }
+        interpretation_status = row.get("interpretation_status", "source_only")
+        module_kind = {"memory": "memory", "memory-midi": "memory-midi", "assignment": "assignments", "effect": "effects", "system": "system"}.get(row["domain"], row["domain"])
+        item = {
+            "id": source_id,
+            "domain": row["domain"],
+            "family": row["family"],
+            "field": row["field"],
+            "address": {"space": space, "offset": offset, "width_bytes": width},
+            "encoding": encoding,
+            "condition": row.get("condition") or ({"only_for": row["only_for"]} if "only_for" in row else None),
+            "source_claim": {"status": row.get("source_status"), "source": modules.get(module_kind, {}).get("provenance", {}).get("source")},
+            "interpretation": {"status": interpretation_status, "authoritative": row.get("authoritative", interpretation_status != "contradicted"), "superseded_by": row.get("superseded_by"), "uncertainty": row.get("uncertainty")},
+            "evidence_refs": [{"finding": e.get("finding"), "field": e.get("field"), "scope": e.get("scope")} for e in joined.get(source_id, [])],
+        }
+        result.append(item)
+    return sorted(result, key=lambda item: item["id"])
