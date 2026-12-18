@@ -202,6 +202,9 @@ def main() -> int:
             continue
         validate_schema_shape(data, path.relative_to(ROOT), errors)
         validate_against_schema(data, generic_schema, str(path.relative_to(ROOT)), errors)
+        for location, value in walk(data):
+            if location and location[-1] in {"offset", "temporary_base", "first_stored_base", "stored_last_base"} and isinstance(value, str):
+                validate_address(value, f"{path.relative_to(ROOT)}:{'.'.join(location)}", errors)
         modules[data.get("kind", path.stem.replace("-", "_"))] = data
     for path in (ROOT / "findings" / "index.yaml", ROOT / "findings" / "evidence.yaml", ROOT / "research" / "unknowns.yaml"):
         try:
