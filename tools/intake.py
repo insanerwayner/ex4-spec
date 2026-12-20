@@ -118,7 +118,7 @@ def check_submission(path: Path) -> tuple[int, list[str]]:
     if sub["status"] == "withdrawn":
         out.append(f"  withdrawn: {sub.get('withdrawn_reason', '')}")
         return 0, out
-    out.append(f"  contents {len(sub['observations'])} observations, {len(sub['statements'])} statements, {len(sub['proposed_changes'])} proposed changes, {len(sub.get('decisions_requested', []))} decisions requested")
+    out.append(f"  contents {len(sub['observations'])} observations, {len(sub['statements'])} statements, {len(sub.get('proposed_changes', []))} proposed changes, {len(sub.get('decisions_requested', []))} decisions requested")
     results = staleness(sub, export)
     for item in results:
         if item["state"] == "unknown_definition":
@@ -132,7 +132,7 @@ def check_submission(path: Path) -> tuple[int, list[str]]:
         return 1, [f"INVALID {path.name}"] + [f"  - {e}" for e in errors]
     out.append("  scaffold (for the reviewer; ids and interpretation are assigned by the specification)")
     out.append(f"    finding: classification suggested {sub.get('suggested_classification')!r}; extends {', '.join(sub.get('extends', [])) or 'nothing'}")
-    refs = sorted({c["definition_ref"] for c in sub["proposed_changes"]} | {a["definition_ref"] for a in sub.get("evidence_axes", [])})
+    refs = sorted({c["definition_ref"] for c in sub.get("proposed_changes", [])} | {a["definition_ref"] for a in sub.get("evidence_axes", [])})
     for ref in refs:
         out.append(f"    evidence entry: {ref}")
     stale = [item for item in results if item["state"] == "stale"]

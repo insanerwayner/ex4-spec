@@ -281,6 +281,17 @@ class IntakeToolTests(unittest.TestCase):
         self.assertEqual(status, 0, text)
         self.assertIn("already_applied", text)
 
+    def test_a_submission_with_no_proposed_changes_is_checked_not_crashed(self):
+        def drop(c):
+            c.pop("proposed_changes", None)
+            for statement in c["statements"]:
+                statement.pop("supports", None)
+
+        status, lines = self._check(drop)
+        text = "\n".join(lines)
+        self.assertEqual(status, 0, text)
+        self.assertIn("0 proposed changes", text)
+
     def test_a_change_whose_from_no_longer_matches_is_stale_not_invalid(self):
         status, lines = self._check(lambda c: c["proposed_changes"][0].update({"from": 7, "to": 3}))
         self.assertEqual(status, 2, "\n".join(lines))

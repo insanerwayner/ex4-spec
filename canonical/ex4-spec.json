@@ -475,7 +475,7 @@
         {
           "field": "assignment.assign_mode_offset",
           "finding": "F-0026",
-          "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested"
+          "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; one host DT1 of 01 to A7 read back as 01 and a second DT1 of 00 restored it, panel not looked at, once on one slot (F-0032); the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested"
         }
       ],
       "family": "",
@@ -23746,11 +23746,11 @@
         "finding": "F-0026",
         "front_panel_observation": "observed",
         "host_read": "verified",
-        "host_temporary_write": "not_tested",
+        "host_temporary_write": "observed",
         "independent_replication": "observed",
         "persistent_write": "not_tested",
         "restoration": "observed",
-        "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested",
+        "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; one host DT1 of 01 to A7 read back as 01 and a second DT1 of 00 restored it, panel not looked at, once on one slot (F-0032); the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested",
         "semantic_confidence": "observed",
         "source_status": "confirmed"
       },
@@ -24701,6 +24701,39 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0032",
+        "limitations": "One field, one slot, one write and one restore. The front panel was not looked at, so what the pedal displayed is unknown. It does not show persistence: whether a temporary write survives a power-off or a recall is untested (U-PERSIST-001). Only two bytes outside the field were watched. The echo comes from the THRU setting and is not evidence that the write was applied; only the readback was. Whether a DT1 is echoed with other THRU settings, or a longer write behaves the same, is untested. This repeats on a new field the temporary-write path AEX4 recorded in F-0010 and F-0011, with an independent client. One pedal; firmware unrecorded",
+        "method": "One host DT1 of one byte (01) to the ASSIGN MODE field of the A7 temporary assignment record, which read 00 beforehand, with the value predicted before the run; a read of the same field returned 01; a second DT1 of 00 returned it to 00. The two neighbouring fields, MODE and SW, were read before and after. The operator previewed the batch with a read-only run, then confirmed the write at their own terminal. USB IN THRU was set to USB OUT (operator-stated)",
+        "related": [
+          "F-0010",
+          "F-0011",
+          "F-0026",
+          "F-0030"
+        ],
+        "remaining_unknowns": [
+          "panel display of a host-written ASSIGN MODE",
+          "persistence of a temporary write",
+          "longer writes and other THRU settings",
+          "firmware scope"
+        ],
+        "scope": "TEMP assignment record A7 (a MEMORY-mode slot), one pedal, one host, 2026-12-20: two DT1 writes of one byte each. After each write the only traffic was the exact echo of the DT1 and MIDI clock bytes (7 and 8 within the 0.1 s listening interval); no other frame arrived, and the read sent straight afterwards was answered normally. MODE and SW were 00 before and after. All nine exchanges of the session finished with no stray input",
+        "title": "An independent client's one-byte DT1 write to A7's ASSIGN MODE in the temporary sound read back and was restored; the pedal sent no acknowledgement, only the echo its THRU setting passes",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
       }
     ],
     "intake": {
@@ -24827,6 +24860,25 @@
           "unknowns": [
             "U-BYTE-002"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.5",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:ASSIGN MODE"
+          ],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0032"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0032: one host DT1 of 01 to A7's ASSIGN MODE in the temporary sound read back as 01 and a second DT1 of 00 restored it, the two watched neighbours did not move, and the pedal sent no acknowledgement, only the exact echo its THRU setting passes and clock bytes. The submission has no proposed changes; the specification moved the host_temporary_write axis of assignment:ASSIGN MODE from not_tested to observed. The submission's inferred statement that other fields and slots behave the same is not recorded as a finding. It repeats on a new field the temporary-write path AEX4 recorded in F-0010 and F-0011, so it is a replication by an independent client and not a first. The submission's accompanying transport note (no acknowledgement frame, the DT1 echo, a normal read straight after a write) is taken into protocol.transport, scoped to the two writes. The workbench's write-mode design, confirmation flow and policy are client policy and are not recorded.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-first-temporary-write-a7-assign-mode",
+          "unknowns": [
+            "U-PERSIST-001",
+            "U-PROTO-002"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -24843,7 +24895,7 @@
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field. F-0032 (from the workbench) followed on 2026-12-20 from its first host write to the temporary sound, the only workbench finding that is not reads only.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -32891,8 +32943,8 @@
         "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
       },
       "transport": {
-        "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
-        "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo.",
+        "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback. Two one-byte host writes to the temporary sound (F-0032) were followed by no frame other than the THRU echo and clock bytes, and the readback showed the effect; the echo is not evidence that a write was applied.",
+        "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo. With USB IN THRU set to USB OUT a DT1 write was echoed exactly too, within the quiet interval after it (F-0032).",
         "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
         "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
         "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect. After a deliberate cable pull the card was usable again under the same card name about 8 seconds later, and the same reads gave identical replies through a USB MIDI router and directly (F-0031).",
@@ -33228,8 +33280,8 @@
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
     "transport": {
-      "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
-      "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo.",
+      "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback. Two one-byte host writes to the temporary sound (F-0032) were followed by no frame other than the THRU echo and clock bytes, and the readback showed the effect; the echo is not evidence that a write was applied.",
+      "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo. With USB IN THRU set to USB OUT a DT1 write was echoed exactly too, within the quiet interval after it (F-0032).",
       "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
       "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
       "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect. After a deliberate cable pull the card was usable again under the same card name about 8 seconds later, and the same reads gave identical replies through a USB MIDI router and directly (F-0031).",
@@ -33309,7 +33361,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.4",
+  "revision": "2026-12-20.5",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
