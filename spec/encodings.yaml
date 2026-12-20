@@ -21,7 +21,7 @@
     "rate_bpm_notes": "For the documented BPM_NOTES table, raw 101-118 select the listed subdivisions; existing R4 samples include TREMOLO raw 0, 100, 101, 109, 110, 118 and raw 109 = 1/4 across PAN, TREMOLO, CHORUS, and VIBRATO. The broader rate mapping remains source-derived/correlated, not audio-verified."
   },
   "display_conversion": {
-    "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 74.",
+    "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 116 (0x74); observed pairs: 0x04 0x09 = 73 and 0x0D 0x05 = 213 on MASTER BPM (F-0023). An earlier revision of this text said decimal 74, which contradicts its own rule.",
     "numeric": "Apply raw = display / scale + add using the field's UI metadata; reject values outside the declared raw and display windows.",
     "enumerations": "Do not use a global index table. Resolve values through the field or named enumeration, and preserve conditional applicability."
   },

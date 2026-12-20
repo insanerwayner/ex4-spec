@@ -72,6 +72,35 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(repeated["calculated_end"], repeated["end"])
         self.assertEqual(repeated["calculated_end_numeric"], repeated["end_numeric"])
 
+    def test_assignment_record_layout_follows_workbench_findings(self):
+        fields = {row["field"]: row for row in definition_rows(self.modules) if row["domain"] == "assignment"}
+        # F-0026: the mode offsets are swapped relative to the source mapping.
+        self.assertEqual((fields["ASSIGN MODE"]["offset"], fields["MODE"]["offset"]), (1, 4))
+        self.assertEqual(fields["ASSIGN MODE"]["superseded_claim"]["offset"], 4)
+        self.assertEqual(fields["MODE"]["superseded_claim"]["offset"], 1)
+        # F-0027: TARGET is the four-byte unit the pedal answers; PREF? is superseded by it.
+        self.assertEqual((fields["TARGET"]["offset"], fields["TARGET"]["length"], fields["TARGET"]["ui"]["nibbles"]), (5, 4, 4))
+        normalized = {row["id"]: row for row in normalized_definitions(self.modules)}
+        self.assertFalse(normalized["assignment:PREF?"]["interpretation"]["authoritative"])
+        self.assertEqual(normalized["assignment:PREF?"]["interpretation"]["superseded_by"], "assignment:TARGET")
+        self.assertTrue(normalized["assignment:TARGET"]["interpretation"]["authoritative"])
+        # Authoritative assignment fields must not overlap one another.
+        spans = sorted((row["offset"], row["offset"] + row.get("length", 1), name) for name, row in fields.items()
+                       if isinstance(row.get("offset"), int) and row.get("authoritative", True))
+        for (_, end, left), (start, _, right) in zip(spans, spans[1:]):
+            self.assertLessEqual(end, start, f"{left} overlaps {right}")
+
+    def test_overlap_check_ignores_only_superseded_rows(self):
+        errors = []
+        validate_definitions(self.modules, errors)
+        self.assertEqual(errors, [])
+        broken = copy.deepcopy(self.modules)
+        broken["assignments"]["assignments"]["fields"]["PREF?"].pop("authoritative")
+        broken["assignments"]["assignments"]["fields"]["PREF?"].pop("interpretation_status")
+        errors = []
+        validate_definitions(broken, errors)
+        self.assertTrue(any("PREF?" in item and "overlapping" in item for item in errors), errors)
+
     def test_repeated_offset_validation_rejects_wrong_count_or_end(self):
         schema = load_data(ROOT / "schema" / "spec.schema.json")
         bad = copy.deepcopy(self.modules["system"])

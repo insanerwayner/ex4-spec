@@ -218,6 +218,9 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
             for other_start, other_end, right in spans[index + 1:]:
                 if max(start, other_start) >= min(end, other_end):
                     continue
+                # A contradicted, non-authoritative row keeps its source offset for traceability and may overlap its replacement.
+                if any(item.get("interpretation_status") == "contradicted" or item.get("authoritative") is False for item in (left, right)):
+                    continue
                 left_conditions = set(left.get("only_for", []))
                 right_conditions = set(right.get("only_for", []))
                 if left_conditions and right_conditions and left_conditions.isdisjoint(right_conditions):

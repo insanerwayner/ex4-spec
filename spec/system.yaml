@@ -11,12 +11,22 @@
       "MEM EXTENT MIN": {
         "offset": "00 00 00",
         "encoding": "nib2, 0 = U001",
-        "source_status": "confirmed"
+        "source_status": "confirmed",
+        "interpretation_status": "observed",
+        "ui": {
+          "nibbles": 2
+        },
+        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
       },
       "MEM EXTENT MAX": {
         "offset": "00 00 02",
         "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
-        "source_status": "confirmed"
+        "source_status": "confirmed",
+        "interpretation_status": "observed",
+        "ui": {
+          "nibbles": 2
+        },
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
       },
       "FOOTSW-instelling (aan/uit)": {
         "offset": "00 00 04",
@@ -71,7 +81,9 @@
         },
         "length": 23,
         "encoding": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
-        "source_status": "confirmed"
+        "source_status": "confirmed",
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
       },
       "S/R MODE": {
         "offset": "00 00 05",

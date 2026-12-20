@@ -554,8 +554,14 @@
       },
       "MIXER A/B BALANCE": {
         "offset": "01 60 03",
-        "encoding": "u8 0-100; shown as A:B = (100-value):value",
+        "encoding": "u8 0-100; panel shows A:B = min(100, 2*(100-value)) : min(100, 2*value)",
         "source_status": "assumed",
+        "interpretation_status": "correlated",
+        "superseded_claim": {
+          "encoding": "u8 0-100; shown as A:B = (100-value):value",
+          "status": "contradicted by F-0022"
+        },
+        "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved.",
         "ui": {
           "kind": "num",
           "min": 0,
@@ -567,6 +573,8 @@
         "offset": "01 60 04",
         "encoding": "nib2, 0-200; 100 = 0:0 (midden)",
         "source_status": "assumed",
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved.",
         "ui": {
           "kind": "num",
           "min": 0,

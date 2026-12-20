@@ -6,7 +6,7 @@ The reference currently documents:
 
 - Roland-style SysEx framing, RQ1 and DT1, checksums, seven-bit bytes, and four-byte base-128 addresses.
 - The sparse TEMP and stored-memory layout, source mapping labels, common encodings, value tables, effect families, algorithms, parameter banks, MEMORY MIDI, assignments, and SYSTEM fields.
-- Sanitized AEX4 findings F-0001 through F-0020, including the verified temporary-only write cases and the routing/STRUCTURE correction.
+- Sanitized AEX4 findings F-0001 through F-0020, including the verified temporary-only write cases and the routing/STRUCTURE correction, and read-only verification-workbench findings F-0021 through F-0027 (memory extent width, A/B BALANCE display, nibble order, system assignment, assignment unit layout, assignment mode offsets, assignment TARGET position).
 - A separate evidence model for source provenance, independent observation, display correlation, temporary writes, restoration, persistence, and audio behavior.
 - Known unknowns, contradictions, blocked operations, and publication gaps.
 - A sanitized E4 qualification summary: 44 direct field/slot demonstrations, 44 temporary edits, 44 restorations, and byte-identical final comparisons.

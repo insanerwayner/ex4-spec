@@ -25,6 +25,11 @@
       "recorded_revision_examples": [{"revision": "c8b7381", "role": "later audit record that independently reproduced the three-byte routing code"}]
     }
   },
+  "workbench_findings": {
+    "role": "F-0021 through F-0027: read-only verification findings from the EX-4 verification workbench, an independent client of this specification",
+    "status": "independent hardware evidence on one pedal; not an upstream source revision and not AEX4 evidence",
+    "scope": "canonical revision s3 as exported on 2026-12-19 (F-0021 to F-0025) and 2026-12-20 (F-0026, F-0027, and extensions of F-0022, F-0024 and F-0025); the operator changed panel settings, the host sent reads only, no write, firmware unrecorded; raw captures and journals stay private"
+  },
   "claim_layers": [
     "source_claim",
     "current_interpretation",

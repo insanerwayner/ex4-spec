@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-20
+
+- Added verification-workbench findings F-0026 (assignment mode offsets) and F-0027 (assignment TARGET position) with evidence-overlay entries; extended F-0022 (A/B BALANCE at stored 49 and 51, now eight pairs), F-0024 (SYSTEM assignment parts 5 and 6 paired with the panel, parts 2-4 consistent with the guide) and F-0025 (window behaviour confirmed on all eight slots). Reads only, one pedal, firmware unrecorded.
+- `assignment:ASSIGN MODE` moved from record offset 4 to 1 and `assignment:MODE` from offset 1 to 4; interpretation `observed` on slots A7 and A8, A1-A6 untested; source offsets kept as `superseded_claim`.
+- `assignment:TARGET` is now a four-nibble unit at record offset 5 (was a three-nibble unit at offset 6), equal to the position in the Parameter Guide's TARGET list; interpretation `correlated`. The width is a specification decision: the leading byte cannot be set by any of the 1380 entries, and the pedal answers only the whole four-byte unit.
+- `assignment:PREF?` is `contradicted`, non-authoritative and superseded by `assignment:TARGET`; its source offset moved into `superseded_claim` because it overlaps the TARGET unit. PREF is byte 0 of the SYSTEM-ASSIGN record only.
+- `system:SYSTEM-ASSIGN 1-8` interpretation `correlated`; noted PRESET labels `MEMORY É` and `MEMORY Ç` as probable text artefacts, kept as printed.
+- `memory:MIXER A/B BALANCE` uncertainty updated: eight pairs, four predicted, including the knee at 49 and 51.
+- Added unknowns U-ADDR-003, U-BYTE-002 and U-ENUM-002; reworded U-ADDR-002 and U-ENC-003.
+- This is a breaking change for consumers that read the assignment record by offset: re-export, re-pin and re-validate downstream. The export revision label `s3` is unchanged; the SHA-256 differs.
+
+## 2026-12-19
+
+- Added verification-workbench findings F-0021 through F-0025 (read-only, one pedal, firmware unrecorded) with evidence-overlay entries and a separate provenance layer.
+- `system:MEM EXTENT MIN` and `MAX` now declare `nibbles: 2` (two wire bytes of two nibbles); interpretation `observed`.
+- `memory:MIXER A/B BALANCE` display text corrected to the saturating form; the source text is kept as `superseded_claim`; interpretation `correlated`.
+- `memory:MIXER SPREAD` interpretation `correlated`; `assignment:PREF?` and `assignment:TARGET` marked `disputed` with offsets and source labels unchanged.
+- Corrected the nib2 worked example (`07 04` is 116, not 74).
+- Added unknowns U-ENC-002, U-ENC-003 and U-ADDR-002; reworded U-ENC-001.
+
 ## 2026-12-18
 
 - Created the standalone EX-4 specification baseline from existing local AEX4 records.
