@@ -204,7 +204,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
+          "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
           "values": [
             "PRESET",
             "MANUAL"
@@ -243,7 +243,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
           "values": [
             "TOGGLE",
             "MOMENT"
@@ -475,7 +475,7 @@
         {
           "field": "assignment.assign_mode_offset",
           "finding": "F-0026",
-          "scope": "PRESET to MANUAL changed only record offset 1 on slots A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read; restored to baseline; slots A1-A6 untested"
+          "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested"
         }
       ],
       "family": "",
@@ -485,7 +485,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
+        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -589,7 +589,7 @@
         {
           "field": "assignment.mode_offset",
           "finding": "F-0026",
-          "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 in MANUAL; the A7 prediction was fixed before the read; restored to baseline; the SYSTEM byte 5 reading is by alignment and inferred"
+          "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 in MANUAL; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; the SYSTEM byte 5 reading is by alignment and inferred"
         }
       ],
       "family": "",
@@ -599,7 +599,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte."
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -23749,8 +23749,8 @@
         "host_temporary_write": "not_tested",
         "independent_replication": "observed",
         "persistent_write": "not_tested",
-        "restoration": "not_tested",
-        "scope": "PRESET to MANUAL changed only record offset 1 on slots A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read; restored to baseline; slots A1-A6 untested",
+        "restoration": "observed",
+        "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested",
         "semantic_confidence": "observed",
         "source_status": "confirmed"
       },
@@ -23764,8 +23764,8 @@
         "host_temporary_write": "not_tested",
         "independent_replication": "observed",
         "persistent_write": "not_tested",
-        "restoration": "not_tested",
-        "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 in MANUAL; the A7 prediction was fixed before the read; restored to baseline; the SYSTEM byte 5 reading is by alignment and inferred",
+        "restoration": "observed",
+        "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 in MANUAL; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; the SYSTEM byte 5 reading is by alignment and inferred",
         "semantic_confidence": "observed",
         "source_status": "confirmed"
       },
@@ -24526,19 +24526,19 @@
         "classification": "observed",
         "firmware": "unrecorded",
         "id": "F-0026",
-        "limitations": "Two of eight slots; A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2 ASSIGN MODE, byte 5 MODE) and the claim that the MODE byte is populated in PRESET records rest on the A8 alignment and the Parameter Guide's preset table, not on an isolating panel change in a SYSTEM record. One pedal",
-        "method": "Panel-guided reads of the full temporary assignment record and the SYSTEM record before and after the operator changed ASSIGN MODE (PRESET to MANUAL) and then MODE (TOGGLE to MOMENT) on slot A8, repeated on slot A7 with both transitions predicted before the read; each run restored the panel and compared against the baseline. An earlier A7 run whose MODE step was mis-entered is excluded",
+        "limitations": "Four of eight slots (A1, A4, A7, A8); A2, A3, A5 and A6 are untested for the swap, and the SYSTEM record did not change at any step on A1 or A4. The SYSTEM-record alignment (byte 2 ASSIGN MODE, byte 5 MODE) and the claim that the MODE byte is populated in PRESET records rest on the A8 alignment and the Parameter Guide's preset table, not on an isolating panel change in a SYSTEM record. One pedal",
+        "method": "Panel-guided reads of the full temporary assignment record and the SYSTEM record before and after the operator changed ASSIGN MODE (PRESET to MANUAL) and then MODE (TOGGLE to MOMENT) on slot A8, repeated on slot A7 with both transitions predicted before the read; each run restored the panel and compared against the baseline. An earlier A7 run whose MODE step was mis-entered is excluded. Extended 2026-12-20 with the same five-step run on A1 and A4, each with PREF=MEMORY and SW=OFF, the step predictions fixed in the research preset before the reads, and both slots and the SYSTEM records read back identical afterwards",
         "related": [
           "F-0024",
           "F-0025",
           "F-0027"
         ],
         "remaining_unknowns": [
-          "slots A1-A6",
+          "slots A2, A3, A5 and A6",
           "an isolating panel change in a SYSTEM record",
           "firmware scope"
         ],
-        "scope": "TEMP assignment records A7 and A8 with PREF=MEMORY, one pedal; the operator changed settings on the panel and the host sent reads only",
+        "scope": "TEMP assignment records A1, A4, A7 and A8 with PREF=MEMORY, one pedal; the operator changed settings on the panel and the host sent reads only",
         "title": "Assignment ASSIGN MODE and MODE sit at the opposite record offsets to the source mapping",
         "verification": {
           "address": "observed",
@@ -24548,7 +24548,7 @@
           "numeric_boundaries": "unknown",
           "persistent_write": "unknown",
           "read_behavior": "replicated",
-          "restoration": "unknown",
+          "restoration": "observed",
           "temporary_write": "unknown"
         }
       },
@@ -24808,6 +24808,25 @@
             "U-PROTO-001",
             "U-PROTO-002"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.4",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:ASSIGN MODE",
+            "assignment:MODE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0026"
+          ],
+          "origin": "submission",
+          "reason": "Applied as proposed: the swapped ASSIGN MODE and MODE offsets held on A1 and A4 as on A7 and A8, with the step predictions fixed in the research preset, both slots restored, and the SYSTEM record unchanged at every step. F-0026 is extended and the two definitions' uncertainty text now names A1, A4, A7 and A8 as tested and A2, A3, A5 and A6 as untested. The restoration axis moves to observed on both definitions. The inferred statement that the swap holds on every slot is not recorded as a finding: it is the submission's inference and the remaining slots stay in U-BYTE-002.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-assignment-modes-a1-a4",
+          "unknowns": [
+            "U-BYTE-002"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -24824,7 +24843,7 @@
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -25855,7 +25874,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
+            "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
             "values": [
               "PRESET",
               "MANUAL"
@@ -25894,7 +25913,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
             "values": [
               "TOGGLE",
               "MOMENT"
@@ -33290,7 +33309,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.3",
+  "revision": "2026-12-20.4",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

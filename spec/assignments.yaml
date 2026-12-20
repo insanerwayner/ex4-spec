@@ -115,7 +115,7 @@
           "offset": 4,
           "status": "contradicted by F-0026"
         },
-        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
+        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
         "values": [
           "PRESET",
           "MANUAL"
@@ -172,7 +172,7 @@
           "offset": 1,
           "status": "contradicted by F-0026"
         },
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
         "values": [
           "TOGGLE",
           "MOMENT"
