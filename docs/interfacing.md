@@ -29,7 +29,7 @@ Transport choice, receive timeouts and quiet intervals, request budgets and rate
 
 ## Transport facts the specification does state
 
-The frame has no transaction identifier, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal (`protocol.transport.exchange_identity`). Reply timing in one session and a USB outage on one host are findings, scoped as such: [F-0028](../findings/index.yaml) and [F-0029](../findings/index.yaml), summarized in [timing.md](timing.md). Read windows must start on a parameter-unit boundary and cover whole units: the pedal answered only whole units in the fields tested ([F-0021](../findings/index.yaml), [F-0025](../findings/index.yaml)). Quiet intervals, timeouts and locking remain each client's policy.
+The frame has no transaction identifier, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal (`protocol.transport.exchange_identity`). Reply timing in one session, a USB outage on one host, the echo that follows the pedal's THRU settings, and a router-versus-direct comparison are findings, scoped as such: [F-0028](../findings/index.yaml), [F-0029](../findings/index.yaml), [F-0030](../findings/index.yaml) and [F-0031](../findings/index.yaml), summarized in [timing.md](timing.md). A client therefore must not require the echo, and must not assume it is absent. Read windows must start on a parameter-unit boundary and cover whole units: the pedal answered only whole units in the fields tested ([F-0021](../findings/index.yaml), [F-0025](../findings/index.yaml)). Quiet intervals, timeouts and locking remain each client's policy.
 
 ## When the answer is not here
 

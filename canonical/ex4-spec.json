@@ -24640,6 +24640,67 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0030",
+        "limitations": "Only off and USB OUT were tried for USB IN THRU and MIDI IN THRU stayed off, so the effect of MIDI IN THRU and of the MIDI OUT and MIDI&USB options on what arrives at the USB port is untested here (an earlier AEX4 record of an echo with both settings at MIDI&USB was not re-checked). The echo repeated the request exactly; whether the pedal passes any input through or reacts only to well-formed requests was not tested, and an unanswered read was echoed too, so an echo does not show that a reply will follow. One pedal; firmware unrecorded",
+        "method": "The same read-only RQ1 reads repeated unchanged across three sessions on 2026-12-20 (a single read, ten repeats, a deliberately unanswered read, and a 20-claim batch). Between the second and third session the operator changed one setting, USB IN THRU, from off to USB OUT. The setting values are stated by the operator; they cannot be read over MIDI",
+        "related": [
+          "F-0028",
+          "F-0029"
+        ],
+        "remaining_unknowns": [
+          "effect of MIDI IN THRU and the other USB IN THRU options",
+          "whether malformed input is also passed through",
+          "firmware scope"
+        ],
+        "scope": "One pedal, one host, reads only. With MIDI IN THRU and USB IN THRU both off, no echo in any of 100 validated exchanges (62 through a USB MIDI router, 38 directly connected). With USB IN THRU set to USB OUT and MIDI IN THRU off, the pedal's exact echo of the request arrived before the reply in all 64 exchanges that were sent (62 validated, 2 unanswered), with two different client implementations, and no echo followed a reply",
+        "title": "The pedal's RQ1 echo follows its THRU settings: none with both off, one before every reply with USB IN THRU set to USB OUT",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0031",
+        "limitations": "Timings include host scheduling and are not comparable with F-0028's per-byte timestamps. The clock-byte spacing here (about 12 ms) differs from F-0028's (about 34 ms) and the pedal's tempo setting was not recorded, so the two are not reconciled. The router was a pass-through device and its behaviour is not the pedal's. The numeric card index after replugging was not recorded. The cable pull was one operator-timed event. One pedal; one host; firmware unrecorded",
+        "method": "The same read-only RQ1 reads (a 2-byte read, ten repeats, a 20-claim batch) on one pedal, first through a four-port USB MIDI router and then directly connected, with the amidi utility and with a persistent native RawMIDI port; then a read loop during which the operator pulled and replugged the pedal's USB cable. Timings are whole-exchange durations from userspace, each including a 100 ms quiet interval; every reply was validated against the EX-4 manufacturer and model bytes",
+        "related": [
+          "F-0028",
+          "F-0029",
+          "F-0030"
+        ],
+        "remaining_unknowns": [
+          "whether other routers or hubs change timing",
+          "numeric index behaviour in the pull-and-replug case",
+          "firmware scope"
+        ],
+        "scope": "One pedal, one host, reads only, 2026-12-20. Replies were byte-identical across both connections and both clients. Whole exchanges took 102 ms directly (101.9 to 104.8 ms) and 104 ms through the router (103.9 to 106.3 ms), so a 15-byte reply was complete within about 2 ms directly and 4 ms through the router, as upper bounds. Realtime clock bytes arrived between and during exchanges, 7 to 9 per 102 ms directly, none inside a frame. When the cable was pulled the port error was reported at once; after the operator replugged it the card was usable again under the same card name about 8 seconds later",
+        "title": "Reads gave identical replies through a USB MIDI router and directly, the pedal's card returned under the same name after a cable pull, and clock bytes arrived between exchanges",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -24722,6 +24783,31 @@
           "unknowns": [
             "U-PROTO-001"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.3",
+          "client": "EX-4 verification workbench",
+          "decisions": [
+            {
+              "decision": "No. It records that the echo follows the pedal's THRU settings and, when present, came before the reply in every observed exchange. A client must accept a reply with or without a preceding echo.",
+              "question": "Does the specification require a client to expect an RQ1 echo, or to reject a reply that has none?",
+              "rationale": "The same reads gave no echo with both THRU settings off and an echo before every reply with USB IN THRU on; the setting is the operator's, so the specification cannot promise either."
+            }
+          ],
+          "definition_refs": [],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0030",
+            "F-0031"
+          ],
+          "origin": "handoff",
+          "reason": "Read-only hardware sessions of the workbench's native RawMIDI backend: the RQ1 echo follows the pedal's THRU settings (F-0030), and replies, timing, clock bytes and the return of the card after a cable pull are recorded as one host-connection finding (F-0031). Both are scoped to one pedal and one host; the THRU setting values are operator-stated. Which backend a client uses by default, its device lock, quiet interval, open-retry rule and what it does when a port is lost are client policy and are not specification content.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-workbench-hardware-handoff",
+          "unknowns": [
+            "U-PROTO-001",
+            "U-PROTO-002"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -24738,7 +24824,7 @@
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; they describe the host-to-pedal exchange, not a field.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -32787,15 +32873,15 @@
       },
       "transport": {
         "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
-        "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
+        "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo.",
         "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
         "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
-        "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect.",
+        "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect. After a deliberate cable pull the card was usable again under the same card name about 8 seconds later, and the same reads gave identical replies through a USB MIDI router and directly (F-0031).",
         "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
-        "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
+        "observed": "RQ1 echo followed by DT1 reply in qualified read sessions where the pedal passes the echo; with its THRU settings off the DT1 reply arrived with no echo (F-0030)",
         "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
         "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
-        "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum.",
+        "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031).",
         "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
       }
     },
@@ -33124,15 +33210,15 @@
     },
     "transport": {
       "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
-      "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
+      "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks. Whether the echo appears follows the pedal's MIDI IN THRU and USB IN THRU settings (F-0030): with both off none was seen, and with USB IN THRU set to USB OUT it came before the reply every time and never after one. A client must accept a reply with or without a preceding echo.",
       "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
       "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
-      "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect.",
+      "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect. After a deliberate cable pull the card was usable again under the same card name about 8 seconds later, and the same reads gave identical replies through a USB MIDI router and directly (F-0031).",
       "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
-      "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
+      "observed": "RQ1 echo followed by DT1 reply in qualified read sessions where the pedal passes the echo; with its THRU settings off the DT1 reply arrived with no echo (F-0030)",
       "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
       "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
-      "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum.",
+      "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031).",
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
@@ -33204,7 +33290,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.2",
+  "revision": "2026-12-20.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

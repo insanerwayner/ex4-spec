@@ -64,6 +64,7 @@
                 "U-PROTO-001"
             ],
             "answered_in_revision": "2026-12-20.2"
-        }
+        },
+    {"submission_id": "2026-12-20-workbench-hardware-handoff", "origin": "handoff", "client": "EX-4 verification workbench", "received": "2026-12-20", "disposition": "accepted_modified", "reason": "Read-only hardware sessions of the workbench's native RawMIDI backend: the RQ1 echo follows the pedal's THRU settings (F-0030), and replies, timing, clock bytes and the return of the card after a cable pull are recorded as one host-connection finding (F-0031). Both are scoped to one pedal and one host; the THRU setting values are operator-stated. Which backend a client uses by default, its device lock, quiet interval, open-retry rule and what it does when a port is lost are client policy and are not specification content.", "findings": ["F-0030", "F-0031"], "definition_refs": [], "unknowns": ["U-PROTO-001", "U-PROTO-002"], "decisions": [{"question": "Does the specification require a client to expect an RQ1 echo, or to reject a reply that has none?", "decision": "No. It records that the echo follows the pedal's THRU settings and, when present, came before the reply in every observed exchange. A client must accept a reply with or without a preceding echo.", "rationale": "The same reads gave no echo with both THRU settings off and an echo before every reply with USB IN THRU on; the setting is the operator's, so the specification cannot promise either."}], "answered_in_revision": "2026-12-20.3"}
   ]
 }

@@ -1,10 +1,10 @@
 # Timing and transport behavior
 
-The local records observed RQ1 echoes followed by DT1 replies. A later RawMIDI study measured a 100 ms quiet interval in one read-only session and reported that the interval dominated wall time. These observations are session-scoped and do not establish a device-wide maximum reply gap or a required timing value.
+The local records observed RQ1 echoes followed by DT1 replies; later workbench sessions showed that the echo follows the pedal's THRU settings and is absent with them off ([F-0030](../findings/index.yaml)). A later RawMIDI study measured a 100 ms quiet interval in one read-only session and reported that the interval dominated wall time. These observations are session-scoped and do not establish a device-wide maximum reply gap or a required timing value.
 
 One 284-exchange RawMIDI session then measured replies completing within about 22 ms and no non-realtime byte after any complete reply ([F-0028](../findings/index.yaml)). The quiet interval used there was a tested value; the figures are one pedal, one host, userspace timestamps.
 
-The frame carries no transaction identifier (see `exchange_identity` in the export's `protocol.transport`): replies are matched only by device, command, address and length, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal. Separately, one host lost the pedal's USB card for seconds at a time ([F-0029](../findings/index.yaml)).
+The frame carries no transaction identifier (see `exchange_identity` in the export's `protocol.transport`): replies are matched only by device, command, address and length, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal. Separately, one host lost the pedal's USB card for seconds at a time ([F-0029](../findings/index.yaml)). A later workbench session measured whole exchanges of about 102 ms directly connected including a 100 ms quiet interval, found identical replies through a USB MIDI router, and saw the card return under the same name about 8 seconds after a cable pull ([F-0031](../findings/index.yaml)); it is one pedal and one host, userspace timing.
 
 This reference is transport-independent. It does not recommend opening a port or performing a new timing experiment.
 
