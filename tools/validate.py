@@ -356,6 +356,12 @@ def main(argv: list[str] | None = None) -> int:
         fail(errors, "schema/evidence.schema.json: not JSON Schema Draft 2020-12")
     if normalized_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         fail(errors, "schema/normalized.schema.json: not JSON Schema Draft 2020-12")
+    intake_schema = load_data(ROOT / "schema" / "intake.schema.json")
+    if intake_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+        fail(errors, "schema/intake.schema.json: not JSON Schema Draft 2020-12")
+    intake_example = load_data(ROOT / "examples" / "finding-submission.json")
+    if not validate_draft_schema(intake_example, intake_schema, "examples/finding-submission.json", errors):
+        validate_against_schema(intake_example, intake_schema, "examples/finding-submission.json", errors)
     for path in spec_files():
         try:
             data = load_data(path)

@@ -21,7 +21,7 @@ from common import (  # noqa: E402
     load_data,
     normalized_definitions,
 )
-from validate import validate_against_schema, validate_definitions, validate_draft_schema, validate_evidence  # noqa: E402
+from validate import Draft202012Validator, validate_against_schema, validate_definitions, validate_draft_schema, validate_evidence  # noqa: E402
 
 
 class OfflineSpecTests(unittest.TestCase):
@@ -100,6 +100,41 @@ class OfflineSpecTests(unittest.TestCase):
         errors = []
         validate_definitions(broken, errors)
         self.assertTrue(any("PREF?" in item and "overlapping" in item for item in errors), errors)
+
+    @unittest.skipIf(Draft202012Validator is None, "jsonschema is required for full Draft 2020-12 validation")
+    def test_intake_schema_accepts_the_example_and_rejects_spec_owned_or_private_content(self):
+        schema = load_data(ROOT / "schema" / "intake.schema.json")
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        example = load_data(ROOT / "examples" / "finding-submission.json")
+        self.assertEqual([error.message for error in validator.iter_errors(example)], [])
+
+        def rejected(mutate):
+            candidate = copy.deepcopy(example)
+            mutate(candidate)
+            return list(validator.iter_errors(candidate))
+
+        # Spec-owned judgements cannot be submitted.
+        self.assertTrue(rejected(lambda c: c["evidence_axes"][0].update(persistent_write="verified")))
+        self.assertTrue(rejected(lambda c: c["evidence_axes"][0].update(source_status="confirmed")))
+        self.assertTrue(rejected(lambda c: c.update(finding_id="F-0099")))
+        # Private or local material is rejected, including in free text.
+        self.assertTrue(rejected(lambda c: c["limitations"].append("read via /home/someone/journal.jsonl")))
+        self.assertTrue(rejected(lambda c: c["limitations"].append("port hw:3,0,0 was used")))
+        self.assertTrue(rejected(lambda c: c.update(narrative="/abs/path.md")))
+        self.assertTrue(rejected(lambda c: c["privacy"].update(raw_captures_included=True)))
+        # Layers are not blurred, and an answered read needs its bytes.
+        self.assertTrue(rejected(lambda c: c["statements"][0].pop("observations")))
+        self.assertTrue(rejected(lambda c: c["statements"][2].pop("rests_on")))
+        self.assertTrue(rejected(lambda c: c["observations"][0]["read"].pop("payload_hex")))
+        # A withdrawal needs a reason; a submission needs observations.
+        self.assertTrue(rejected(lambda c: c.update(status="withdrawn")))
+        self.assertTrue(rejected(lambda c: c.update(observations=[])))
+        withdrawn = {key: example[key] for key in ("kind", "intake_version", "submission_id", "title", "spec", "scope", "privacy")}
+        withdrawn.update(status="withdrawn", withdrawn_reason="Panel text was paired with the wrong record.")
+        self.assertEqual(list(validator.iter_errors(withdrawn)), [])
+        # Ordinary field names containing a slash are not mistaken for paths.
+        self.assertEqual(rejected(lambda c: c["limitations"].append("Applies to ON/OFF and A/B BALANCE fields.")), [])
 
     def test_repeated_offset_validation_rejects_wrong_count_or_end(self):
         schema = load_data(ROOT / "schema" / "spec.schema.json")

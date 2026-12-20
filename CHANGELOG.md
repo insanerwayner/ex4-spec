@@ -9,6 +9,7 @@
 - `system:SYSTEM-ASSIGN 1-8` interpretation `correlated`; noted PRESET labels `MEMORY É` and `MEMORY Ç` as probable text artefacts, kept as printed.
 - `memory:MIXER A/B BALANCE` uncertainty updated: eight pairs, four predicted, including the knee at 49 and 51.
 - Added unknowns U-ADDR-003, U-BYTE-002 and U-ENUM-002; reworded U-ADDR-002 and U-ENC-003.
+- Added a draft intake agreement for verification-workbench findings ([docs/workbench-intake.md](docs/workbench-intake.md)) with `schema/intake.schema.json`, a sanitized example, and validation and tests. The intake ledger, check tool and workbench exporter are agreed but not built.
 - This is a breaking change for consumers that read the assignment record by offset: re-export, re-pin and re-validate downstream. The export revision label `s3` is unchanged; the SHA-256 differs.
 
 ## 2026-12-19

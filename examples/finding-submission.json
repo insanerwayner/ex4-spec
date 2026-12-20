@@ -1,0 +1,171 @@
+{
+  "kind": "ex4-finding-submission",
+  "intake_version": 1,
+  "submission_id": "2026-12-19-mem-extent-width",
+  "status": "submitted",
+  "title": "MEM EXTENT MIN and MAX are two-byte nibble fields",
+  "narrative": "docs/findings/2026-12-19-mem-extent-width.md",
+  "spec": {
+    "revision": "s3",
+    "sha256": "c3dd77f267c5b26a2349b24e15c3f53e60f703ffc517036aba3d5c4093c6a90f",
+    "artifact": "canonical/ex4-spec.json"
+  },
+  "scope": {
+    "device_model": "BOSS EX-4",
+    "firmware": "unrecorded",
+    "memory_area": "SYSTEM",
+    "slots": [],
+    "operations": [
+      "rq1_read"
+    ],
+    "pedals": 1,
+    "observed_on": "2026-12-19"
+  },
+  "suggested_classification": "observed",
+  "observations": [
+    {
+      "id": "O1",
+      "definition_ref": "system:MEM EXTENT MIN",
+      "read": {
+        "length": 2,
+        "answered": true,
+        "payload_hex": "00 00"
+      },
+      "panel": {
+        "text": "U001 - P128"
+      },
+      "predicted_before_read": false
+    },
+    {
+      "id": "O2",
+      "definition_ref": "system:MEM EXTENT MIN",
+      "read": {
+        "length": 1,
+        "answered": false
+      },
+      "predicted_before_read": false
+    },
+    {
+      "id": "O3",
+      "definition_ref": "system:MEM EXTENT MAX",
+      "read": {
+        "length": 2,
+        "answered": true,
+        "payload_hex": "0F 0F"
+      },
+      "panel": {
+        "text": "U001 - P128"
+      },
+      "predicted_before_read": false
+    },
+    {
+      "id": "O4",
+      "definition_ref": "system:MEM EXTENT MAX",
+      "read": {
+        "length": 1,
+        "answered": false
+      },
+      "predicted_before_read": false
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "layer": "demonstrated",
+      "text": "Each field answers a two-byte read at its own start and ignores a one-byte read there.",
+      "observations": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ]
+    },
+    {
+      "id": "S2",
+      "layer": "demonstrated",
+      "text": "With the display at U001 - P128 the values are 00 00 (MIN) and 0F 0F (MAX), repeated across two sessions.",
+      "observations": [
+        "O1",
+        "O3"
+      ]
+    },
+    {
+      "id": "S3",
+      "layer": "inferred",
+      "text": "Both are nib2 fields, two wire bytes of two nibbles; 0F 0F reads as 255, matching the definition's stated default.",
+      "rests_on": "A seven-bit reading would give 1935, which is not a memory index, while 255 sits at the displayed upper end."
+    },
+    {
+      "id": "S4",
+      "layer": "unknown",
+      "text": "Whether raw 128 is P001 and how other extent values map to the display."
+    }
+  ],
+  "proposed_changes": [
+    {
+      "id": "C1",
+      "definition_ref": "system:MEM EXTENT MIN",
+      "path": "encoding.nibbles",
+      "from": null,
+      "to": 2,
+      "basis": "Two-byte read at the field start validated with the panel at the lower end; one-byte read unanswered.",
+      "supports": [
+        "S1",
+        "S3"
+      ],
+      "suggested_interpretation_status": "observed"
+    },
+    {
+      "id": "C2",
+      "definition_ref": "system:MEM EXTENT MAX",
+      "path": "encoding.nibbles",
+      "from": null,
+      "to": 2,
+      "basis": "Two-byte read at the field start validated as 255 with the panel at the upper end; one-byte read unanswered.",
+      "supports": [
+        "S1",
+        "S3"
+      ],
+      "suggested_interpretation_status": "observed"
+    }
+  ],
+  "evidence_axes": [
+    {
+      "definition_ref": "system:MEM EXTENT MIN",
+      "front_panel_observation": "observed",
+      "host_read": "verified",
+      "host_temporary_write": "not_tested",
+      "restoration": "not_tested",
+      "independent_replication": "observed",
+      "scope": "Two-byte read answers 00 00 with the display at U001 - P128; repeat on one pedal."
+    },
+    {
+      "definition_ref": "system:MEM EXTENT MAX",
+      "front_panel_observation": "observed",
+      "host_read": "verified",
+      "host_temporary_write": "not_tested",
+      "restoration": "not_tested",
+      "independent_replication": "observed",
+      "scope": "Two-byte read answers 0F 0F with the display at U001 - P128; the preset mapping rests on this one point."
+    }
+  ],
+  "remaining_unknowns": [
+    {
+      "description": "The preset mapping 128-255 = presets rests on raw 255 = P128 only.",
+      "would_settle": "A panel pairing at another raw extent value, which needs a changed setting and separate approval."
+    }
+  ],
+  "limitations": [
+    "Same pedal and setting as an earlier finding, so a repeat on one device and not replication across pedals.",
+    "No write of any kind."
+  ],
+  "extends": [
+    "F-0013",
+    "F-0014"
+  ],
+  "privacy": {
+    "raw_captures_included": false,
+    "local_paths_included": false,
+    "serial_numbers_included": false
+  }
+}
