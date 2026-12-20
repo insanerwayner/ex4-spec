@@ -193,12 +193,18 @@
         },
         "ASSIGN MODE": {
           "encoding": "u8: PRESET 0, MANUAL 1",
-          "offset": 4,
+          "interpretation_status": "observed",
+          "offset": 1,
           "source_status": "confirmed",
+          "superseded_claim": {
+            "offset": 4,
+            "status": "contradicted by F-0026"
+          },
           "ui": {
             "kind": "list",
             "values": "self"
           },
+          "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
           "values": [
             "PRESET",
             "MANUAL"
@@ -226,21 +232,31 @@
         },
         "MODE": {
           "encoding": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
-          "offset": 1,
+          "interpretation_status": "observed",
+          "offset": 4,
           "source_status": "confirmed",
+          "superseded_claim": {
+            "offset": 1,
+            "status": "contradicted by F-0026"
+          },
           "ui": {
             "kind": "list",
             "values": "self"
           },
+          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
           "values": [
             "TOGGLE",
             "MOMENT"
           ]
         },
         "PREF?": {
+          "authoritative": false,
           "encoding": "u8",
+          "interpretation_status": "contradicted",
           "offset": 5,
-          "source_status": "assumed"
+          "source_status": "assumed",
+          "superseded_by": "assignment:TARGET",
+          "uncertainty": "F-0025, F-0024, F-0027: a one-byte read at record offset 5 is unanswered on all eight slots, and the pedal answers only a four-byte read there, which tracks the TARGET panel selection. PREF is byte 0 of the SYSTEM-ASSIGN record (F-0024), so the memory record has no PREF byte of its own. The source offset is retained for traceability and overlaps the TARGET unit; the row is non-authoritative and should not be planned. This inference rests on read behaviour and the TARGET pairings; the source label stays assumed."
         },
         "PRESET": {
           "encoding": "u8, index in the preset list of the parameter guide (ALL BYPASS 0 … FX4 PEDALBEND 25)",
@@ -250,6 +266,7 @@
             "kind": "list",
             "values": "self"
           },
+          "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
           "values": [
             "ALL BYPASS",
             "MEMORY É",
@@ -369,14 +386,22 @@
           }
         },
         "TARGET": {
-          "encoding": "nib3 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX)",
-          "length": 3,
-          "offset": 6,
+          "encoding": "nib4 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX; MASTER / ALL BYPASS 1379, the last of 1380 entries)",
+          "interpretation_status": "correlated",
+          "length": 4,
+          "offset": 5,
           "source_status": "confirmed",
+          "superseded_claim": {
+            "encoding": "nib3",
+            "length": 3,
+            "offset": 6,
+            "status": "unreadable on the pedal (F-0025); width superseded by the specification's choice of a four-nibble unit (F-0027)"
+          },
           "ui": {
             "kind": "readonly",
-            "nibbles": 3
-          }
+            "nibbles": 4
+          },
+          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
         }
       }
     },
@@ -426,7 +451,7 @@
     {
       "address": {
         "offset": {
-          "numeric": 4,
+          "numeric": 1,
           "representation": "relative-bytes",
           "width_bytes": 1
         },
@@ -446,15 +471,21 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.assign_mode_offset",
+          "finding": "F-0026",
+          "scope": "PRESET to MANUAL changed only record offset 1 on slots A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read; restored to baseline; slots A1-A6 untested"
+        }
+      ],
       "family": "",
       "field": "ASSIGN MODE",
       "id": "assignment:ASSIGN MODE",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -534,7 +565,7 @@
     {
       "address": {
         "offset": {
-          "numeric": 1,
+          "numeric": 4,
           "representation": "relative-bytes",
           "width_bytes": 1
         },
@@ -554,15 +585,21 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.mode_offset",
+          "finding": "F-0026",
+          "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 in MANUAL; the A7 prediction was fixed before the read; restored to baseline; the SYSTEM byte 5 reading is by alignment and inferred"
+        }
+      ],
       "family": "",
       "field": "MODE",
       "id": "assignment:MODE",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -589,15 +626,21 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.pref_unit_layout",
+          "finding": "F-0025",
+          "scope": "source one-byte read at record offset 5 is unanswered on all eight slots; the pedal answers only a four-byte read there, which tracks the TARGET panel selection (F-0027); layout inferred from read behaviour"
+        }
+      ],
       "family": "",
       "field": "PREF?",
       "id": "assignment:PREF?",
       "interpretation": {
-        "authoritative": true,
-        "status": "source_only",
-        "superseded_by": null,
-        "uncertainty": null
+        "authoritative": false,
+        "status": "contradicted",
+        "superseded_by": "assignment:TARGET",
+        "uncertainty": "F-0025, F-0024, F-0027: a one-byte read at record offset 5 is unanswered on all eight slots, and the pedal answers only a four-byte read there, which tracks the TARGET panel selection. PREF is byte 0 of the SYSTEM-ASSIGN record (F-0024), so the memory record has no PREF byte of its own. The source offset is retained for traceability and overlaps the TARGET unit; the row is non-authoritative and should not be planned. This inference rests on read behaviour and the TARGET pairings; the source label stays assumed."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -659,7 +702,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -810,32 +853,43 @@
     {
       "address": {
         "offset": {
-          "numeric": 6,
+          "numeric": 5,
           "representation": "relative-bytes",
           "width_bytes": 1
         },
         "space": "assignment-record",
-        "width_bytes": 3
+        "width_bytes": 4
       },
       "condition": null,
       "domain": "assignment",
       "encoding": {
         "display_range": null,
         "enumeration": null,
-        "name": "nib3 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX)",
-        "nibbles": 3,
+        "name": "nib4 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX; MASTER / ALL BYPASS 1379, the last of 1380 entries)",
+        "nibbles": 4,
         "raw_range": null,
-        "width_bytes": 3
+        "width_bytes": 4
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.target_unit_layout",
+          "finding": "F-0025",
+          "scope": "source three-byte read at record offset 6 is unanswered on all eight slots; the four-byte unit at offset 5 answers and is paired with TARGET labels in F-0027"
+        },
+        {
+          "field": "assignment.target_position",
+          "finding": "F-0027",
+          "scope": "four-byte unit at record offset 5 equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read), panel-paired on A8 in MANUAL; the list interior, effect-type dependence and firmware are untested; the nibble width is a specification decision"
+        }
+      ],
       "family": "",
       "field": "TARGET",
       "id": "assignment:TARGET",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -15442,6 +15496,11 @@
           "field": "memory.master_bpm",
           "finding": "F-0010",
           "scope": "TEMP BPM transaction"
+        },
+        {
+          "field": "memory.master_bpm.nibble_order",
+          "finding": "F-0023",
+          "scope": "panel 73 read 04 09 and panel 213 read 0D 05; most-significant-first nibbles"
         }
       ],
       "family": "",
@@ -15724,7 +15783,7 @@
           100
         ],
         "enumeration": null,
-        "name": "u8 0-100; shown as A:B = (100-value):value",
+        "name": "u8 0-100; panel shows A:B = min(100, 2*(100-value)) : min(100, 2*value)",
         "nibbles": null,
         "raw_range": [
           0.0,
@@ -15732,15 +15791,21 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.mixer_ab_balance.display",
+          "finding": "F-0022",
+          "scope": "eight panel/read pairs at stored 0, 25, 26, 49, 50, 51, 76, 100; display fits min(100, 2*(100-value)) : min(100, 2*value); four pairs predicted before the read"
+        }
+      ],
       "family": "",
       "field": "MIXER A/B BALANCE",
       "id": "memory:MIXER A/B BALANCE",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved."
       },
       "source_claim": {
         "source": "AEX4 local mapping and AEX4 sparse layout",
@@ -15861,15 +15926,21 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.mixer_spread.nibble_order",
+          "finding": "F-0023",
+          "scope": "stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100; left of centre observed only at the far end"
+        }
+      ],
       "family": "",
       "field": "MIXER SPREAD",
       "id": "memory:MIXER SPREAD",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved."
       },
       "source_claim": {
         "source": "AEX4 local mapping and AEX4 sparse layout",
@@ -17003,7 +17074,7 @@
         "display_range": null,
         "enumeration": null,
         "name": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
-        "nibbles": null,
+        "nibbles": 2,
         "raw_range": null,
         "width_bytes": 1
       },
@@ -17012,6 +17083,11 @@
           "field": "system.memory_extent_max",
           "finding": "F-0014",
           "scope": "one read/display correlation"
+        },
+        {
+          "field": "system.memory_extent_max.width",
+          "finding": "F-0021",
+          "scope": "two-byte read at the field start answers 0F 0F = 255 (one-byte read unanswered) with the display at U001 - P128; preset mapping rests on this one point"
         }
       ],
       "family": "",
@@ -17019,9 +17095,9 @@
       "id": "system:MEM EXTENT MAX",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -17045,7 +17121,7 @@
         "display_range": null,
         "enumeration": null,
         "name": "nib2, 0 = U001",
-        "nibbles": null,
+        "nibbles": 2,
         "raw_range": null,
         "width_bytes": 1
       },
@@ -17054,6 +17130,11 @@
           "field": "system.memory_extent_min",
           "finding": "F-0014",
           "scope": "one read/display correlation"
+        },
+        {
+          "field": "system.memory_extent_min.width",
+          "finding": "F-0021",
+          "scope": "two-byte read at the field start answers 00 00 (one-byte read unanswered) with the display at U001 - P128; one pedal, repeat of F-0014"
         }
       ],
       "family": "",
@@ -17061,9 +17142,9 @@
       "id": "system:MEM EXTENT MIN",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -17246,15 +17327,26 @@
         "raw_range": null,
         "width_bytes": 23
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.system_assign.part1",
+          "finding": "F-0024",
+          "scope": "part 1 only with PREF=SYSTEM; byte 0 = PREF and the five record fields agree with the panel labels; other parts and PREF=MEMORY not checked"
+        },
+        {
+          "field": "system.system_assign.parts5_6",
+          "finding": "F-0024",
+          "scope": "parts 5 (TAP TEMPO) and 6 (MEMORY ▲) with PREF=SYSTEM: preset index, TARGET position and mode byte agree with the panel and the guide; parts 2-4 agree with the guide without a panel label for the function"
+        }
+      ],
       "family": "",
       "field": "SYSTEM-ASSIGN 1-8",
       "id": "system:SYSTEM-ASSIGN 1-8",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -22966,7 +23058,7 @@
     },
     "display_conversion": {
       "enumerations": "Do not use a global index table. Resolve values through the field or named enumeration, and preserve conditional applicability.",
-      "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 74.",
+      "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 116 (0x74); observed pairs: 0x04 0x09 = 73 and 0x0D 0x05 = 213 on MASTER BPM (F-0023). An earlier revision of this text said decimal 74, which contradicts its own rule.",
       "numeric": "Apply raw = display / scale + add using the field's UI metadata; reject values outside the declared raw and display windows."
     },
     "evidence_rule": "Existence, meaning, encoding, display correlation, boundaries, temporary write, restoration, persistent write, and audio behavior are tracked independently",
@@ -23526,6 +23618,186 @@
         "scope": "raw 109 = quarter observed in VIBRATO; no broader enumeration claimed",
         "semantic_confidence": "correlated",
         "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MEM EXTENT MIN",
+        "field": "system.memory_extent_min.width",
+        "finding": "F-0021",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "observed",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "two-byte read at the field start answers 00 00 (one-byte read unanswered) with the display at U001 - P128; one pedal, repeat of F-0014",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MEM EXTENT MAX",
+        "field": "system.memory_extent_max.width",
+        "finding": "F-0021",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "observed",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "two-byte read at the field start answers 0F 0F = 255 (one-byte read unanswered) with the display at U001 - P128; preset mapping rests on this one point",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER A/B BALANCE",
+        "field": "memory.mixer_ab_balance.display",
+        "finding": "F-0022",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "eight panel/read pairs at stored 0, 25, 26, 49, 50, 51, 76, 100; display fits min(100, 2*(100-value)) : min(100, 2*value); four pairs predicted before the read",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER BPM",
+        "field": "memory.master_bpm.nibble_order",
+        "finding": "F-0023",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "panel 73 read 04 09 and panel 213 read 0D 05; most-significant-first nibbles",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER SPREAD",
+        "field": "memory.mixer_spread.nibble_order",
+        "finding": "F-0023",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100; left of centre observed only at the far end",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:SYSTEM-ASSIGN 1-8",
+        "field": "system.system_assign.part1",
+        "finding": "F-0024",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "part 1 only with PREF=SYSTEM; byte 0 = PREF and the five record fields agree with the panel labels; other parts and PREF=MEMORY not checked",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:PREF?",
+        "field": "assignment.pref_unit_layout",
+        "finding": "F-0025",
+        "front_panel_observation": "not_tested",
+        "host_read": "contradicted",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "source one-byte read at record offset 5 is unanswered on all eight slots; the pedal answers only a four-byte read there, which tracks the TARGET panel selection (F-0027); layout inferred from read behaviour",
+        "semantic_confidence": "inferred",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.target_unit_layout",
+        "finding": "F-0025",
+        "front_panel_observation": "not_tested",
+        "host_read": "contradicted",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "source three-byte read at record offset 6 is unanswered on all eight slots; the four-byte unit at offset 5 answers and is paired with TARGET labels in F-0027",
+        "semantic_confidence": "inferred",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:ASSIGN MODE",
+        "field": "assignment.assign_mode_offset",
+        "finding": "F-0026",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "observed",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "PRESET to MANUAL changed only record offset 1 on slots A7 and A8 with PREF=MEMORY; the A7 prediction was fixed before the read; restored to baseline; slots A1-A6 untested",
+        "semantic_confidence": "observed",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MODE",
+        "field": "assignment.mode_offset",
+        "finding": "F-0026",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "observed",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 in MANUAL; the A7 prediction was fixed before the read; restored to baseline; the SYSTEM byte 5 reading is by alignment and inferred",
+        "semantic_confidence": "observed",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.target_position",
+        "finding": "F-0027",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "four-byte unit at record offset 5 equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read), panel-paired on A8 in MANUAL; the list interior, effect-type dependence and firmware are untested; the nibble width is a specification decision",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:SYSTEM-ASSIGN 1-8",
+        "field": "system.system_assign.parts5_6",
+        "finding": "F-0024",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "parts 5 (TAP TEMPO) and 6 (MEMORY ▲) with PREF=SYSTEM: preset index, TARGET position and mode byte agree with the panel and the guide; parts 2-4 agree with the guide without a panel label for the function",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -24104,11 +24376,219 @@
           "restoration": "replicated",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0021",
+        "limitations": "Same pedal and setting as F-0014, so a repeat rather than cross-device replication; the preset mapping rests on the single point raw 255 = P128; no changed extent; no write",
+        "method": "Journaled read-only RQ1 probes at both start addresses with one operator-read panel display",
+        "related": [
+          "F-0013",
+          "F-0014"
+        ],
+        "remaining_unknowns": [
+          "other extent values, including 128 = P001",
+          "behaviour with a changed setting, which needs separate approval",
+          "firmware scope"
+        ],
+        "scope": "SYSTEM region, one pedal, display U001 - P128; reads only",
+        "title": "Memory extent fields answer as two-byte nibble units; 0F 0F displayed as P128",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0022",
+        "limitations": "Eight points; the values either side of the knee at 50 (49 and 51) agree with the saturating form, but values between the sampled points are unobserved and other piecewise forms are not strictly excluded",
+        "method": "Eight journaled panel/read pairs across the control travel, four predicted before the read (stored 49 and 51 added 2026-12-20)",
+        "related": [],
+        "remaining_unknowns": [
+          "rounding between sampled values",
+          "firmware scope"
+        ],
+        "scope": "TEMP area, memory:MIXER A/B BALANCE, one pedal; reads only",
+        "title": "A/B BALANCE panel display saturates each side at 100",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0023",
+        "limitations": "SPREAD observed only at 0, 100, 189 and 200; the left-of-centre display is observed only at the far end; no write",
+        "method": "Journaled panel/read pairs: two for MASTER BPM, four for MIXER SPREAD (one predicted before the read)",
+        "related": [
+          "F-0010",
+          "F-0022"
+        ],
+        "remaining_unknowns": [
+          "SPREAD between 0 and 100",
+          "firmware scope"
+        ],
+        "scope": "TEMP area, one pedal; reads only",
+        "title": "MASTER BPM and MIXER SPREAD decode as most-significant-first nibbles above 127",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0024",
+        "limitations": "Panel labels exist for parts 1, 5 and 6 only. Parts 2-4 agree with the Parameter Guide without a panel label for the function. Parts 7 and 8 have PREF=MEMORY, so the panel read the TEMP record and they are not used. The four-byte unit has no displayed label while ASSIGN MODE=PRESET; MANUAL pairings are in F-0027",
+        "method": "One journaled read of system assignment part 1 paired with the operator-read panel, compared with the temporary record read at the same time; extended 2026-12-20 with reads of all eight SYSTEM records, panel labels for parts 5 and 6, and the A8 temporary and SYSTEM records before and after panel changes",
+        "related": [
+          "F-0025",
+          "F-0026",
+          "F-0027"
+        ],
+        "remaining_unknowns": [
+          "panel labels for parts 2-4, 7 and 8",
+          "firmware scope"
+        ],
+        "scope": "SYSTEM-ASSIGN parts 1-8 read; panel labels paired for parts 1, 5 and 6 with PREF=SYSTEM; temporary assignment records A1 and A8; one pedal; reads only",
+        "title": "System assignment 1 matches the panel and PREF selects which record the panel shows",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "inferred",
+        "firmware": "unrecorded",
+        "id": "F-0025",
+        "limitations": "The grouping is inferred from read behaviour; the TARGET pairings that support it are in F-0027. The one-byte PREF? read and three-byte TARGET read are unanswered on all eight slots; the unit at offsets 9 and 13 was checked only on A1 and A8",
+        "method": "Journaled probe-matrix sweep of start offsets 00-05 and lengths 1-4 on two assignment slots, plus earlier manual probes; extended 2026-12-20 with three windows probed on each of A2-A7",
+        "related": [
+          "F-0024",
+          "F-0027"
+        ],
+        "remaining_unknowns": [
+          "the width of TARGET beyond the reachable values (a specification decision, F-0027)",
+          "firmware scope"
+        ],
+        "scope": "TEMP assignment records A1-A8 (A1 and A8 swept, A2-A7 three windows); reads only",
+        "title": "Assignment record offsets 05-08 answer only as one four-byte unit",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0026",
+        "limitations": "Two of eight slots; A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2 ASSIGN MODE, byte 5 MODE) and the claim that the MODE byte is populated in PRESET records rest on the A8 alignment and the Parameter Guide's preset table, not on an isolating panel change in a SYSTEM record. One pedal",
+        "method": "Panel-guided reads of the full temporary assignment record and the SYSTEM record before and after the operator changed ASSIGN MODE (PRESET to MANUAL) and then MODE (TOGGLE to MOMENT) on slot A8, repeated on slot A7 with both transitions predicted before the read; each run restored the panel and compared against the baseline. An earlier A7 run whose MODE step was mis-entered is excluded",
+        "related": [
+          "F-0024",
+          "F-0025",
+          "F-0027"
+        ],
+        "remaining_unknowns": [
+          "slots A1-A6",
+          "an isolating panel change in a SYSTEM record",
+          "firmware scope"
+        ],
+        "scope": "TEMP assignment records A7 and A8 with PREF=MEMORY, one pedal; the operator changed settings on the panel and the host sent reads only",
+        "title": "Assignment ASSIGN MODE and MODE sit at the opposite record offsets to the source mapping",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0027",
+        "limitations": "18 distinct positions out of 1380. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. The leading byte read 00 at every position and no entry of the list can set it, so the four-nibble width is a specification decision, not a measurement; the pedal answers only the whole four-byte unit. MIN and MAX bytes moved with the target and were not decoded. One pedal",
+        "method": "Panel-guided reads of the A8 temporary record in MANUAL: two operator-paired targets, then thirteen landmark targets chosen from the Parameter Guide with the value predicted before each read, with the panel category and target confirmed by the operator each time; six SYSTEM-record presets cross-checked against the guide's list",
+        "related": [
+          "F-0024",
+          "F-0025",
+          "F-0026"
+        ],
+        "remaining_unknowns": [
+          "interior of each effect's parameter run",
+          "effect-type and firmware dependence of the list",
+          "MIN and MAX encoding",
+          "firmware scope"
+        ],
+        "scope": "TEMP assignment record A8 (PREF=MEMORY, MANUAL) and SYSTEM-ASSIGN parts 1-6, one pedal; the operator changed settings on the panel and the host sent reads only",
+        "title": "Assignment TARGET equals the position in the Parameter Guide's TARGET list",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -24337,15 +24817,21 @@
           }
         },
         "MIXER A/B BALANCE": {
-          "encoding": "u8 0-100; shown as A:B = (100-value):value",
+          "encoding": "u8 0-100; panel shows A:B = min(100, 2*(100-value)) : min(100, 2*value)",
+          "interpretation_status": "correlated",
           "offset": "01 60 03",
           "source_status": "assumed",
+          "superseded_claim": {
+            "encoding": "u8 0-100; shown as A:B = (100-value):value",
+            "status": "contradicted by F-0022"
+          },
           "ui": {
             "add": 0,
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved."
         },
         "MIXER B LEVEL": {
           "encoding": "u8",
@@ -24373,6 +24859,7 @@
         },
         "MIXER SPREAD": {
           "encoding": "nib2, 0-200; 100 = 0:0 (midden)",
+          "interpretation_status": "correlated",
           "offset": "01 60 04",
           "source_status": "assumed",
           "ui": {
@@ -24381,7 +24868,8 @@
             "max": 200,
             "min": 0,
             "nibbles": 2
-          }
+          },
+          "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved."
         },
         "NS1 DETECT": {
           "encoding": "u8, index",
@@ -25120,12 +25608,18 @@
           },
           "ASSIGN MODE": {
             "encoding": "u8: PRESET 0, MANUAL 1",
-            "offset": 4,
+            "interpretation_status": "observed",
+            "offset": 1,
             "source_status": "confirmed",
+            "superseded_claim": {
+              "offset": 4,
+              "status": "contradicted by F-0026"
+            },
             "ui": {
               "kind": "list",
               "values": "self"
             },
+            "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A1-A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
             "values": [
               "PRESET",
               "MANUAL"
@@ -25153,21 +25647,31 @@
           },
           "MODE": {
             "encoding": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
-            "offset": 1,
+            "interpretation_status": "observed",
+            "offset": 4,
             "source_status": "confirmed",
+            "superseded_claim": {
+              "offset": 1,
+              "status": "contradicted by F-0026"
+            },
             "ui": {
               "kind": "list",
               "values": "self"
             },
+            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A1-A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
             "values": [
               "TOGGLE",
               "MOMENT"
             ]
           },
           "PREF?": {
+            "authoritative": false,
             "encoding": "u8",
+            "interpretation_status": "contradicted",
             "offset": 5,
-            "source_status": "assumed"
+            "source_status": "assumed",
+            "superseded_by": "assignment:TARGET",
+            "uncertainty": "F-0025, F-0024, F-0027: a one-byte read at record offset 5 is unanswered on all eight slots, and the pedal answers only a four-byte read there, which tracks the TARGET panel selection. PREF is byte 0 of the SYSTEM-ASSIGN record (F-0024), so the memory record has no PREF byte of its own. The source offset is retained for traceability and overlaps the TARGET unit; the row is non-authoritative and should not be planned. This inference rests on read behaviour and the TARGET pairings; the source label stays assumed."
           },
           "PRESET": {
             "encoding": "u8, index in the preset list of the parameter guide (ALL BYPASS 0 … FX4 PEDALBEND 25)",
@@ -25177,6 +25681,7 @@
               "kind": "list",
               "values": "self"
             },
+            "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
             "values": [
               "ALL BYPASS",
               "MEMORY É",
@@ -25296,14 +25801,22 @@
             }
           },
           "TARGET": {
-            "encoding": "nib3 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX)",
-            "length": 3,
-            "offset": 6,
+            "encoding": "nib4 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX; MASTER / ALL BYPASS 1379, the last of 1380 entries)",
+            "interpretation_status": "correlated",
+            "length": 4,
+            "offset": 5,
             "source_status": "confirmed",
+            "superseded_claim": {
+              "encoding": "nib3",
+              "length": 3,
+              "offset": 6,
+              "status": "unreadable on the pedal (F-0025); width superseded by the specification's choice of a four-nibble unit (F-0027)"
+            },
             "ui": {
               "kind": "readonly",
-              "nibbles": 3
-            }
+              "nibbles": 4
+            },
+            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
           }
         }
       },
@@ -31018,7 +31531,7 @@
       },
       "display_conversion": {
         "enumerations": "Do not use a global index table. Resolve values through the field or named enumeration, and preserve conditional applicability.",
-        "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 74.",
+        "nibbles": "Read each nibble byte as 0-15 and combine most-significant first; nib2 0x07 0x04 represents decimal 116 (0x74); observed pairs: 0x04 0x09 = 73 and 0x0D 0x05 = 213 on MASTER BPM (F-0023). An earlier revision of this text said decimal 74, which contradicts its own rule.",
         "numeric": "Apply raw = display / scale + add using the field's UI metadata; reject values outside the declared raw and display windows."
       },
       "evidence_rule": "Existence, meaning, encoding, display correlation, boundaries, temporary write, restoration, persistent write, and audio behavior are tracked independently",
@@ -31488,15 +32001,21 @@
             }
           },
           "MIXER A/B BALANCE": {
-            "encoding": "u8 0-100; shown as A:B = (100-value):value",
+            "encoding": "u8 0-100; panel shows A:B = min(100, 2*(100-value)) : min(100, 2*value)",
+            "interpretation_status": "correlated",
             "offset": "01 60 03",
             "source_status": "assumed",
+            "superseded_claim": {
+              "encoding": "u8 0-100; shown as A:B = (100-value):value",
+              "status": "contradicted by F-0022"
+            },
             "ui": {
               "add": 0,
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved."
           },
           "MIXER B LEVEL": {
             "encoding": "u8",
@@ -31524,6 +32043,7 @@
           },
           "MIXER SPREAD": {
             "encoding": "nib2, 0-200; 100 = 0:0 (midden)",
+            "interpretation_status": "correlated",
             "offset": "01 60 04",
             "source_status": "assumed",
             "ui": {
@@ -31532,7 +32052,8 @@
               "max": 200,
               "min": 0,
               "nibbles": 2
-            }
+            },
+            "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved."
           },
           "NS1 DETECT": {
             "encoding": "u8, index",
@@ -32169,6 +32690,11 @@
           "revision": "804ca6c",
           "role": "original imported mapping revision recorded by the AEX4 independence audit"
         }
+      },
+      "workbench_findings": {
+        "role": "F-0021 through F-0027: read-only verification findings from the EX-4 verification workbench, an independent client of this specification",
+        "scope": "observed against exports labelled s3, the label used until 2026-12-20 and shared by several different exports (identified by SHA-256; F-0021 to F-0025 on 2026-12-19, F-0026, F-0027 and the extensions of F-0022, F-0024 and F-0025 on 2026-12-20); the operator changed panel settings, the host sent reads only, no write, firmware unrecorded; raw captures and journals stay private",
+        "status": "independent hardware evidence on one pedal; not an upstream source revision and not AEX4 evidence"
       }
     },
     "routing": {
@@ -32323,13 +32849,23 @@
           },
           "MEM EXTENT MAX": {
             "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+            "interpretation_status": "observed",
             "offset": "00 00 02",
-            "source_status": "confirmed"
+            "source_status": "confirmed",
+            "ui": {
+              "nibbles": 2
+            },
+            "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
           },
           "MEM EXTENT MIN": {
             "encoding": "nib2, 0 = U001",
+            "interpretation_status": "observed",
             "offset": "00 00 00",
-            "source_status": "confirmed"
+            "source_status": "confirmed",
+            "ui": {
+              "nibbles": 2
+            },
+            "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
           },
           "MIDI 00 60 00-02": {
             "offset": "00 60 00",
@@ -32356,6 +32892,7 @@
           },
           "SYSTEM-ASSIGN 1-8": {
             "encoding": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
+            "interpretation_status": "correlated",
             "length": 23,
             "offset": {
               "addressing": "base128",
@@ -32364,7 +32901,8 @@
               "start": "00 70 00",
               "stride": "00 10 00"
             },
-            "source_status": "confirmed"
+            "source_status": "confirmed",
+            "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
           }
         }
       },
@@ -32510,7 +33048,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "s3",
+  "revision": "2026-12-20.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -32688,13 +33226,23 @@
         },
         "MEM EXTENT MAX": {
           "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+          "interpretation_status": "observed",
           "offset": "00 00 02",
-          "source_status": "confirmed"
+          "source_status": "confirmed",
+          "ui": {
+            "nibbles": 2
+          },
+          "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
         },
         "MEM EXTENT MIN": {
           "encoding": "nib2, 0 = U001",
+          "interpretation_status": "observed",
           "offset": "00 00 00",
-          "source_status": "confirmed"
+          "source_status": "confirmed",
+          "ui": {
+            "nibbles": 2
+          },
+          "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
         },
         "MIDI 00 60 00-02": {
           "offset": "00 60 00",
@@ -32721,6 +33269,7 @@
         },
         "SYSTEM-ASSIGN 1-8": {
           "encoding": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
+          "interpretation_status": "correlated",
           "length": 23,
           "offset": {
             "addressing": "base128",
@@ -32729,7 +33278,8 @@
             "start": "00 70 00",
             "stride": "00 10 00"
           },
-          "source_status": "confirmed"
+          "source_status": "confirmed",
+          "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
         }
       }
     },

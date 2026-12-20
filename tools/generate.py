@@ -9,7 +9,7 @@ import io
 import sys
 from pathlib import Path
 
-from common import ROOT, definition_rows, dump_data, evidence_data, finding_data, load_data, normalized_definitions, spec_files
+from common import ROOT, definition_rows, dump_data, evidence_data, finding_data, load_data, load_revision, normalized_definitions, spec_files
 
 
 def load_modules():
@@ -26,7 +26,7 @@ def export_mapping(modules):
         "schema_version": "2.0",
         "kind": "developer-mapping",
         "artifact_version": 1,
-        "revision": "s3",
+        "revision": load_revision(),
         "metadata": {
             "addressing_convention": {
                 "encoding": "base-128",
@@ -182,7 +182,11 @@ def main(argv=None):
                 if first.read_bytes() != second.read_bytes():
                     print(f"non-deterministic {name}", file=sys.stderr)
                     return 1
-        print("deterministic generation checks passed")
+        committed = ROOT / "canonical" / "ex4-spec.json"
+        if committed.exists() and committed.read_text(encoding="utf-8") != expected["json"]:
+            print("canonical/ex4-spec.json is not current; run: python tools/generate.py canonical --output canonical/ex4-spec.json", file=sys.stderr)
+            return 1
+        print("deterministic generation checks passed; canonical export is current")
         return 0
     if args.output is None:
         sys.stdout.write(text)

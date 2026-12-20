@@ -74,6 +74,21 @@ def definition_rows(modules: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+REVISION_PATTERN = re.compile(r"^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])\.[1-9][0-9]*$")
+
+
+def load_revision() -> str:
+    """Return the export revision stored in REVISION: an ISO date and a same-day counter, such as 2026-12-20.1.
+
+    It is stored, not read from a clock, so generation stays deterministic. A maintainer bumps it whenever the
+    exported content changes; tests refuse a changed export that keeps the committed revision.
+    """
+    value = (ROOT / "REVISION").read_text(encoding="utf-8").strip()
+    if not REVISION_PATTERN.match(value):
+        raise ValueError(f"REVISION {value!r} is not YYYY-MM-DD.N")
+    return value
+
+
 def finding_data() -> dict[str, Any]:
     return load_data(ROOT / "findings" / "index.yaml")
 

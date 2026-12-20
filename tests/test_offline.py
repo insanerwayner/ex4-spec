@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import copy
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +20,7 @@ from common import (  # noqa: E402
     definition_reference_set,
     definition_rows,
     load_data,
+    load_revision,
     normalized_definitions,
 )
 from validate import Draft202012Validator, validate_against_schema, validate_definitions, validate_draft_schema, validate_evidence  # noqa: E402
@@ -223,6 +225,37 @@ class OfflineSpecTests(unittest.TestCase):
         schema_errors = []
         validate_against_schema(data, load_data(ROOT / "schema" / "normalized.schema.json"), "generated", schema_errors)
         self.assertEqual(schema_errors, [])
+
+    def test_revision_is_stored_dated_and_carried_by_the_export(self):
+        revision = load_revision()
+        self.assertRegex(revision, r"^\d{4}-\d{2}-\d{2}\.[1-9]\d*$")
+        self.assertEqual(load_data(ROOT / "canonical" / "ex4-spec.json")["revision"], revision)
+        for bad in ("s3", "2026-13-01.1", "2026-12-20.0", "2026-12-20", "2026-12-20.1\n2"):
+            with tempfile.TemporaryDirectory() as directory:
+                (Path(directory) / "REVISION").write_text(bad, encoding="utf-8")
+                import common
+                original = common.ROOT
+                common.ROOT = Path(directory)
+                try:
+                    with self.assertRaises(ValueError):
+                        common.load_revision()
+                finally:
+                    common.ROOT = original
+
+    def test_a_changed_export_never_keeps_the_committed_revision(self):
+        head = subprocess.run(["git", "show", "HEAD:canonical/ex4-spec.json"], cwd=ROOT, text=True, capture_output=True)
+        if head.returncode != 0:
+            self.skipTest("no committed export to compare with")
+        committed = json.loads(head.stdout)
+        current = load_data(ROOT / "canonical" / "ex4-spec.json")
+        if committed == current:
+            return
+        self.assertNotEqual(committed["revision"], current["revision"],
+                            "the export changed but REVISION was not bumped; edit REVISION and regenerate")
+        pattern = re.compile(r"^(\d{4}-\d{2}-\d{2})\.(\d+)$")
+        old, new = pattern.match(committed["revision"]), pattern.match(current["revision"])
+        if old and new:
+            self.assertGreater((new[1], int(new[2])), (old[1], int(old[2])), "REVISION must increase")
 
     def test_generation_check_command(self):
         result = subprocess.run([sys.executable, str(TOOLS / "generate.py"), "check"], cwd=ROOT, text=True, capture_output=True)

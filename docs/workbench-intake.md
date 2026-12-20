@@ -78,7 +78,10 @@ The ledger is exported under `findings.intake` in the canonical artifact. The wo
 
 `intake_version` is 1. The schema rejects unknown keys, so any change to the contract is a new version, announced in the changelog. The workbench vendors the schema with a checksum and fails its tests if the sibling copy drifts.
 
+## Revision label
+
+From 2026-12-20 the export's `revision` is `YYYY-MM-DD.N`: an ISO date and a counter that restarts each day, such as `2026-12-20.1`. It is stored in the repository's `REVISION` file and bumped by the maintainer whenever the exported content changes; it is never read from a clock, so generation stays deterministic. Tests refuse an export that differs from the committed one but keeps its revision, or lowers it, and `python tools/generate.py check` refuses a `canonical/ex4-spec.json` that is out of date. A label therefore names one export, and the SHA-256 still pins its exact bytes. Submissions made before this date pin the old label `s3`, which several different exports shared; those pins are identified by their SHA-256.
+
 ## Not settled
 
-- **Revision label.** The export's `revision` stays `s3` while its SHA-256 changes. Dispositions are unambiguous because they record the SHA-256, but a label that changes with each semantic edit would make the workbench's pin easier to read. This is a decision for the repository owner and is separate from this agreement.
 - **Build order.** Suggested: ledger and `check` tool on the specification side, then the exporter on the workbench side, then replay the existing findings as submissions to test both.

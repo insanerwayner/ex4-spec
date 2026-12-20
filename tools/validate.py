@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from common import ROOT, address_value, definition_reference_set, definition_rows, evidence_data, finding_data, load_data, normalized_definitions, spec_files, walk
+from common import ROOT, REVISION_PATTERN, address_value, definition_reference_set, definition_rows, evidence_data, finding_data, load_data, normalized_definitions, spec_files, walk
 
 try:
     from jsonschema import Draft202012Validator
@@ -386,6 +386,8 @@ def main(argv: list[str] | None = None) -> int:
                     validate_against_schema(data, evidence_schema, str(path.relative_to(ROOT)), errors)
         except Exception as exc:
             fail(errors, f"{path.relative_to(ROOT)}: parse error: {exc}")
+    if not (ROOT / "REVISION").exists() or not REVISION_PATTERN.match((ROOT / "REVISION").read_text(encoding="utf-8").strip()):
+        fail(errors, "REVISION: missing or not YYYY-MM-DD.N")
     validate_definitions(modules, errors)
     from generate import export_mapping
     generated = export_mapping(modules)
