@@ -262,5 +262,67 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class IntakeToolTests(unittest.TestCase):
+    """tools/intake.py reads one submission, applies no edit, and judges staleness per change."""
+
+    def _check(self, mutate=None):
+        import intake
+        example = load_data(ROOT / "examples" / "finding-submission.json")
+        if mutate:
+            mutate(example)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "candidate.finding.json"
+            path.write_text(json.dumps(example), encoding="utf-8")
+            return intake.check_submission(path)
+
+    def test_the_example_is_valid_and_its_changes_are_already_applied(self):
+        status, lines = self._check()
+        text = "\n".join(lines)
+        self.assertEqual(status, 0, text)
+        self.assertIn("already_applied", text)
+
+    def test_a_change_whose_from_no_longer_matches_is_stale_not_invalid(self):
+        status, lines = self._check(lambda c: c["proposed_changes"][0].update({"from": 7, "to": 3}))
+        self.assertEqual(status, 2, "\n".join(lines))
+        self.assertIn("STALE: C1", "\n".join(lines))
+
+    def test_broken_cross_references_and_unknown_definitions_are_invalid(self):
+        status, _ = self._check(lambda c: c["statements"][0].update(observations=["O99"]))
+        self.assertEqual(status, 1)
+        status, _ = self._check(lambda c: c["proposed_changes"][0].update(supports=["S99"]))
+        self.assertEqual(status, 1)
+        status, _ = self._check(lambda c: c["proposed_changes"][0].update(definition_ref="system:NO SUCH FIELD"))
+        self.assertEqual(status, 1)
+
+    def test_the_checker_never_edits_the_specification(self):
+        before = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+        self._check()
+        after = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+        self.assertEqual(before, after)
+
+    def test_the_ledger_is_valid_and_exported_with_the_findings(self):
+        import intake
+        self.assertEqual(intake.ledger_errors(), [])
+        export = json.loads((ROOT / "canonical" / "ex4-spec.json").read_text(encoding="utf-8"))
+        self.assertEqual(export["findings"]["intake"], load_data(ROOT / "findings" / "intake.yaml"))
+        self.assertEqual(export["findings"]["intake"]["entries"][0]["answered_in_revision"], "2026-12-20.1")
+
+    def test_ledger_rules_reject_an_unanswerable_entry(self):
+        import intake
+        original = intake.load_data
+        ledger = copy.deepcopy(load_data(ROOT / "findings" / "intake.yaml"))
+        entry = ledger["entries"][0]
+        entry.update(disposition="deferred", findings=["F-9999"], definition_refs=["system:NO SUCH FIELD"])
+        entry.pop("needs", None)
+        intake.load_data = lambda path: ledger if path.name == "intake.yaml" else original(path)
+        try:
+            errors = "\n".join(intake.ledger_errors())
+        finally:
+            intake.load_data = original
+        self.assertIn("F-9999", errors)
+        self.assertIn("NO SUCH FIELD", errors)
+        self.assertIn("must say what is needed", errors)
+
+
 if __name__ == "__main__":
     unittest.main()

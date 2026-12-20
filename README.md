@@ -33,6 +33,7 @@ python tools/generate.py canonical --output canonical/ex4-spec.json
 python tools/generate.py csv --output generated/parameters.csv
 python tools/generate.py markdown --output generated/parameters.md
 python tools/generate.py coverage --output generated/coverage.md
+python tools/intake.py check path/to/submission.finding.json   # review one client submission; applies no edit
 python -m unittest discover -s tests -v
 ```
 

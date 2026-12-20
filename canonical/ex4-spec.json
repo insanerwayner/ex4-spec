@@ -24583,12 +24583,162 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 independent",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0028",
+        "limitations": "Reply complete after the request: median 2.95 ms, 95th percentile 20.8 ms, maximum 22.08 ms, roughly 0.82 ms plus 0.08 ms per byte of reply frame; the largest gap between chunks inside a reply was 0.97 ms here, and 19.3 ms in an earlier session, which the records do not reconcile. No non-realtime byte arrived after a complete reply in any of the 284 quiet windows, which bounds the per-exchange rate of a late tail below about 1.1% at 95% confidence; it is not a maximum reply gap and the quiet interval is a tested value, not a device property. Realtime clock bytes arrived about every 34 ms and none fell inside a frame. Userspace timestamps include host scheduling. One pedal; one host; firmware unrecorded",
+        "method": "Read-only benchmark of 284 RQ1 exchanges over a persistent native RawMIDI port with a 100 ms quiet interval after each complete reply, analysed offline from retained transport evidence with userspace timestamps; recorded by AEX4 and reported in its documentation, not independently reproduced",
+        "related": [
+          "F-0019"
+        ],
+        "remaining_unknowns": [
+          "maximum reply gap and late-traffic tail",
+          "dependence on host, USB controller, firmware and request size",
+          "behaviour while the pedal is busy"
+        ],
+        "scope": "One pedal, one host, one session of 284 exchanges; RQ1 reads only",
+        "title": "Read exchanges completed in milliseconds with no further bytes after a complete reply in one persistent RawMIDI session",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0029",
+        "limitations": "The whole USB host controller was removed and registered again, not only the pedal's card, and the outages coincided with power-controller events on that host. That is a correlation; the trigger is not established and a charger, cable or USB-C power-state cause remains possible. It says nothing about the pedal itself. The numeric card index is not stable across re-enumeration, so a client should identify the pedal by its USB identity and card name and discover again after any disconnect. One host",
+        "method": "Operator-supervised read sessions on one Linux host, with kernel log observation of the USB host controller; reported in the workbench's transport handoff, not independently reproduced",
+        "related": [
+          "F-0028"
+        ],
+        "remaining_unknowns": [
+          "trigger of the outage",
+          "whether other hosts or hubs show it"
+        ],
+        "scope": "One host and one pedal on 2026-12-19; about 3 to 7 seconds per outage",
+        "title": "The EX-4's USB raw-MIDI card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "unknown",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
+    "intake": {
+      "disposition_vocabulary": [
+        "accepted",
+        "accepted_modified",
+        "deferred",
+        "stale",
+        "rejected"
+      ],
+      "entries": [
+        {
+          "answered_in_revision": "2026-12-20.1",
+          "client": "EX-4 verification workbench",
+          "decisions": [
+            {
+              "decision": "Four nibbles at record offset 5.",
+              "question": "How wide is assignment TARGET, and where does it start?",
+              "rationale": "The pedal answers only the whole four-byte unit, the MIN and MAX fields sit at offsets 9 and 13 so a four-byte TARGET fits the stride of four, and no list entry sets the leading byte, so the width is a specification decision and not a measurement."
+            }
+          ],
+          "definition_refs": [
+            "assignment:ASSIGN MODE",
+            "assignment:MODE",
+            "assignment:PREF?",
+            "assignment:TARGET",
+            "system:MEM EXTENT MIN",
+            "system:MEM EXTENT MAX"
+          ],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0021",
+            "F-0022",
+            "F-0023",
+            "F-0024",
+            "F-0025",
+            "F-0026",
+            "F-0027"
+          ],
+          "origin": "handoff",
+          "reason": "Received as prose handoff notes and finding documents before the submission format existed; applied by hand in the specification commit that added F-0021 to F-0027. Modified: PREF? is kept as a contradicted, non-authoritative row superseded by TARGET, and the TARGET width of four nibbles is a specification decision, because reads cannot settle it.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-workbench-handoff"
+        },
+        {
+          "answered_in_revision": "2026-12-20.2",
+          "client": "AEX4",
+          "decisions": [
+            {
+              "decision": "No. It records what was observed and its scope; each client chooses its own policy and cites the evidence.",
+              "question": "Does the specification state a quiet interval, receive timeout, request budget or device lock?",
+              "rationale": "A tested value from one session is not a device property, and operational policy is outside the specification's role."
+            }
+          ],
+          "definition_refs": [],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0028"
+          ],
+          "origin": "handoff",
+          "reason": "Transport timing from AEX4's synchronization documentation, handed over when AEX4 inventoried its research tooling. Carried as an observation with its scope: the unreconciled earlier chunk gap is kept, and the quiet interval is stated as a tested value, not a device property. The frame has no transaction identifier, which follows from the frame definition and is recorded as protocol text. AEX4's settle interval, receive window, request budgets and device lock are client policy and are not specification content.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-aex4-transport-handoff",
+          "unknowns": [
+            "U-PROTO-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.2",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0029"
+          ],
+          "origin": "handoff",
+          "reason": "The USB outage and unstable card index are recorded as F-0029 with the correlation stated as such. The workbench's discovery-spelling note is not recorded as a finding: it concluded that the two spellings are the same option and the difference was an outage in progress. Its pre-send open rule and 15-second wait are client policy.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-workbench-transport-handoff",
+          "unknowns": [
+            "U-PROTO-001"
+          ]
+        }
+      ],
+      "kind": "intake-ledger",
+      "origin_vocabulary": [
+        "submission",
+        "handoff"
+      ],
+      "provenance": {
+        "note": "One entry per submission or handoff received from a client. The specification records the disposition; it does not copy the submission. The export that carries an entry is named by its revision label, and a consumer learns the SHA-256 from the artifact it pinned, because an export cannot contain its own digest.",
+        "source": "docs/workbench-intake.md"
+      },
+      "schema_version": "1.0"
+    },
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024 and F-0025 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; they describe the host-to-pedal exchange, not a field.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -32638,11 +32788,14 @@
       "transport": {
         "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
         "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
+        "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
         "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
+        "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect.",
         "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
         "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
         "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
         "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
+        "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum.",
         "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
       }
     },
@@ -32972,11 +33125,14 @@
     "transport": {
       "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback.",
       "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
+      "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
       "fragmentation": "Buffer from F0 through F7 across arbitrary input chunks; a frame is not complete until F7.",
+      "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect.",
       "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
       "observed": "RQ1 echo followed by DT1 reply in qualified read sessions",
       "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
       "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
+      "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum.",
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
@@ -33048,7 +33204,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.1",
+  "revision": "2026-12-20.2",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

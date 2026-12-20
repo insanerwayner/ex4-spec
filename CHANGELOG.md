@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- Built the intake ledger (`findings/intake.yaml`, exported as `findings.intake`, with its schema) and `tools/intake.py` (`check` for one submission, `ledger` for the ledger); `tools/validate.py` checks the ledger against the findings, definitions and unknowns. The ledger records the revision label that carries each answer, not a digest.
+- Added F-0028 (reply timing in one RawMIDI session, from AEX4) and F-0029 (USB card outages and unstable ALSA index, from the workbench), `protocol.transport` entries `exchange_identity`, `timing_observed` and `host_connection`, and a reworded `U-PROTO-001`. Export revision `2026-12-20.2`.
 - Added [docs/interfacing.md](docs/interfacing.md): where a client that talks to the pedal starts, in what order to read the export and docs, what the specification does not decide, and which client-observed transport facts are not yet specification text.
 - Added verification-workbench findings F-0026 (assignment mode offsets) and F-0027 (assignment TARGET position) with evidence-overlay entries; extended F-0022 (A/B BALANCE at stored 49 and 51, now eight pairs), F-0024 (SYSTEM assignment parts 5 and 6 paired with the panel, parts 2-4 consistent with the guide) and F-0025 (window behaviour confirmed on all eight slots). Reads only, one pedal, firmware unrecorded.
 - `assignment:ASSIGN MODE` moved from record offset 4 to 1 and `assignment:MODE` from offset 1 to 4; interpretation `observed` on slots A7 and A8, A1-A6 untested; source offsets kept as `superseded_claim`.

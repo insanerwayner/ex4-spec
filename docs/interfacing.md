@@ -27,17 +27,17 @@ This repository is the authority for how the EX-4 speaks. A client that talks to
 
 Transport choice, receive timeouts and quiet intervals, request budgets and rate, device locking, retry policy, and write authorization belong to each client. The specification records what has been observed about them, with its scope, and nothing more. A client that sets such a value cites the evidence it rests on and treats the value as its own policy, not as a property of the device.
 
+## Transport facts the specification does state
+
+The frame has no transaction identifier, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal (`protocol.transport.exchange_identity`). Reply timing in one session and a USB outage on one host are findings, scoped as such: [F-0028](../findings/index.yaml) and [F-0029](../findings/index.yaml), summarized in [timing.md](timing.md). Quiet intervals, timeouts and locking remain each client's policy.
+
 ## Observed by clients, not yet stated here
 
 These facts are relied on by the existing clients but are not yet specification text. Until a finding states them, treat them as client observations, not as guarantees.
 
 | Observation | Observed by | Status |
 | --- | --- | --- |
-| The protocol has no transaction ids, so a late reply can look like the answer to a later identical request; clients end the exchange on any ambiguity. | AEX4 transport records | Not yet in `protocol` |
-| Exclusive access to the pedal is needed for the same reason: two hosts reading at once cannot tell their replies apart. | AEX4, verification workbench | Not yet in `protocol` |
 | Read windows must start on a parameter-unit boundary and cover whole units; a window that starts inside a multi-byte unit gets no reply. | Verification workbench ([F-0021](../findings/index.yaml), F-0025) | Observed for the fields tested |
-| Reply latency, chunking inside a reply and the quiet interval after a reply, measured over 284 exchanges in one session. | AEX4 stage-one benchmark | Queued for intake; [timing.md](timing.md) is session-scoped until then |
-| On at least one host the USB controller dropped for several seconds, and the numeric ALSA card index changed across re-enumeration. | Verification workbench | Queued for intake |
 
 ## When the answer is not here
 

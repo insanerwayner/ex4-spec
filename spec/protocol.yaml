@@ -51,6 +51,9 @@
     "midi_realtime": "F8, FA, FB, FC, FE, and FF may be interleaved by the MIDI stream. Preserve them as separate realtime events and do not treat them as SysEx payload; other unexpected bytes remain validation errors.",
     "echo_behavior": "The exact RQ1 bytes may be echoed. Record the echo separately, then wait for a distinct DT1 with matching address and length. A DT1-looking echo is not accepted without the DT1 checks.",
     "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
+    "exchange_identity": "The frame carries no transaction identifier: a reply is matched to its request only by device, command, address and length. A late or repeated reply can therefore look like the answer to a later identical request, and two hosts reading at once cannot tell their replies apart. Clients should end an exchange on any ambiguity and keep one host talking to the pedal at a time; how they do so is their own policy.",
+    "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum.",
+    "host_connection": "On one host the pedal's USB card disappeared for seconds at a time and its numeric ALSA index changed on re-enumeration (F-0029). Identify the device by USB identity and name, and discover it again after any disconnect.",
     "acknowledgements": "RQ1 acknowledgement behavior is observed only for the qualified read path. No general DT1 acknowledgement or write-success response is established; host-issued temporary writes require a separate RQ1 readback."
   },
   "semantics": {

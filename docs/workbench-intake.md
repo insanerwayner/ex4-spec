@@ -15,15 +15,15 @@ This document fixes how an independent verification client, today the EX-4 verif
 
 A submission is proposed evidence. The maintainer reviews it and edits `spec/`, `findings/` and `research/` by hand. Nothing is applied automatically.
 
-## What exists now and what is agreed but not built
+## What exists now
 
 | Item | State |
 | --- | --- |
 | [`schema/intake.schema.json`](../schema/intake.schema.json) | Built, validated by `tools/validate.py` and tests |
 | [`examples/finding-submission.json`](../examples/finding-submission.json) | Built, checked against the schema |
-| Intake ledger `findings/intake.yaml`, exported as `findings.intake` | Agreed, not built |
-| `tools/intake.py check` | Agreed, not built |
-| Workbench `export-finding` command | Agreed, not built; it is the workbench's planned importer step |
+| Intake ledger [`findings/intake.yaml`](../findings/intake.yaml) ([schema](../schema/intake-ledger.schema.json)), exported as `findings.intake` | Built, checked by `tools/validate.py` against findings, definitions and unknowns; seeded with the handoffs received before this format existed |
+| `tools/intake.py check <file>` and `tools/intake.py ledger` | Built, tested; `check` reads one file, applies no edit, and exits 0 (valid and current), 1 (invalid) or 2 (valid but stale) |
+| Workbench `export-finding` command | The workbench's step; see its `docs/intake-agreement.md` |
 
 ## The submission
 
@@ -66,13 +66,13 @@ The specification assigns finding ids, classification and interpretation status,
 | `stale` | A `from` no longer matches; resubmit against the current export |
 | `rejected` | Not applied, with the reason |
 
-Each ledger entry records the submission id, disposition, reason, finding ids and definition refs touched, any decision made with its rationale, and the SHA-256 of the export that carries it. No submission is dropped silently.
+Each ledger entry records the submission id, disposition, reason, finding ids and definition refs touched, any decision made with its rationale, and the revision label of the export that carries it. The digest is not stored, because an export cannot contain its own SHA-256; a consumer computes it from the artifact it pinned. No submission is dropped silently.
 
 The ledger is exported under `findings.intake` in the canonical artifact. The workbench then learns outcomes from the export it already pins, and the list of items awaiting review is derived from submissions it holds that the pinned export does not yet answer. The hand-kept review list is retired.
 
 ## Intake tool
 
-`tools/intake.py check <file>` will validate the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It will print a review summary and a scaffold of the finding and evidence entries. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
+`tools/intake.py check <file>` validates the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It prints a review summary and a scaffold of the finding and evidence entries, and reports each change as `current`, `already_applied` or `stale`. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
 
 ## Versioning
 
@@ -84,4 +84,5 @@ From 2026-12-20 the export's `revision` is `YYYY-MM-DD.N`: an ISO date and a cou
 
 ## Not settled
 
-- **Build order.** Suggested: ledger and `check` tool on the specification side, then the exporter on the workbench side, then replay the existing findings as submissions to test both.
+- **Facts that are not about a field.** The submission schema is built around observations of definition refs, so a host-to-pedal transport fact (timing, a USB outage) does not fit it. Those arrive as handoffs, are recorded in the ledger with `origin: handoff`, and become findings such as F-0028 and F-0029. A transport submission kind would be a new `intake_version`; it is not built, because only two such handoffs have occurred.
+- **Build order (done on this side).** Suggested: ledger and `check` tool on the specification side, then the exporter on the workbench side, then replay the existing findings as submissions to test both.

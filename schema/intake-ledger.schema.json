@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/intake-ledger.schema.json",
+  "title": "BOSS EX-4 specification intake ledger",
+  "type": "object",
+  "required": ["schema_version", "kind", "provenance", "disposition_vocabulary", "origin_vocabulary", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"const": "intake-ledger"},
+    "provenance": {"type": "object"},
+    "disposition_vocabulary": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "origin_vocabulary": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["submission_id", "origin", "client", "received", "disposition", "reason", "findings", "definition_refs", "answered_in_revision"],
+        "additionalProperties": false,
+        "properties": {
+          "submission_id": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9][a-z0-9-]*$"},
+          "origin": {"type": "string"},
+          "client": {"type": "string"},
+          "received": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "disposition": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1},
+          "findings": {"type": "array", "items": {"type": "string", "pattern": "^F-[0-9]{4}$"}},
+          "definition_refs": {"type": "array", "items": {"type": "string"}},
+          "unknowns": {"type": "array", "items": {"type": "string", "pattern": "^U-[A-Z]+-[0-9]{3}$"}},
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["question", "decision", "rationale"],
+              "additionalProperties": false,
+              "properties": {"question": {"type": "string"}, "decision": {"type": "string"}, "rationale": {"type": "string"}}
+            }
+          },
+          "needs": {"type": "string"},
+          "answered_in_revision": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$"}
+        }
+      }
+    }
+  }
+}

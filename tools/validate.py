@@ -362,6 +362,13 @@ def main(argv: list[str] | None = None) -> int:
     intake_example = load_data(ROOT / "examples" / "finding-submission.json")
     if not validate_draft_schema(intake_example, intake_schema, "examples/finding-submission.json", errors):
         validate_against_schema(intake_example, intake_schema, "examples/finding-submission.json", errors)
+    from intake import ledger_errors
+    ledger_schema = load_data(ROOT / "schema" / "intake-ledger.schema.json")
+    ledger_value = load_data(ROOT / "findings" / "intake.yaml")
+    if not validate_draft_schema(ledger_value, ledger_schema, "findings/intake.yaml", errors):
+        validate_against_schema(ledger_value, ledger_schema, "findings/intake.yaml", errors)
+    if not errors:
+        errors.extend(ledger_errors(schema_check=False))
     for path in spec_files():
         try:
             data = load_data(path)

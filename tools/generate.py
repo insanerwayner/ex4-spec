@@ -9,7 +9,7 @@ import io
 import sys
 from pathlib import Path
 
-from common import ROOT, definition_rows, dump_data, evidence_data, finding_data, load_data, load_revision, normalized_definitions, spec_files
+from common import ROOT, definition_rows, dump_data, evidence_data, finding_data, intake_data, load_data, load_revision, normalized_definitions, spec_files
 
 
 def load_modules():
@@ -51,7 +51,7 @@ def export_mapping(modules):
         **{key: modules[key] for key in sorted(modules) if key != "provenance"},
         "definitions": normalized_definitions(modules),
         "evidence": evidence_data(),
-        "findings": finding_data(),
+        "findings": {**finding_data(), "intake": intake_data()},
         "qualification_summary": load_data(ROOT / "research" / "e4-qualification.yaml"),
     }
 

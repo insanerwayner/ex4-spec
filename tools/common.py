@@ -93,6 +93,10 @@ def finding_data() -> dict[str, Any]:
     return load_data(ROOT / "findings" / "index.yaml")
 
 
+def intake_data() -> dict[str, Any]:
+    return load_data(ROOT / "findings" / "intake.yaml")
+
+
 def evidence_data() -> dict[str, Any]:
     return load_data(ROOT / "findings" / "evidence.yaml")
 

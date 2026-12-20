@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "kind": "intake-ledger",
+  "provenance": {
+    "source": "docs/workbench-intake.md",
+    "note": "One entry per submission or handoff received from a client. The specification records the disposition; it does not copy the submission. The export that carries an entry is named by its revision label, and a consumer learns the SHA-256 from the artifact it pinned, because an export cannot contain its own digest."
+  },
+  "disposition_vocabulary": ["accepted", "accepted_modified", "deferred", "stale", "rejected"],
+  "origin_vocabulary": ["submission", "handoff"],
+  "entries": [
+    {
+      "submission_id": "2026-12-20-workbench-handoff",
+      "origin": "handoff",
+      "client": "EX-4 verification workbench",
+      "received": "2026-12-20",
+      "disposition": "accepted_modified",
+      "reason": "Received as prose handoff notes and finding documents before the submission format existed; applied by hand in the specification commit that added F-0021 to F-0027. Modified: PREF? is kept as a contradicted, non-authoritative row superseded by TARGET, and the TARGET width of four nibbles is a specification decision, because reads cannot settle it.",
+      "findings": ["F-0021", "F-0022", "F-0023", "F-0024", "F-0025", "F-0026", "F-0027"],
+      "definition_refs": ["assignment:ASSIGN MODE", "assignment:MODE", "assignment:PREF?", "assignment:TARGET", "system:MEM EXTENT MIN", "system:MEM EXTENT MAX"],
+      "decisions": [
+        {
+          "question": "How wide is assignment TARGET, and where does it start?",
+          "decision": "Four nibbles at record offset 5.",
+          "rationale": "The pedal answers only the whole four-byte unit, the MIN and MAX fields sit at offsets 9 and 13 so a four-byte TARGET fits the stride of four, and no list entry sets the leading byte, so the width is a specification decision and not a measurement."
+        }
+      ],
+      "answered_in_revision": "2026-12-20.1"
+    },
+{
+            "submission_id": "2026-12-20-aex4-transport-handoff",
+            "origin": "handoff",
+            "client": "AEX4",
+            "received": "2026-12-20",
+            "disposition": "accepted_modified",
+            "reason": "Transport timing from AEX4's synchronization documentation, handed over when AEX4 inventoried its research tooling. Carried as an observation with its scope: the unreconciled earlier chunk gap is kept, and the quiet interval is stated as a tested value, not a device property. The frame has no transaction identifier, which follows from the frame definition and is recorded as protocol text. AEX4's settle interval, receive window, request budgets and device lock are client policy and are not specification content.",
+            "findings": [
+                "F-0028"
+            ],
+            "definition_refs": [],
+            "unknowns": [
+                "U-PROTO-001"
+            ],
+            "decisions": [
+                {
+                    "question": "Does the specification state a quiet interval, receive timeout, request budget or device lock?",
+                    "decision": "No. It records what was observed and its scope; each client chooses its own policy and cites the evidence.",
+                    "rationale": "A tested value from one session is not a device property, and operational policy is outside the specification's role."
+                }
+            ],
+            "answered_in_revision": "2026-12-20.2"
+        },
+        {
+            "submission_id": "2026-12-20-workbench-transport-handoff",
+            "origin": "handoff",
+            "client": "EX-4 verification workbench",
+            "received": "2026-12-20",
+            "disposition": "accepted_modified",
+            "reason": "The USB outage and unstable card index are recorded as F-0029 with the correlation stated as such. The workbench's discovery-spelling note is not recorded as a finding: it concluded that the two spellings are the same option and the difference was an outage in progress. Its pre-send open rule and 15-second wait are client policy.",
+            "findings": [
+                "F-0029"
+            ],
+            "definition_refs": [],
+            "unknowns": [
+                "U-PROTO-001"
+            ],
+            "answered_in_revision": "2026-12-20.2"
+        }
+  ]
+}
