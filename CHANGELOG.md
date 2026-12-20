@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 
+- Added [docs/interfacing.md](docs/interfacing.md): where a client that talks to the pedal starts, in what order to read the export and docs, what the specification does not decide, and which client-observed transport facts are not yet specification text.
 - Added verification-workbench findings F-0026 (assignment mode offsets) and F-0027 (assignment TARGET position) with evidence-overlay entries; extended F-0022 (A/B BALANCE at stored 49 and 51, now eight pairs), F-0024 (SYSTEM assignment parts 5 and 6 paired with the panel, parts 2-4 consistent with the guide) and F-0025 (window behaviour confirmed on all eight slots). Reads only, one pedal, firmware unrecorded.
 - `assignment:ASSIGN MODE` moved from record offset 4 to 1 and `assignment:MODE` from offset 1 to 4; interpretation `observed` on slots A7 and A8, A1-A6 untested; source offsets kept as `superseded_claim`.
 - `assignment:TARGET` is now a four-nibble unit at record offset 5 (was a three-nibble unit at offset 6), equal to the position in the Parameter Guide's TARGET list; interpretation `correlated`. The width is a specification decision: the leading byte cannot be set by any of the 1380 entries, and the pedal answers only the whole four-byte unit.

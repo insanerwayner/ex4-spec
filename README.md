@@ -45,7 +45,7 @@ Generated files are deterministic and ignored by Git. Other languages can consum
 ```text
 spec/          authoritative device, protocol, address, encoding, mapping, and evidence data
 schema/        JSON Schema Draft 2020-12 documents
-docs/          human-readable protocol and methodology reference
+docs/          human-readable protocol and methodology reference; a hardware client starts at docs/interfacing.md
 findings/      sanitized, stable AEX4 finding records and contradictions
 research/      known unknowns, open questions, and coverage policy
 examples/      non-private structural examples

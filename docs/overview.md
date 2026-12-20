@@ -25,3 +25,5 @@ sequenceDiagram
 ```
 
 No write operation is implied by the data. In particular, routing writes remain blocked even though the current evidence supports a three-byte layout code.
+
+A client that talks to the pedal should start at [interfacing.md](interfacing.md), which gives the reading order and says what this specification does and does not decide.
