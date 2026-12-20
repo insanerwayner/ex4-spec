@@ -29,15 +29,7 @@ Transport choice, receive timeouts and quiet intervals, request budgets and rate
 
 ## Transport facts the specification does state
 
-The frame has no transaction identifier, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal (`protocol.transport.exchange_identity`). Reply timing in one session and a USB outage on one host are findings, scoped as such: [F-0028](../findings/index.yaml) and [F-0029](../findings/index.yaml), summarized in [timing.md](timing.md). Quiet intervals, timeouts and locking remain each client's policy.
-
-## Observed by clients, not yet stated here
-
-These facts are relied on by the existing clients but are not yet specification text. Until a finding states them, treat them as client observations, not as guarantees.
-
-| Observation | Observed by | Status |
-| --- | --- | --- |
-| Read windows must start on a parameter-unit boundary and cover whole units; a window that starts inside a multi-byte unit gets no reply. | Verification workbench ([F-0021](../findings/index.yaml), F-0025) | Observed for the fields tested |
+The frame has no transaction identifier, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal (`protocol.transport.exchange_identity`). Reply timing in one session and a USB outage on one host are findings, scoped as such: [F-0028](../findings/index.yaml) and [F-0029](../findings/index.yaml), summarized in [timing.md](timing.md). Read windows must start on a parameter-unit boundary and cover whole units: the pedal answered only whole units in the fields tested ([F-0021](../findings/index.yaml), [F-0025](../findings/index.yaml)). Quiet intervals, timeouts and locking remain each client's policy.
 
 ## When the answer is not here
 
