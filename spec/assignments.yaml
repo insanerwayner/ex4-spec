@@ -129,7 +129,7 @@
         "offset": 2,
         "encoding": "u8, index in the preset list of the parameter guide (ALL BYPASS 0 … FX4 PEDALBEND 25)",
         "source_status": "confirmed",
-        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
+        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
         "values": [
           "ALL BYPASS",
           "MEMORY É",
@@ -172,7 +172,7 @@
           "offset": 1,
           "status": "contradicted by F-0026"
         },
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above.",
         "values": [
           "TOGGLE",
           "MOMENT"
@@ -194,7 +194,7 @@
           "encoding": "nib3",
           "status": "unreadable on the pedal (F-0025); width superseded by the specification's choice of a four-nibble unit (F-0027)"
         },
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal.",
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index.",
         "ui": {
           "kind": "readonly",
           "nibbles": 4

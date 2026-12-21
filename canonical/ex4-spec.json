@@ -243,7 +243,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above.",
           "values": [
             "TOGGLE",
             "MOMENT"
@@ -266,7 +266,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
+          "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
           "values": [
             "ALL BYPASS",
             "MEMORY É",
@@ -401,7 +401,7 @@
             "kind": "readonly",
             "nibbles": 4
           },
-          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
+          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
         }
       }
     },
@@ -599,7 +599,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte."
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -694,7 +694,13 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.preset_index",
+          "finding": "F-0034",
+          "scope": "PRESET 00 to 01 written four times on A7, read back, returned to 00; the panel changed from ALL BYPASS to MEMORY(down), pairing index 1; MODE and TARGET followed the write (F-0033 first saw it)"
+        }
+      ],
       "family": "",
       "field": "PRESET",
       "id": "assignment:PRESET",
@@ -702,7 +708,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record."
+        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -800,7 +806,13 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.source_index",
+          "finding": "F-0034",
+          "scope": "Byte 02 read while the panel showed CTL1(3), index 2 of the SOURCE list; written 02 to 03 and back in the F-0033 batch and read back each time; one slot, one pedal"
+        }
+      ],
       "family": "",
       "field": "SOURCE",
       "id": "assignment:SOURCE",
@@ -889,7 +901,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -15276,7 +15288,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.fv_max",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "FV MAX",
       "id": "memory:FV MAX",
@@ -15318,7 +15336,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.fv_min",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "FV MIN",
       "id": "memory:FV MIN",
@@ -15538,7 +15562,13 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.master_carryover",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MASTER CARRYOVER",
       "id": "memory:MASTER CARRYOVER",
@@ -15587,7 +15617,13 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.master_key",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MASTER KEY",
       "id": "memory:MASTER KEY",
@@ -15629,7 +15665,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.master_mem_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MASTER MEM LEVEL",
       "id": "memory:MASTER MEM LEVEL",
@@ -15671,7 +15713,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.master_seam_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MASTER SEAM LEVEL",
       "id": "memory:MASTER SEAM LEVEL",
@@ -15707,7 +15755,13 @@
         "raw_range": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.master_tempo_hold",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MASTER TEMPO HOLD",
       "id": "memory:MASTER TEMPO HOLD",
@@ -15749,7 +15803,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.mixer_a_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MIXER A LEVEL",
       "id": "memory:MIXER A LEVEL",
@@ -15839,7 +15899,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.mixer_b_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "MIXER B LEVEL",
       "id": "memory:MIXER B LEVEL",
@@ -16066,7 +16132,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.ns1_release",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "NS1 RELEASE",
       "id": "memory:NS1 RELEASE",
@@ -16150,7 +16222,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.ns1_threshold",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "NS1 THRESHOLD",
       "id": "memory:NS1 THRESHOLD",
@@ -16284,7 +16362,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.ns2_release",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "NS2 RELEASE",
       "id": "memory:NS2 RELEASE",
@@ -16362,7 +16446,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.ns2_threshold",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "NS2 THRESHOLD",
       "id": "memory:NS2 THRESHOLD",
@@ -16663,7 +16753,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.sr_return_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "S/R RETURN LEVEL",
       "id": "memory:S/R RETURN LEVEL",
@@ -16705,7 +16801,13 @@
         ],
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.sr_send_level",
+          "finding": "F-0033",
+          "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        }
+      ],
       "family": "",
       "field": "S/R SEND LEVEL",
       "id": "memory:S/R SEND LEVEL",
@@ -23798,6 +23900,261 @@
         "scope": "parts 5 (TAP TEMPO) and 6 (MEMORY ▲) with PREF=SYSTEM: preset index, TARGET position and mode byte agree with the panel and the guide; parts 2-4 agree with the guide without a panel label for the function",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER KEY",
+        "field": "memory.master_key",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER CARRYOVER",
+        "field": "memory.master_carryover",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER TEMPO HOLD",
+        "field": "memory.master_tempo_hold",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER SEAM LEVEL",
+        "field": "memory.master_seam_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER MEM LEVEL",
+        "field": "memory.master_mem_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER A LEVEL",
+        "field": "memory.mixer_a_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER B LEVEL",
+        "field": "memory.mixer_b_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS1 THRESHOLD",
+        "field": "memory.ns1_threshold",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS1 RELEASE",
+        "field": "memory.ns1_release",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS2 THRESHOLD",
+        "field": "memory.ns2_threshold",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS2 RELEASE",
+        "field": "memory.ns2_release",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:S/R SEND LEVEL",
+        "field": "memory.sr_send_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:S/R RETURN LEVEL",
+        "field": "memory.sr_return_level",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:FV MIN",
+        "field": "memory.fv_min",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:FV MAX",
+        "field": "memory.fv_max",
+        "finding": "F-0033",
+        "front_panel_observation": "not_tested",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once",
+        "semantic_confidence": "not_tested",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:PRESET",
+        "field": "assignment.preset_index",
+        "finding": "F-0034",
+        "front_panel_observation": "observed",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "observed",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "PRESET 00 to 01 written four times on A7, read back, returned to 00; the panel changed from ALL BYPASS to MEMORY(down), pairing index 1; MODE and TARGET followed the write (F-0033 first saw it)",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:SOURCE",
+        "field": "assignment.source_index",
+        "finding": "F-0034",
+        "front_panel_observation": "observed",
+        "host_read": "observed",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "Byte 02 read while the panel showed CTL1(3), index 2 of the SOURCE list; written 02 to 03 and back in the F-0033 batch and read back each time; one slot, one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
       }
     ],
     "kind": "evidence-overlay",
@@ -24734,6 +25091,72 @@
           "restoration": "observed",
           "temporary_write": "observed"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0033",
+        "limitations": "Each field was written once, one step from its baseline, so nothing is known about the ends of any range, a value just outside it, clamping or refusal. The front panel was not looked at, so no write is paired with a display and no field's meaning is established by this batch. The echo comes from the THRU setting and is not evidence that a write was applied; only the readback was. Nothing shows that any of these writes persists past a power-off or a recall (U-PERSIST-001), and only the watched neighbours were checked for side effects. One pedal; firmware unrecorded",
+        "method": "One batch of seventeen one-byte or two-byte host DT1 writes to fields that had no host write before: MASTER KEY, CARRYOVER, TEMPO HOLD, SEAM LEVEL and MEM LEVEL; MIXER A LEVEL and B LEVEL; NS1 and NS2 THRESHOLD and RELEASE; S/R SEND LEVEL and RETURN LEVEL; FV MIN and MAX; and A7's PRESET and SOURCE. Each was changed one step from its baseline (the two-byte fields in their low byte), read back, and then restored with a second DT1. Fifteen neighbouring fields were read before and after. The operator saw the whole batch, confirmed it once at their own terminal, and asked for the restore after the result; the values were predicted before the run",
+        "related": [
+          "F-0010",
+          "F-0011",
+          "F-0026",
+          "F-0032"
+        ],
+        "remaining_unknowns": [
+          "panel display during these writes",
+          "value limits, clamping and refusal",
+          "persistence of a temporary write",
+          "firmware scope"
+        ],
+        "scope": "TEMP, one pedal, one host, 2026-12-20, directly connected with USB IN THRU set to USB OUT (operator-stated). All seventeen writes read back exactly as written, none clamped or refused, and all seventeen restores read back as the baseline. Thirteen watched neighbours did not move; two bytes the batch did not write did: A7 MODE went 00 to 01 and A7 TARGET went 00 05 06 03 to 00 00 00 00 while PRESET (00 to 01) and SOURCE (02 to 03) were written, and both returned when those were restored (the attribution to PRESET alone is F-0034). All 34 writes were echoed exactly and followed by no other frame; a write, its listening interval and its readback took about 0.2 s, so the batch ran in about 3.5 s",
+        "title": "Seventeen mapped fields accepted a host DT1 one step from their baseline in the temporary sound, read back as written, and were restored; MODE and TARGET moved when PRESET and SOURCE were written",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0034",
+        "limitations": "Indices 0 and 1 only, on one slot. The display text is one before and one after report; it is not recorded whether the screen redrew on its own or only after it was re-opened. How the first run was returned to the original is not recorded; the final read shows the original values. That MODE and TARGET are derived from the PRESET index is an inference from two indices, and nothing is known about indices 2 to 25. The router path ended earlier attempts that day on duplicate replies before it ran clean, and the cause is not established. One pedal; firmware unrecorded",
+        "method": "One host DT1 of 01 to the PRESET byte of the A7 temporary assignment record, which read 00, repeated in four runs, with SW, ASSIGN MODE, SOURCE, MODE and TARGET read before and after each; writing 00 back after three of them (the tool's restore) and a final read of the original values after all four. The operator read the pedal's display once before and once after and typed what it showed; which run the display text came from is not recorded",
+        "related": [
+          "F-0026",
+          "F-0027",
+          "F-0032",
+          "F-0033"
+        ],
+        "remaining_unknowns": [
+          "MODE and TARGET for PRESET indices 2 to 25",
+          "whether the display redraws on a host write",
+          "persistence of a temporary write",
+          "firmware scope"
+        ],
+        "scope": "TEMP assignment record A7 (PREF=MEMORY, ASSIGN MODE=PRESET), one pedal, 2026-12-20, reached through a USB MIDI router with USB IN THRU off (operator-stated). In four of four writes PRESET read back 01, MODE went 00 to 01 and TARGET went 00 05 06 03 to 00 00 00 00 although neither was written, and SOURCE, ASSIGN MODE and SW did not change; the display went from PRESET=ALL BYPASS to PRESET=MEMORY(down). Writing 00 back returned PRESET, MODE and TARGET, and the final read showed the original values. The display also showed SOURCE=CTL1(3) while the SOURCE byte read 02, the entry at index 2 of the SOURCE list",
+        "title": "Writing A7's PRESET alone also sets its MODE and TARGET; the panel pairs PRESET index 1 with MEMORY (down) and SOURCE byte 02 with CTL1(3)",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
       }
     ],
     "intake": {
@@ -24879,6 +25302,62 @@
             "U-PERSIST-001",
             "U-PROTO-002"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.6",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "memory:MASTER KEY",
+            "memory:MASTER CARRYOVER",
+            "memory:MASTER TEMPO HOLD",
+            "memory:MASTER SEAM LEVEL",
+            "memory:MASTER MEM LEVEL",
+            "memory:MIXER A LEVEL",
+            "memory:MIXER B LEVEL",
+            "memory:NS1 THRESHOLD",
+            "memory:NS1 RELEASE",
+            "memory:NS2 THRESHOLD",
+            "memory:NS2 RELEASE",
+            "memory:S/R SEND LEVEL",
+            "memory:S/R RETURN LEVEL",
+            "memory:FV MIN",
+            "memory:FV MAX",
+            "assignment:PRESET",
+            "assignment:SOURCE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0033"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0033: seventeen fields none of which had a host write each accepted one DT1 one step from baseline, read back as written, and were restored, with thirteen watched neighbours unmoved and two A7 bytes (MODE, TARGET) moving while PRESET and SOURCE were written. The submission has no proposed changes; the specification added seventeen evidence entries with host_temporary_write and restoration observed and left every other axis not_tested, because the panel was not looked at and nothing here establishes what a field means. Its inferred statement was withdrawn by the workbench before an answer and is not recorded. The batch's write-mode confirmation flow is client policy and is not recorded.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-first-multi-field-temporary-write",
+          "unknowns": [
+            "U-PERSIST-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-20.6",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:PRESET",
+            "assignment:MODE",
+            "assignment:TARGET",
+            "assignment:SOURCE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0034"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0034 and applied as proposed: writing A7's PRESET alone set MODE and TARGET in four of four writes and writing the original back returned them, the panel paired PRESET index 1 with MEMORY (down), and SOURCE byte 02 read while the panel showed CTL1(3). The uncertainty text of assignment:PRESET, assignment:MODE and assignment:TARGET now says so. U-ENUM-002 now records both arrows as paired and keeps the printed labels. The inferred statement that MODE and TARGET are derived from the PRESET index for every index is not recorded as a finding: two indices were tried. Which run the display text came from, and how the first run was returned, are not recorded; the finding says so. The router path's duplicate replies are added to U-PROTO-002 as an unexplained observation.",
+          "received": "2026-12-20",
+          "submission_id": "2026-12-20-assignment-preset-alone-a7",
+          "unknowns": [
+            "U-ENUM-002",
+            "U-PROTO-002"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -24895,7 +25374,7 @@
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field. F-0032 (from the workbench) followed on 2026-12-20 from its first host write to the temporary sound, the only workbench finding that is not reads only.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field. F-0032, F-0033 and F-0034 (from the workbench) followed on 2026-12-20 from its host writes to the temporary sound, the only workbench findings that are not reads only.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -25965,7 +26444,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte.",
+            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above.",
             "values": [
               "TOGGLE",
               "MOMENT"
@@ -25988,7 +26467,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 is unpaired. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
+            "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
             "values": [
               "ALL BYPASS",
               "MEMORY É",
@@ -26123,7 +26602,7 @@
               "kind": "readonly",
               "nibbles": 4
             },
-            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal."
+            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
           }
         }
       },
@@ -33361,7 +33840,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.5",
+  "revision": "2026-12-20.6",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
