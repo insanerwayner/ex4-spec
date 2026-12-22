@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21
+
+- Reviewed upstream `hungryjos/ex4-editor` revision `e609c63` against the imported `804ca6c` and ingested the `mapping.json` changes as source claims (`spec/provenance.yaml` `latest_reviewed`; the imported revision is unchanged). Nothing here is hardware evidence.
+- `assignment:17-21` is split into `assignment:17-19` (still unknown) and the new `assignment:WAVE FORM` (offset 20, SAW 0, TRI 1, SINE 2) and `assignment:WAVE RATE` (offset 21, 0-100, 101-118 note values), interpretation `source_only`. F-0006 found these bytes constant in the corpus, so they are untested; added U-BYTE-003 with a read-only proposal that is not performed.
+- Added `system:LOCK` (00 00 07) and `system:OUT LEVEL` (00 00 09, nib2, 1-200); `system:INPUT SETTING SET1-10` now has a 21-byte layout (INPUT SET, GAIN SET1-10, TYPE SET1-10) and source status `confirmed`.
+- Source status `assumed` to `confirmed` for `effect:DELAY:RANGE` (VINT.DIGITAL) and the BASS TOUCH WAH `POLARITY`; DELAY `FALL TIME` and `FADE TIME` now carry the upstream TWIST MODE condition (RISE>FALL, RISE>FADE).
+- Upstream no longer lists `MIXER MODE`; it maps 01 60 00 as part of STRUCTURE and gives the same five three-byte codes as `routing.layout_code`. Recorded as uncertainty on `memory:MIXER MODE` and `memory:STRUCTURE` and as `upstream_labels_e609c63`; the definitions and the evidence overlay references stay.
+- Cross-checked, not ingested: upstream's TARGET list file has 1380 entries with FX1 ON/OFF at 4, FX2 ON/OFF at 341 and MASTER / ALL BYPASS last, which agrees with the TARGET encoding in F-0027. The upstream editor reads TARGET as three nibbles at offset 6; the specification keeps the four-nibble unit at offset 5.
+
 ## 2026-12-20
 
 - Added workbench findings F-0033 (seventeen mapped fields accepted a host DT1 one step from baseline in the temporary sound, read back as written and were restored; A7 MODE and TARGET moved while PRESET and SOURCE were written) and F-0034 (writing A7's PRESET alone also sets MODE and TARGET in four of four writes; the panel pairs PRESET index 1 with MEMORY (down) and SOURCE byte 02 with CTL1(3)), intake ledger entries `2026-12-20-first-multi-field-temporary-write` and `2026-12-20-assignment-preset-alone-a7` (both `accepted`); seventeen new evidence entries with `host_temporary_write` and `restoration` observed; the uncertainty text of `assignment:PRESET`, `assignment:MODE` and `assignment:TARGET` extended; U-ENUM-002 now records both arrow labels as paired; U-PROTO-002 notes duplicate replies through a USB MIDI router. Revision `2026-12-20.6`. The workbench's write-mode flow and its panel prompts are client policy and are not recorded.

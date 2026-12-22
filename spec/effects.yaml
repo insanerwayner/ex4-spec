@@ -872,7 +872,8 @@
           "VINT.DIGITAL"
         ],
         "encoding": "u8, index (order of the parameter guide)",
-        "source_status": "assumed",
+        "source_status": "confirmed",
+        "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
         "ui": {
           "kind": "list",
           "min_index": 0,
@@ -1039,6 +1040,18 @@
         "only_for": [
           "TWIST"
         ],
+        "condition": {
+          "only_for": [
+            "TWIST"
+          ],
+          "only_when": {
+            "param": "TWIST MODE",
+            "values": [
+              "RISE>FALL"
+            ]
+          }
+        },
+        "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed.",
         "encoding": "u8",
         "source_status": "confirmed",
         "ui": {
@@ -1170,6 +1183,18 @@
         "only_for": [
           "TWIST"
         ],
+        "condition": {
+          "only_for": [
+            "TWIST"
+          ],
+          "only_when": {
+            "param": "TWIST MODE",
+            "values": [
+              "RISE>FADE"
+            ]
+          }
+        },
+        "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed.",
         "encoding": "u8",
         "source_status": "confirmed",
         "ui": {
@@ -4035,7 +4060,8 @@
           "UP"
         ],
         "encoding": "u8, index (order of the parameter guide)",
-        "source_status": "assumed",
+        "source_status": "confirmed",
+        "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
         "ui": {
           "kind": "list",
           "min_index": 0,

@@ -438,7 +438,7 @@
           "values": ["SERIAL1", "SERIAL2", "PARALLEL1", "PARALLEL2", "PARALLEL3"],
           "status": "contradicted by F-0015"
         },
-        "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked."
+        "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked. Upstream revision e609c63 (2026-12-21) now says the same as a source claim: 0 = SERIAL1, 1 = other, together with 01 50 03 and 01 60 00, and lists the same five codes as observed_codes in routing.layout_code. This is upstream agreement, not independent hardware evidence."
       },
       "ROUTING DIVIDER CODE": {
         "offset": "01 50 03",
@@ -525,6 +525,7 @@
           "PAN L/R"
         ],
         "source_status": "assumed",
+        "uncertainty": "Upstream revision e609c63 (2026-12-21) no longer lists a MIXER MODE field: it drops these STEREO / PAN L/R values and maps this address as 'STRUCTURE (01 60 00)', described as part of STRUCTURE. That agrees with the three-byte layout code (F-0015); the values here are the imported 804ca6c source claim, kept for traceability and not supported by hardware evidence.",
         "ui": {
           "kind": "list",
           "values": "self"

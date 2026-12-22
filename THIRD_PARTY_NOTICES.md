@@ -6,6 +6,8 @@ The local AEX4 provenance audit identifies the original imported mapping as `hun
 
 <https://github.com/hungryjos/ex4-editor/tree/804ca6c>
 
+Selected later mapping changes were reviewed against revision `e609c63` on 2026-12-21 (<https://github.com/hungryjos/ex4-editor/tree/e609c63>), under the same MIT notice. The editor's TARGET list file was not copied.
+
 Copyright (c) 2026 The EX-4 editor contributors.
 
 The applicable MIT permission notice is reproduced in [LICENSES/MIT.txt](LICENSES/MIT.txt). This repository uses adapted and normalized mapping information, including addresses, field names, ranges, encodings, effect families, algorithms, and value tables. The original upstream revision, the local AEX4 mapping digest, and later AEX4 audit interpretations are separate provenance layers.

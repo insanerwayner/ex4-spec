@@ -220,10 +220,48 @@
           "nibbles": 4
         }
       },
-      "17-21": {
+      "17-19": {
         "offset": 17,
-        "length": 5,
-        "source_status": "unknown"
+        "length": 3,
+        "source_status": "unknown",
+        "uncertainty": "F-0006: bytes 17-21 were constant across 1,024 recorded assignment records. Upstream revision e609c63 assigns bytes 20 and 21 (WAVE FORM, WAVE RATE) and leaves 17-19 unmapped; the meaning of 17-19 remains unknown."
+      },
+      "WAVE FORM": {
+        "offset": 20,
+        "encoding": "u8: SAW 0, TRI 1, SINE 2",
+        "source_status": "confirmed",
+        "interpretation_status": "source_only",
+        "values": [
+          "SAW",
+          "TRI",
+          "SINE"
+        ],
+        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+        "ui": {
+          "kind": "list",
+          "values": "self"
+        }
+      },
+      "WAVE RATE": {
+        "offset": 21,
+        "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
+        "source_status": "confirmed",
+        "interpretation_status": "source_only",
+        "range": [
+          0,
+          100
+        ],
+        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003.",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0,
+          "notes": {
+            "from": 101,
+            "table": "BPM_NOTES"
+          }
+        }
       }
     }
   }

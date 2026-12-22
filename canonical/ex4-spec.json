@@ -186,10 +186,11 @@
     "assignments": {
       "_doc": "ASSIGN 1-8: 22 bytes each at 02 20, 02 30, 02 40, 02 50, 02 60, 02 70, 03 00, 03 10",
       "fields": {
-        "17-21": {
-          "length": 5,
+        "17-19": {
+          "length": 3,
           "offset": 17,
-          "source_status": "unknown"
+          "source_status": "unknown",
+          "uncertainty": "F-0006: bytes 17-21 were constant across 1,024 recorded assignment records. Upstream revision e609c63 assigns bytes 20 and 21 (WAVE FORM, WAVE RATE) and leaves 17-19 unmapped; the meaning of 17-19 remains unknown."
         },
         "ASSIGN MODE": {
           "encoding": "u8: PRESET 0, MANUAL 1",
@@ -402,6 +403,43 @@
             "nibbles": 4
           },
           "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+        },
+        "WAVE FORM": {
+          "encoding": "u8: SAW 0, TRI 1, SINE 2",
+          "interpretation_status": "source_only",
+          "offset": 20,
+          "source_status": "confirmed",
+          "ui": {
+            "kind": "list",
+            "values": "self"
+          },
+          "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+          "values": [
+            "SAW",
+            "TRI",
+            "SINE"
+          ]
+        },
+        "WAVE RATE": {
+          "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
+          "interpretation_status": "source_only",
+          "offset": 21,
+          "range": [
+            0,
+            100
+          ],
+          "source_status": "confirmed",
+          "ui": {
+            "add": 0,
+            "kind": "num",
+            "max": 100,
+            "min": 0,
+            "notes": {
+              "from": 101,
+              "table": "BPM_NOTES"
+            }
+          },
+          "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
         }
       }
     },
@@ -421,7 +459,7 @@
           "width_bytes": 1
         },
         "space": "assignment-record",
-        "width_bytes": 5
+        "width_bytes": 3
       },
       "condition": null,
       "domain": "assignment",
@@ -431,17 +469,17 @@
         "name": "unknown",
         "nibbles": null,
         "raw_range": null,
-        "width_bytes": 5
+        "width_bytes": 3
       },
       "evidence_refs": [],
       "family": "",
-      "field": "17-21",
-      "id": "assignment:17-21",
+      "field": "17-19",
+      "id": "assignment:17-19",
       "interpretation": {
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0006: bytes 17-21 were constant across 1,024 recorded assignment records. Upstream revision e609c63 assigns bytes 20 and 21 (WAVE FORM, WAVE RATE) and leaves 17-19 unmapped; the meaning of 17-19 remains unknown."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -902,6 +940,86 @@
         "status": "correlated",
         "superseded_by": null,
         "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "numeric": 20,
+          "representation": "relative-bytes",
+          "width_bytes": 1
+        },
+        "space": "assignment-record",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "assignment",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "SAW",
+          "TRI",
+          "SINE"
+        ],
+        "name": "u8: SAW 0, TRI 1, SINE 2",
+        "nibbles": null,
+        "raw_range": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "WAVE FORM",
+      "id": "assignment:WAVE FORM",
+      "interpretation": {
+        "authoritative": true,
+        "status": "source_only",
+        "superseded_by": null,
+        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "numeric": 21,
+          "representation": "relative-bytes",
+          "width_bytes": 1
+        },
+        "space": "assignment-record",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "assignment",
+      "encoding": {
+        "display_range": [
+          0,
+          100
+        ],
+        "enumeration": null,
+        "name": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
+        "nibbles": null,
+        "raw_range": [
+          0.0,
+          100.0
+        ],
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "WAVE RATE",
+      "id": "assignment:WAVE RATE",
+      "interpretation": {
+        "authoritative": true,
+        "status": "source_only",
+        "superseded_by": null,
+        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -3337,11 +3455,11 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
-        "status": "assumed"
+        "status": "confirmed"
       }
     },
     {
@@ -4896,7 +5014,13 @@
       "condition": {
         "only_for": [
           "TWIST"
-        ]
+        ],
+        "only_when": {
+          "param": "TWIST MODE",
+          "values": [
+            "RISE>FADE"
+          ]
+        }
       },
       "domain": "effect",
       "encoding": {
@@ -4921,7 +5045,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -4941,7 +5065,13 @@
       "condition": {
         "only_for": [
           "TWIST"
-        ]
+        ],
+        "only_when": {
+          "param": "TWIST MODE",
+          "values": [
+            "RISE>FALL"
+          ]
+        }
       },
       "domain": "effect",
       "encoding": {
@@ -4966,7 +5096,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -5610,11 +5740,11 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
-        "status": "assumed"
+        "status": "confirmed"
       }
     },
     {
@@ -15958,7 +16088,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "Upstream revision e609c63 (2026-12-21) no longer lists a MIXER MODE field: it drops these STEREO / PAN L/R values and maps this address as 'STRUCTURE (01 60 00)', described as part of STRUCTURE. That agrees with the three-byte layout code (F-0015); the values here are the imported 804ca6c source claim, kept for traceability and not supported by hardware evidence."
       },
       "source_claim": {
         "source": "AEX4 local mapping and AEX4 sparse layout",
@@ -16890,7 +17020,7 @@
         "authoritative": false,
         "status": "contradicted",
         "superseded_by": "routing.layout_code",
-        "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked."
+        "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked. Upstream revision e609c63 (2026-12-21) now says the same as a source claim: 0 = SERIAL1, 1 = other, together with 01 50 03 and 01 60 00, and lists the same five codes as observed_codes in routing.layout_code. This is upstream agreement, not independent hardware evidence."
       },
       "source_claim": {
         "source": "AEX4 local mapping and AEX4 sparse layout",
@@ -17132,17 +17262,17 @@
           "width_bytes": 3
         },
         "space": "system-relative",
-        "width_bytes": 1
+        "width_bytes": 21
       },
       "condition": null,
       "domain": "system",
       "encoding": {
         "display_range": null,
         "enumeration": null,
-        "name": "unknown",
+        "name": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
         "nibbles": null,
         "raw_range": null,
-        "width_bytes": 1
+        "width_bytes": 21
       },
       "evidence_refs": [],
       "family": "",
@@ -17152,11 +17282,47 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
-        "status": "assumed"
+        "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 00 07",
+          "numeric": 7,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "u8, 0 = OFF, 1 = ON",
+        "nibbles": null,
+        "raw_range": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "LOCK",
+      "id": "system:LOCK",
+      "interpretation": {
+        "authoritative": true,
+        "status": "source_only",
+        "superseded_by": null,
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "confirmed"
       }
     },
     {
@@ -17319,6 +17485,42 @@
         "status": "source_only",
         "superseded_by": null,
         "uncertainty": null
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 00 09",
+          "numeric": 9,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "nib2, 1-200",
+        "nibbles": null,
+        "raw_range": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "OUT LEVEL",
+      "id": "system:OUT LEVEL",
+      "interpretation": {
+        "authoritative": true,
+        "status": "source_only",
+        "superseded_by": null,
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -18398,12 +18600,13 @@
         "POLARITY": {
           "encoding": "u8, index (order of the parameter guide)",
           "offset": 29,
-          "source_status": "assumed",
+          "source_status": "confirmed",
           "ui": {
             "kind": "list",
             "min_index": 0,
             "values": "self"
           },
+          "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
           "values": [
             "DOWN",
             "UP"
@@ -19014,6 +19217,17 @@
           }
         },
         "FADE TIME": {
+          "condition": {
+            "only_for": [
+              "TWIST"
+            ],
+            "only_when": {
+              "param": "TWIST MODE",
+              "values": [
+                "RISE>FADE"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 323,
           "only_for": [
@@ -19029,9 +19243,21 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
         },
         "FALL TIME": {
+          "condition": {
+            "only_for": [
+              "TWIST"
+            ],
+            "only_when": {
+              "param": "TWIST MODE",
+              "values": [
+                "RISE>FALL"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 322,
           "only_for": [
@@ -19047,7 +19273,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
         },
         "FB PHASE": {
           "encoding": "u8, index",
@@ -19313,12 +19540,13 @@
           "only_for": [
             "VINT.DIGITAL"
           ],
-          "source_status": "assumed",
+          "source_status": "confirmed",
           "ui": {
             "kind": "list",
             "min_index": 0,
             "values": "self"
           },
+          "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
           "values": [
             "8 kHz",
             "17 kHz"
@@ -25638,6 +25866,7 @@
             "kind": "list",
             "values": "self"
           },
+          "uncertainty": "Upstream revision e609c63 (2026-12-21) no longer lists a MIXER MODE field: it drops these STEREO / PAN L/R values and maps this address as 'STRUCTURE (01 60 00)', described as part of STRUCTURE. That agrees with the three-byte layout code (F-0015); the values here are the imported 804ca6c source claim, kept for traceability and not supported by hardware evidence.",
           "values": [
             "STEREO",
             "PAN L/R"
@@ -25991,7 +26220,7 @@
               "PARALLEL3"
             ]
           },
-          "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked.",
+          "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked. Upstream revision e609c63 (2026-12-21) now says the same as a source claim: 0 = SERIAL1, 1 = other, together with 01 50 03 and 01 60 00, and lists the same five codes as observed_codes in routing.layout_code. This is upstream agreement, not independent hardware evidence.",
           "values": [
             0,
             1
@@ -26387,10 +26616,11 @@
       "assignments": {
         "_doc": "ASSIGN 1-8: 22 bytes each at 02 20, 02 30, 02 40, 02 50, 02 60, 02 70, 03 00, 03 10",
         "fields": {
-          "17-21": {
-            "length": 5,
+          "17-19": {
+            "length": 3,
             "offset": 17,
-            "source_status": "unknown"
+            "source_status": "unknown",
+            "uncertainty": "F-0006: bytes 17-21 were constant across 1,024 recorded assignment records. Upstream revision e609c63 assigns bytes 20 and 21 (WAVE FORM, WAVE RATE) and leaves 17-19 unmapped; the meaning of 17-19 remains unknown."
           },
           "ASSIGN MODE": {
             "encoding": "u8: PRESET 0, MANUAL 1",
@@ -26603,6 +26833,43 @@
               "nibbles": 4
             },
             "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+          },
+          "WAVE FORM": {
+            "encoding": "u8: SAW 0, TRI 1, SINE 2",
+            "interpretation_status": "source_only",
+            "offset": 20,
+            "source_status": "confirmed",
+            "ui": {
+              "kind": "list",
+              "values": "self"
+            },
+            "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+            "values": [
+              "SAW",
+              "TRI",
+              "SINE"
+            ]
+          },
+          "WAVE RATE": {
+            "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
+            "interpretation_status": "source_only",
+            "offset": 21,
+            "range": [
+              0,
+              100
+            ],
+            "source_status": "confirmed",
+            "ui": {
+              "add": 0,
+              "kind": "num",
+              "max": 100,
+              "min": 0,
+              "notes": {
+                "from": 101,
+                "table": "BPM_NOTES"
+              }
+            },
+            "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
           }
         }
       },
@@ -27555,12 +27822,13 @@
           "POLARITY": {
             "encoding": "u8, index (order of the parameter guide)",
             "offset": 29,
-            "source_status": "assumed",
+            "source_status": "confirmed",
             "ui": {
               "kind": "list",
               "min_index": 0,
               "values": "self"
             },
+            "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
             "values": [
               "DOWN",
               "UP"
@@ -28171,6 +28439,17 @@
             }
           },
           "FADE TIME": {
+            "condition": {
+              "only_for": [
+                "TWIST"
+              ],
+              "only_when": {
+                "param": "TWIST MODE",
+                "values": [
+                  "RISE>FADE"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 323,
             "only_for": [
@@ -28186,9 +28465,21 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
           },
           "FALL TIME": {
+            "condition": {
+              "only_for": [
+                "TWIST"
+              ],
+              "only_when": {
+                "param": "TWIST MODE",
+                "values": [
+                  "RISE>FALL"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 322,
             "only_for": [
@@ -28204,7 +28495,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
           },
           "FB PHASE": {
             "encoding": "u8, index",
@@ -28470,12 +28762,13 @@
             "only_for": [
               "VINT.DIGITAL"
             ],
-            "source_status": "assumed",
+            "source_status": "confirmed",
             "ui": {
               "kind": "list",
               "min_index": 0,
               "values": "self"
             },
+            "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here.",
             "values": [
               "8 kHz",
               "17 kHz"
@@ -32822,6 +33115,7 @@
               "kind": "list",
               "values": "self"
             },
+            "uncertainty": "Upstream revision e609c63 (2026-12-21) no longer lists a MIXER MODE field: it drops these STEREO / PAN L/R values and maps this address as 'STRUCTURE (01 60 00)', described as part of STRUCTURE. That agrees with the three-byte layout code (F-0015); the values here are the imported 804ca6c source claim, kept for traceability and not supported by hardware evidence.",
             "values": [
               "STEREO",
               "PAN L/R"
@@ -33175,7 +33469,7 @@
                 "PARALLEL3"
               ]
             },
-            "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked.",
+            "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked. Upstream revision e609c63 (2026-12-21) now says the same as a source claim: 0 = SERIAL1, 1 = other, together with 01 50 03 and 01 60 00, and lists the same five codes as observed_codes in routing.layout_code. This is upstream agreement, not independent hardware evidence.",
             "values": [
               0,
               1
@@ -33467,6 +33761,14 @@
           "role": "AEX4 evidence and interpretation revisions, including F-0001 through F-0020",
           "status": "local audit layer; not an upstream source revision"
         },
+        "latest_reviewed": {
+          "repository": "hungryjos/ex4-editor",
+          "reviewed": "2026-12-21",
+          "revision": "e609c63",
+          "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
+          "scope": "Ingested: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
+          "status": "upstream source revision; not independent hardware evidence"
+        },
         "local_aex4_mapping": {
           "role": "normalized local mapping record used as read-only consolidation input",
           "sha256": "7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a",
@@ -33585,6 +33887,11 @@
           "STRUCTURE",
           "unmapped",
           "MIXER MODE"
+        ],
+        "upstream_labels_e609c63": [
+          "STRUCTURE",
+          "unmapped",
+          "STRUCTURE (01 60 00)"
         ]
       },
       "provenance": {
@@ -33633,8 +33940,17 @@
             "source_status": "confirmed"
           },
           "INPUT SETTING SET1-10": {
+            "encoding": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
+            "length": 21,
             "offset": "00 10 00",
-            "source_status": "assumed"
+            "source_status": "confirmed",
+            "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
+          },
+          "LOCK": {
+            "encoding": "u8, 0 = OFF, 1 = ON",
+            "offset": "00 00 07",
+            "source_status": "confirmed",
+            "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
           },
           "MEM EXTENT MAX": {
             "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
@@ -33664,6 +33980,12 @@
             "encoding": "u8 0/1",
             "offset": "00 60 03",
             "source_status": "confirmed"
+          },
+          "OUT LEVEL": {
+            "encoding": "nib2, 1-200",
+            "offset": "00 00 09",
+            "source_status": "confirmed",
+            "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
           },
           "PDL1 CC": {
             "encoding": "u8, value = CC# (assumed)",
@@ -33840,7 +34162,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-20.6",
+  "revision": "2026-12-21.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -33940,6 +34262,11 @@
         "STRUCTURE",
         "unmapped",
         "MIXER MODE"
+      ],
+      "upstream_labels_e609c63": [
+        "STRUCTURE",
+        "unmapped",
+        "STRUCTURE (01 60 00)"
       ]
     },
     "provenance": {
@@ -33969,6 +34296,14 @@
       ],
       "role": "AEX4 evidence and interpretation revisions, including F-0001 through F-0020",
       "status": "local audit layer; not an upstream source revision"
+    },
+    "latest_reviewed": {
+      "repository": "hungryjos/ex4-editor",
+      "reviewed": "2026-12-21",
+      "revision": "e609c63",
+      "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
+      "scope": "Ingested: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
+      "status": "upstream source revision; not independent hardware evidence"
     },
     "local_aex4_mapping": {
       "role": "normalized local mapping record used as read-only consolidation input",
@@ -34013,8 +34348,17 @@
           "source_status": "confirmed"
         },
         "INPUT SETTING SET1-10": {
+          "encoding": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
+          "length": 21,
           "offset": "00 10 00",
-          "source_status": "assumed"
+          "source_status": "confirmed",
+          "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
+        },
+        "LOCK": {
+          "encoding": "u8, 0 = OFF, 1 = ON",
+          "offset": "00 00 07",
+          "source_status": "confirmed",
+          "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
         },
         "MEM EXTENT MAX": {
           "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
@@ -34044,6 +34388,12 @@
           "encoding": "u8 0/1",
           "offset": "00 60 03",
           "source_status": "confirmed"
+        },
+        "OUT LEVEL": {
+          "encoding": "nib2, 1-200",
+          "offset": "00 00 09",
+          "source_status": "confirmed",
+          "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
         },
         "PDL1 CC": {
           "encoding": "u8, value = CC# (assumed)",

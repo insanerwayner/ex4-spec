@@ -5,6 +5,7 @@
 | Layer | Identity | Meaning |
 | --- | --- | --- |
 | Original imported mapping | `hungryjos/ex4-editor` `804ca6c` | The upstream revision recorded by the AEX4 independence audit. |
+| Later upstream revision reviewed | `hungryjos/ex4-editor` `e609c63`, reviewed 2026-12-21 | Selected `mapping.json` changes since `804ca6c` are recorded as source claims, with their own uncertainty text. It does not replace the imported revision and is not hardware evidence. |
 | Local AEX4 mapping copy | semantic digest `7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a` | The normalized local record from which these modules were consolidated. |
 | Later audit material | AEX4 revisions and findings, including F-0001–F-0020; the local record also cites later audit revision `c8b7381` | Local corrections, observations, and qualification summaries; the later citation is not substituted for the original imported revision. |
 

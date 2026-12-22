@@ -20,6 +20,11 @@
       "unmapped",
       "MIXER MODE"
     ],
+    "upstream_labels_e609c63": [
+      "STRUCTURE",
+      "unmapped",
+      "STRUCTURE (01 60 00)"
+    ],
     "observed_codes": {
       "SERIAL1": [
         "0",

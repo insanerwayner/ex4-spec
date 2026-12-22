@@ -14,6 +14,14 @@
       "license": "MIT",
       "copyright": "Copyright (c) 2026 The EX-4 editor contributors"
     },
+    "latest_reviewed": {
+      "repository": "hungryjos/ex4-editor",
+      "revision": "e609c63",
+      "reviewed": "2026-12-21",
+      "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
+      "scope": "Ingested: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
+      "status": "upstream source revision; not independent hardware evidence"
+    },
     "local_aex4_mapping": {
       "role": "normalized local mapping record used as read-only consolidation input",
       "sha256": "7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a",

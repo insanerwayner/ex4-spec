@@ -38,14 +38,29 @@
         "encoding": "u8 0/1",
         "source_status": "confirmed"
       },
+      "LOCK": {
+        "offset": "00 00 07",
+        "encoding": "u8, 0 = OFF, 1 = ON",
+        "source_status": "confirmed",
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
+      },
       "COLOR": {
         "offset": "00 00 08",
         "encoding": "u8, GREEN = 3",
         "source_status": "confirmed"
       },
+      "OUT LEVEL": {
+        "offset": "00 00 09",
+        "encoding": "nib2, 1-200",
+        "source_status": "confirmed",
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
+      },
       "INPUT SETTING SET1-10": {
         "offset": "00 10 00",
-        "source_status": "assumed"
+        "length": 21,
+        "encoding": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
+        "source_status": "confirmed",
+        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
       },
       "GLOBAL EQ SELECT": {
         "offset": "00 20 00",
