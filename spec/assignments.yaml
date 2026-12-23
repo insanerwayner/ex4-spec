@@ -194,7 +194,7 @@
           "encoding": "nib3",
           "status": "unreadable on the pedal (F-0025); width superseded by the specification's choice of a four-nibble unit (F-0027)"
         },
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index.",
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index.",
         "ui": {
           "kind": "readonly",
           "nibbles": 4
@@ -230,13 +230,13 @@
         "offset": 20,
         "encoding": "u8: SAW 0, TRI 1, SINE 2",
         "source_status": "confirmed",
-        "interpretation_status": "source_only",
+        "interpretation_status": "correlated",
         "values": [
           "SAW",
           "TRI",
           "SINE"
         ],
-        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+        "uncertainty": "F-0039: with SOURCE = WAVE PEDAL on A7, bytes 00 and 02 showed SAW and SINE on the panel. TRI (01) is what every other record holds and was not compared. One pedal. Whether the byte matters with another SOURCE, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
         "ui": {
           "kind": "list",
           "values": "self"
@@ -246,12 +246,12 @@
         "offset": 21,
         "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
         "source_status": "confirmed",
-        "interpretation_status": "source_only",
+        "interpretation_status": "correlated",
         "range": [
           0,
           100
         ],
-        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003.",
+        "uncertainty": "F-0039: raw 35 showed 35 and raw 109 showed 1/4 on the panel with SOURCE = WAVE PEDAL on A7. The other note values rest on the source's BPM_NOTES table. One pedal. See U-BYTE-003.",
         "ui": {
           "kind": "num",
           "min": 0,

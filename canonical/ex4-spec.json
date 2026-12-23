@@ -414,18 +414,18 @@
             "kind": "readonly",
             "nibbles": 4
           },
-          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
         },
         "WAVE FORM": {
           "encoding": "u8: SAW 0, TRI 1, SINE 2",
-          "interpretation_status": "source_only",
+          "interpretation_status": "correlated",
           "offset": 20,
           "source_status": "confirmed",
           "ui": {
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+          "uncertainty": "F-0039: with SOURCE = WAVE PEDAL on A7, bytes 00 and 02 showed SAW and SINE on the panel. TRI (01) is what every other record holds and was not compared. One pedal. Whether the byte matters with another SOURCE, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
           "values": [
             "SAW",
             "TRI",
@@ -434,7 +434,7 @@
         },
         "WAVE RATE": {
           "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
-          "interpretation_status": "source_only",
+          "interpretation_status": "correlated",
           "offset": 21,
           "range": [
             0,
@@ -451,7 +451,7 @@
               "table": "BPM_NOTES"
             }
           },
-          "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
+          "uncertainty": "F-0039: raw 35 showed 35 and raw 109 showed 1/4 on the panel with SOURCE = WAVE PEDAL on A7. The other note values rest on the source's BPM_NOTES table. One pedal. See U-BYTE-003."
         }
       }
     },
@@ -528,6 +528,11 @@
           "field": "assignment.assign_mode_offset",
           "finding": "F-0026",
           "scope": "PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8 with PREF=MEMORY; one host DT1 of 01 to A7 read back as 01 and a second DT1 of 00 restored it, panel not looked at, once on one slot (F-0032); the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; slots A2, A3, A5 and A6 untested"
+        },
+        {
+          "field": "assignment.ASSIGN MODE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed MANUAL, MANUAL; one pedal"
         }
       ],
       "family": "",
@@ -565,7 +570,13 @@
         "special_values": null,
         "width_bytes": 4
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.MAX.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 75, 60; one pedal"
+        }
+      ],
       "family": "",
       "field": "MAX",
       "id": "assignment:MAX",
@@ -601,7 +612,13 @@
         "special_values": null,
         "width_bytes": 4
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.MIN.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 25, 20; one pedal"
+        }
+      ],
       "family": "",
       "field": "MIN",
       "id": "assignment:MIN",
@@ -645,6 +662,11 @@
           "field": "assignment.mode_offset",
           "finding": "F-0026",
           "scope": "TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 in MANUAL; the A7 prediction was fixed before the read, and the A1 and A4 predictions were fixed in the research preset; restored to baseline on all four; the SYSTEM byte 5 reading is by alignment and inferred"
+        },
+        {
+          "field": "assignment.MODE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed MOMENT, MOMENT; one pedal"
         }
       ],
       "family": "",
@@ -869,6 +891,11 @@
           "field": "assignment.source_index",
           "finding": "F-0034",
           "scope": "Byte 02 read while the panel showed CTL1(3), index 2 of the SOURCE list; written 02 to 03 and back in the F-0033 batch and read back each time; one slot, one pedal"
+        },
+        {
+          "field": "assignment.SOURCE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed WAVE PEDAL, WAVE PEDAL; one pedal"
         }
       ],
       "family": "",
@@ -906,7 +933,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.SW.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed OFF, ON; one pedal"
+        }
+      ],
       "family": "",
       "field": "SW",
       "id": "assignment:SW",
@@ -952,6 +985,11 @@
           "field": "assignment.target_position",
           "finding": "F-0027",
           "scope": "four-byte unit at record offset 5 equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read), panel-paired on A8 in MANUAL; the list interior, effect-type dependence and firmware are untested; the nibble width is a specification decision"
+        },
+        {
+          "field": "assignment.TARGET.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed FX3 BASS SYNTH FREQ, FX1 AC BASS LEVEL; one pedal"
         }
       ],
       "family": "",
@@ -961,7 +999,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -993,15 +1031,21 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.WAVE FORM.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed SINE, SAW; one pedal"
+        }
+      ],
       "family": "",
       "field": "WAVE FORM",
       "id": "assignment:WAVE FORM",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003."
+        "uncertainty": "F-0039: with SOURCE = WAVE PEDAL on A7, bytes 00 and 02 showed SAW and SINE on the panel. TRI (01) is what every other record holds and was not compared. One pedal. Whether the byte matters with another SOURCE, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -1054,15 +1098,21 @@
         },
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "assignment.WAVE RATE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 1/4, 35; one pedal"
+        }
+      ],
       "family": "",
       "field": "WAVE RATE",
       "id": "assignment:WAVE RATE",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
+        "uncertainty": "F-0039: raw 35 showed 35 and raw 109 showed 1/4 on the panel with SOURCE = WAVE PEDAL on A7. The other note values rest on the source's BPM_NOTES table. One pedal. See U-BYTE-003."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -1096,7 +1146,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.AC BASS.HIGH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 78; one pedal"
+        }
+      ],
       "family": "AC BASS",
       "field": "HIGH",
       "id": "effect:AC BASS:HIGH",
@@ -1138,7 +1194,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.AC BASS.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed moving between 20 and 60 under a WAVE PEDAL assignment; one pedal"
+        }
+      ],
       "family": "AC BASS",
       "field": "LEVEL",
       "id": "effect:AC BASS:LEVEL",
@@ -1180,7 +1242,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.AC BASS.LOW.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 48; one pedal"
+        }
+      ],
       "family": "AC BASS",
       "field": "LOW",
       "id": "effect:AC BASS:LOW",
@@ -2984,7 +3052,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SLOW GEAR.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 36; one pedal"
+        }
+      ],
       "family": "BASS SLOW GEAR",
       "field": "LEVEL",
       "id": "effect:BASS SLOW GEAR:LEVEL",
@@ -3026,7 +3100,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SLOW GEAR.RISE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 61; one pedal"
+        }
+      ],
       "family": "BASS SLOW GEAR",
       "field": "RISE TIME",
       "id": "effect:BASS SLOW GEAR:RISE TIME",
@@ -3068,7 +3148,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SLOW GEAR.SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 57; one pedal"
+        }
+      ],
       "family": "BASS SLOW GEAR",
       "field": "SENS",
       "id": "effect:BASS SLOW GEAR:SENS",
@@ -3110,7 +3196,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 60; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "DIRECT",
       "id": "effect:BASS SYNTH:DIRECT",
@@ -3152,7 +3244,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.FILTER DECAY.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 26; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "FILTER DECAY",
       "id": "effect:BASS SYNTH:FILTER DECAY",
@@ -3194,7 +3292,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.FILTER DEPTH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 44; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "FILTER DEPTH",
       "id": "effect:BASS SYNTH:FILTER DEPTH",
@@ -3236,7 +3340,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.FILTER SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 18; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "FILTER SENS",
       "id": "effect:BASS SYNTH:FILTER SENS",
@@ -3278,7 +3388,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.FREQ.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 37; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "FREQ",
       "id": "effect:BASS SYNTH:FREQ",
@@ -3320,7 +3436,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 47; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "LEVEL",
       "id": "effect:BASS SYNTH:LEVEL",
@@ -3362,7 +3484,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.RESO.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 46; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "RESO",
       "id": "effect:BASS SYNTH:RESO",
@@ -3401,7 +3529,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.BASS SYNTH.TYPE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed SQUARE; one pedal"
+        }
+      ],
       "family": "BASS SYNTH",
       "field": "TYPE",
       "id": "effect:BASS SYNTH:TYPE",
@@ -5136,7 +5270,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.BIN HEAD.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 3+4 (BIN ECHO); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "BIN HEAD",
       "id": "effect:DELAY:BIN HEAD",
@@ -5182,7 +5322,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.CURVE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed +44 (SLOW ATTACK); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "CURVE",
       "id": "effect:DELAY:CURVE",
@@ -5225,7 +5371,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.DELAY PHASE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed INVERT (VINT.DIGITAL); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "DELAY PHASE",
       "id": "effect:DELAY:DELAY PHASE",
@@ -5280,7 +5432,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 35 (BIN ECHO), 47 (VINT.DIGITAL), 59 (SLOW ATTACK), 19 (GIGA DELAY); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "DIRECT",
       "id": "effect:DELAY:DIRECT",
@@ -5332,7 +5490,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.FADE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 76 (TWIST); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "FADE TIME",
       "id": "effect:DELAY:FADE TIME",
@@ -5427,7 +5591,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.FB PHASE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed INVERT (VINT.DIGITAL); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "FB PHASE",
       "id": "effect:DELAY:FB PHASE",
@@ -5482,7 +5652,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.FEEDBACK.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 23 (BIN ECHO), 19 (VINT.DIGITAL), 56 (SLOW ATTACK), 56 (GIGA DELAY); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "FEEDBACK",
       "id": "effect:DELAY:FEEDBACK",
@@ -5525,7 +5701,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.FILTER.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed ON (VINT.DIGITAL); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "FILTER",
       "id": "effect:DELAY:FILTER",
@@ -5571,7 +5753,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.GLITCH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 34 (GLITCH); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "GLITCH",
       "id": "effect:DELAY:GLITCH",
@@ -5617,7 +5805,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.GLITCH BALANCE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 86 (GLITCH); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "GLITCH BALANCE",
       "id": "effect:DELAY:GLITCH BALANCE",
@@ -5663,7 +5857,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.GLITCH TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 79 (GLITCH); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "GLITCH TIME",
       "id": "effect:DELAY:GLITCH TIME",
@@ -5757,7 +5957,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.HIGH CUT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 12.5kHz (BIN ECHO), 40.0Hz (VINT.DIGITAL), 100Hz (SLOW ATTACK); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "HIGH CUT",
       "id": "effect:DELAY:HIGH CUT",
@@ -5793,8 +5999,7 @@
           "GIGA DELAY",
           "VINT.DIGITAL",
           "SLOW ATTACK",
-          "SHIMMER",
-          "WARP"
+          "SHIMMER"
         ]
       },
       "domain": "effect",
@@ -5813,7 +6018,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 42 (BIN ECHO), 15 (VINT.DIGITAL), 36 (SLOW ATTACK), 32 (GIGA DELAY); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "LEVEL",
       "id": "effect:DELAY:LEVEL",
@@ -5821,7 +6032,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0040: the source mapping also listed WARP here. With 44 at this byte the panel showed WARP LEVEL 50; WARP uses offset 324."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -6042,7 +6253,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.RANGE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 8 kHz (VINT.DIGITAL); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "RANGE",
       "id": "effect:DELAY:RANGE",
@@ -6134,7 +6351,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.RISE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 23 (SLOW ATTACK); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "RISE TIME",
       "id": "effect:DELAY:RISE TIME",
@@ -6178,7 +6401,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.SELECTOR.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed SWELL (BIN ECHO); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "SELECTOR",
       "id": "effect:DELAY:SELECTOR",
@@ -6224,7 +6453,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 44 (SLOW ATTACK); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "SENS",
       "id": "effect:DELAY:SENS",
@@ -6313,7 +6548,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TARGET.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed ALL (SLOW ATTACK); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TARGET",
       "id": "effect:DELAY:TARGET",
@@ -6387,7 +6628,13 @@
         },
         "width_bytes": 4
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 238 (BIN ECHO), 339 (VINT.DIGITAL), 440 (SLOW ATTACK), 541 (GIGA DELAY), 642 (WARP); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TIME",
       "id": "effect:DELAY:TIME",
@@ -6433,7 +6680,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TONE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 76 (GIGA DELAY); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TONE",
       "id": "effect:DELAY:TONE",
@@ -6481,7 +6734,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TRIGGER.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed OFF (GLITCH), OFF (TWIST), OFF (WARP); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TRIGGER",
       "id": "effect:DELAY:TRIGGER",
@@ -6508,6 +6767,7 @@
       },
       "condition": {
         "only_for": [
+          "WARP",
           "TWIST"
         ]
       },
@@ -6527,15 +6787,21 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TWIST LEVEL.stored_panel",
+          "finding": "F-0040",
+          "scope": "panel showed 38 (TWIST), 50 and 72 (WARP); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TWIST LEVEL",
       "id": "effect:DELAY:TWIST LEVEL",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0040: the panel calls this LEVEL for both WARP and TWIST; the source name is kept so the reference stays stable. WARP read 50 and 72 on the panel with those values here, TWIST 38. The 0-100 range is the source range for TWIST; the ends are untested for WARP."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -6570,7 +6836,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TWIST MODE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed RISE>FADE (TWIST); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TWIST MODE",
       "id": "effect:DELAY:TWIST MODE",
@@ -6616,7 +6888,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.TWIST RISE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 66 (TWIST); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "TWIST RISE TIME",
       "id": "effect:DELAY:TWIST RISE TIME",
@@ -6713,7 +6991,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.DELAY.WOW&FLUT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 36 (BIN ECHO); one pedal"
+        }
+      ],
       "family": "DELAY",
       "field": "WOW&FLUT",
       "id": "effect:DELAY:WOW&FLUT",
@@ -6755,7 +7039,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.HIGH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 67; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "HIGH",
       "id": "effect:ENHANCER:HIGH",
@@ -6791,7 +7081,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.HIGH FREQ.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 6.30kHz; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "HIGH FREQ",
       "id": "effect:ENHANCER:HIGH FREQ",
@@ -6833,7 +7129,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 24; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "LEVEL",
       "id": "effect:ENHANCER:LEVEL",
@@ -6875,7 +7177,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.LOW.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 55; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "LOW",
       "id": "effect:ENHANCER:LOW",
@@ -6911,7 +7219,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.LOW FREQ.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 50.0Hz; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "LOW FREQ",
       "id": "effect:ENHANCER:LOW FREQ",
@@ -6953,7 +7267,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENHANCER.SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 20; one pedal"
+        }
+      ],
       "family": "ENHANCER",
       "field": "SENS",
       "id": "effect:ENHANCER:SENS",
@@ -6995,7 +7315,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENV FILTER.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 13; one pedal"
+        }
+      ],
       "family": "ENV FILTER",
       "field": "DIRECT",
       "id": "effect:ENV FILTER:DIRECT",
@@ -7037,7 +7363,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENV FILTER.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 48; one pedal"
+        }
+      ],
       "family": "ENV FILTER",
       "field": "LEVEL",
       "id": "effect:ENV FILTER:LEVEL",
@@ -7079,7 +7411,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENV FILTER.PEAK.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 34; one pedal"
+        }
+      ],
       "family": "ENV FILTER",
       "field": "PEAK",
       "id": "effect:ENV FILTER:PEAK",
@@ -7121,7 +7459,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENV FILTER.SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 68; one pedal"
+        }
+      ],
       "family": "ENV FILTER",
       "field": "SENS",
       "id": "effect:ENV FILTER:SENS",
@@ -7163,7 +7507,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.ENV FILTER.TONE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 30; one pedal"
+        }
+      ],
       "family": "ENV FILTER",
       "field": "TONE",
       "id": "effect:ENV FILTER:TONE",
@@ -7205,7 +7555,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.DEPTH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 25; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "DEPTH",
       "id": "effect:FEEDBACKER:DEPTH",
@@ -7247,7 +7603,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.FEEDBACK.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 18; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "FEEDBACK",
       "id": "effect:FEEDBACKER:FEEDBACK",
@@ -7286,7 +7648,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.MODE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed OSC; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "MODE",
       "id": "effect:FEEDBACKER:MODE",
@@ -7328,7 +7696,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.OCT F-BACK.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 35; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "OCT F-BACK",
       "id": "effect:FEEDBACKER:OCT F-BACK",
@@ -7370,7 +7744,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.OCT RISE TM.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 52; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "OCT RISE TM",
       "id": "effect:FEEDBACKER:OCT RISE TM",
@@ -7412,7 +7792,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.RISE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 58; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "RISE TIME",
       "id": "effect:FEEDBACKER:RISE TIME",
@@ -7454,7 +7840,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.TRIGGER.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed OFF; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "TRIGGER",
       "id": "effect:FEEDBACKER:TRIGGER",
@@ -7496,7 +7888,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.VIB DEPTH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 43; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "VIB DEPTH",
       "id": "effect:FEEDBACKER:VIB DEPTH",
@@ -7538,7 +7936,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.FEEDBACKER.VIB RATE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 88; one pedal"
+        }
+      ],
       "family": "FEEDBACKER",
       "field": "VIB RATE",
       "id": "effect:FEEDBACKER:VIB RATE",
@@ -8411,7 +8815,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 44; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "DIRECT",
       "id": "effect:GUITAR SYNTH:DIRECT",
@@ -8453,7 +8863,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.FILTER DECAY.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 24; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "FILTER DECAY",
       "id": "effect:GUITAR SYNTH:FILTER DECAY",
@@ -8495,7 +8911,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.FILTER DEPTH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 64; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "FILTER DEPTH",
       "id": "effect:GUITAR SYNTH:FILTER DEPTH",
@@ -8537,7 +8959,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.FILTER SENS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 83; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "FILTER SENS",
       "id": "effect:GUITAR SYNTH:FILTER SENS",
@@ -8579,7 +9007,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.FREQ.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 12; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "FREQ",
       "id": "effect:GUITAR SYNTH:FREQ",
@@ -8621,7 +9055,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 13; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "LEVEL",
       "id": "effect:GUITAR SYNTH:LEVEL",
@@ -8663,7 +9103,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.RESO.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 46; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "RESO",
       "id": "effect:GUITAR SYNTH:RESO",
@@ -8702,7 +9148,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.GUITAR SYNTH.TYPE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed SQUARE; one pedal"
+        }
+      ],
       "family": "GUITAR SYNTH",
       "field": "TYPE",
       "id": "effect:GUITAR SYNTH:TYPE",
@@ -9146,7 +9598,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.HEAVY OCT.-1 OCT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 57; one pedal"
+        }
+      ],
       "family": "HEAVY OCT",
       "field": "-1 OCT",
       "id": "effect:HEAVY OCT:-1 OCT",
@@ -9188,7 +9646,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.HEAVY OCT.-2 OCT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 52; one pedal"
+        }
+      ],
       "family": "HEAVY OCT",
       "field": "-2 OCT",
       "id": "effect:HEAVY OCT:-2 OCT",
@@ -9230,7 +9694,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.HEAVY OCT.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 41; one pedal"
+        }
+      ],
       "family": "HEAVY OCT",
       "field": "DIRECT",
       "id": "effect:HEAVY OCT:DIRECT",
@@ -9618,7 +10088,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.ATTACK.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 67; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "ATTACK",
       "id": "effect:LIMITER:ATTACK",
@@ -9660,7 +10136,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 25; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "LEVEL",
       "id": "effect:LIMITER:LEVEL",
@@ -9696,7 +10178,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.RATIO.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 3:1; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "RATIO",
       "id": "effect:LIMITER:RATIO",
@@ -9738,7 +10226,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.RELEASE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 93; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "RELEASE",
       "id": "effect:LIMITER:RELEASE",
@@ -9780,7 +10274,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.THRESHOLD.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 14; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "THRESHOLD",
       "id": "effect:LIMITER:THRESHOLD",
@@ -9820,7 +10320,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.LIMITER.TYPE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed VTG RACK U; one pedal"
+        }
+      ],
       "family": "LIMITER",
       "field": "TYPE",
       "id": "effect:LIMITER:TYPE",
@@ -11018,7 +11524,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.PEDAL BEND.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 26; one pedal"
+        }
+      ],
       "family": "PEDAL BEND",
       "field": "DIRECT",
       "id": "effect:PEDAL BEND:DIRECT",
@@ -11060,7 +11572,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.PEDAL BEND.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 14; one pedal"
+        }
+      ],
       "family": "PEDAL BEND",
       "field": "LEVEL",
       "id": "effect:PEDAL BEND:LEVEL",
@@ -11102,7 +11620,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.PEDAL BEND.PDL POS.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 53; one pedal"
+        }
+      ],
       "family": "PEDAL BEND",
       "field": "PDL POS",
       "id": "effect:PEDAL BEND:PDL POS",
@@ -11144,7 +11668,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.PEDAL BEND.PITCH MAX.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed +15; one pedal"
+        }
+      ],
       "family": "PEDAL BEND",
       "field": "PITCH MAX",
       "id": "effect:PEDAL BEND:PITCH MAX",
@@ -11186,7 +11716,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.PEDAL BEND.PITCH MIN.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed +5; one pedal"
+        }
+      ],
       "family": "PEDAL BEND",
       "field": "PITCH MIN",
       "id": "effect:PEDAL BEND:PITCH MIN",
@@ -15305,7 +15841,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.TUNE DOWN.PITCH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed -1; one pedal"
+        }
+      ],
       "family": "TUNE DOWN",
       "field": "PITCH",
       "id": "effect:TUNE DOWN:PITCH",
@@ -15347,7 +15889,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.VIBRATO.DEPTH.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 24; one pedal"
+        }
+      ],
       "family": "VIBRATO",
       "field": "DEPTH",
       "id": "effect:VIBRATO:DEPTH",
@@ -15389,7 +15937,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.VIBRATO.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 14; one pedal"
+        }
+      ],
       "family": "VIBRATO",
       "field": "LEVEL",
       "id": "effect:VIBRATO:LEVEL",
@@ -15455,6 +16009,11 @@
           "field": "effects.VIBRATO.RATE",
           "finding": "F-0020",
           "scope": "raw 109 = quarter observed in VIBRATO; no broader enumeration claimed"
+        },
+        {
+          "field": "effect.VIBRATO.RATE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 82; one pedal"
         }
       ],
       "family": "VIBRATO",
@@ -15498,7 +16057,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.VIBRATO.RISE TIME.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 42; one pedal"
+        }
+      ],
       "family": "VIBRATO",
       "field": "RISE TIME",
       "id": "effect:VIBRATO:RISE TIME",
@@ -15540,7 +16105,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.VIBRATO.TRIGGER.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed OFF; one pedal"
+        }
+      ],
       "family": "VIBRATO",
       "field": "TRIGGER",
       "id": "effect:VIBRATO:TRIGGER",
@@ -15582,7 +16153,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.DIRECT.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 54; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "DIRECT",
       "id": "effect:WAH:DIRECT",
@@ -15624,7 +16201,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 38; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "LEVEL",
       "id": "effect:WAH:LEVEL",
@@ -15666,7 +16249,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.MAX.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 27; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "MAX",
       "id": "effect:WAH:MAX",
@@ -15708,7 +16297,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.MIN.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 20; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "MIN",
       "id": "effect:WAH:MIN",
@@ -15750,7 +16345,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.POSITION.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 26; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "POSITION",
       "id": "effect:WAH:POSITION",
@@ -15794,7 +16395,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.WAH.WAH TYPE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed VO WAH; one pedal"
+        }
+      ],
       "family": "WAH",
       "field": "WAH TYPE",
       "id": "effect:WAH:WAH TYPE",
@@ -16274,7 +16881,13 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.FV CURVE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed FAST; one pedal"
+        }
+      ],
       "family": "",
       "field": "FV CURVE",
       "id": "memory:FV CURVE",
@@ -16322,6 +16935,11 @@
           "field": "memory.fv_max",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.FV MAX.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 88; one pedal"
         }
       ],
       "family": "",
@@ -16371,6 +16989,11 @@
           "field": "memory.fv_min",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.FV MIN.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 13; one pedal"
         }
       ],
       "family": "",
@@ -16559,6 +17182,11 @@
           "field": "memory.master_bpm.nibble_order",
           "finding": "F-0023",
           "scope": "panel 73 read 04 09 and panel 213 read 0D 05; most-significant-first nibbles"
+        },
+        {
+          "field": "memory.MASTER BPM.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 71, 96, 123, 148, 187; one pedal"
         }
       ],
       "family": "",
@@ -16658,6 +17286,11 @@
           "field": "memory.master_key",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.MASTER KEY.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed Eb (Cm); one pedal"
         }
       ],
       "family": "",
@@ -16707,6 +17340,11 @@
           "field": "memory.master_mem_level",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.MASTER MEM LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 87, 93; one pedal"
         }
       ],
       "family": "",
@@ -16756,6 +17394,11 @@
           "field": "memory.master_seam_level",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.MASTER SEAM LEVEL.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 41; one pedal"
         }
       ],
       "family": "",
@@ -17184,6 +17827,11 @@
           "field": "memory.ns1_release",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.NS1 RELEASE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 43; one pedal"
         }
       ],
       "family": "",
@@ -17276,6 +17924,11 @@
           "field": "memory.ns1_threshold",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.NS1 THRESHOLD.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 27; one pedal"
         }
       ],
       "family": "",
@@ -17419,6 +18072,11 @@
           "field": "memory.ns2_release",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.NS2 RELEASE.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 58; one pedal"
         }
       ],
       "family": "",
@@ -17505,6 +18163,11 @@
           "field": "memory.ns2_threshold",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.NS2 THRESHOLD.stored_panel",
+          "finding": "F-0039",
+          "scope": "panel showed 34; one pedal"
         }
       ],
       "family": "",
@@ -17817,6 +18480,11 @@
           "field": "memory.sr_return_level",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.S/R RETURN LEVEL.stored_panel",
+          "finding": "F-0038",
+          "scope": "written to a stored memory, read back and restored; panel not compared because the send and return were not in use; one pedal"
         }
       ],
       "family": "",
@@ -17866,6 +18534,11 @@
           "field": "memory.sr_send_level",
           "finding": "F-0033",
           "scope": "One DT1 one step from the baseline, read back as written, then restored; panel not looked at, one pedal, once"
+        },
+        {
+          "field": "memory.S/R SEND LEVEL.stored_panel",
+          "finding": "F-0038",
+          "scope": "written to a stored memory, read back and restored; panel not compared because the send and return were not in use; one pedal"
         }
       ],
       "family": "",
@@ -20405,8 +21078,7 @@
             "GIGA DELAY",
             "VINT.DIGITAL",
             "SLOW ATTACK",
-            "SHIMMER",
-            "WARP"
+            "SHIMMER"
           ],
           "range": [
             1,
@@ -20418,7 +21090,8 @@
             "kind": "num",
             "max": 120,
             "min": 1
-          }
+          },
+          "uncertainty": "F-0040: the source mapping also listed WARP here. With 44 at this byte the panel showed WARP LEVEL 50; WARP uses offset 324."
         },
         "MOD DEPTH": {
           "encoding": "u8",
@@ -20690,8 +21363,10 @@
         },
         "TWIST LEVEL": {
           "encoding": "u8",
+          "interpretation_status": "correlated",
           "offset": 324,
           "only_for": [
+            "WARP",
             "TWIST"
           ],
           "range": [
@@ -20704,7 +21379,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0040: the panel calls this LEVEL for both WARP and TWIST; the source name is kept so the reference stays stable. WARP read 50 and 72 on the panel with those values here, TWIST 38. The 0-100 range is the source range for TWIST; the ends are untested for WARP."
         },
         "TWIST MODE": {
           "encoding": "u8, index",
@@ -25358,6 +26034,1731 @@
         "scope": "two-byte read at the field start answers 06 05 = 101 (one-byte read unanswered); not compared with the panel; one pedal",
         "semantic_confidence": "inferred",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:WAH TYPE",
+        "field": "effect.WAH.WAH TYPE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed VO WAH; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:LEVEL",
+        "field": "effect.WAH.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 38; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:DIRECT",
+        "field": "effect.WAH.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 54; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:POSITION",
+        "field": "effect.WAH.POSITION.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 26; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:MIN",
+        "field": "effect.WAH.MIN.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 20; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:WAH:MAX",
+        "field": "effect.WAH.MAX.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 27; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:TYPE",
+        "field": "effect.LIMITER.TYPE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed VTG RACK U; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:THRESHOLD",
+        "field": "effect.LIMITER.THRESHOLD.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 14; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:RATIO",
+        "field": "effect.LIMITER.RATIO.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 3:1; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:LEVEL",
+        "field": "effect.LIMITER.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 25; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:ATTACK",
+        "field": "effect.LIMITER.ATTACK.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 67; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:LIMITER:RELEASE",
+        "field": "effect.LIMITER.RELEASE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 93; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TIME",
+        "field": "effect.DELAY.TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 238 (BIN ECHO), 339 (VINT.DIGITAL), 440 (SLOW ATTACK), 541 (GIGA DELAY), 642 (WARP); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:FEEDBACK",
+        "field": "effect.DELAY.FEEDBACK.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 23 (BIN ECHO), 19 (VINT.DIGITAL), 56 (SLOW ATTACK), 56 (GIGA DELAY); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:LEVEL",
+        "field": "effect.DELAY.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 42 (BIN ECHO), 15 (VINT.DIGITAL), 36 (SLOW ATTACK), 32 (GIGA DELAY); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:DIRECT",
+        "field": "effect.DELAY.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 35 (BIN ECHO), 47 (VINT.DIGITAL), 59 (SLOW ATTACK), 19 (GIGA DELAY); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:HIGH CUT",
+        "field": "effect.DELAY.HIGH CUT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 12.5kHz (BIN ECHO), 40.0Hz (VINT.DIGITAL), 100Hz (SLOW ATTACK); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:WOW&FLUT",
+        "field": "effect.DELAY.WOW&FLUT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 36 (BIN ECHO); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:BIN HEAD",
+        "field": "effect.DELAY.BIN HEAD.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 3+4 (BIN ECHO); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:SELECTOR",
+        "field": "effect.DELAY.SELECTOR.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed SWELL (BIN ECHO); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TRIGGER",
+        "field": "effect.DELAY.TRIGGER.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed OFF (GLITCH), OFF (TWIST), OFF (WARP); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:GLITCH TIME",
+        "field": "effect.DELAY.GLITCH TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 79 (GLITCH); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:GLITCH",
+        "field": "effect.DELAY.GLITCH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 34 (GLITCH); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:GLITCH BALANCE",
+        "field": "effect.DELAY.GLITCH BALANCE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 86 (GLITCH); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER BPM",
+        "field": "memory.MASTER BPM.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 71, 96, 123, 148, 187; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER KEY",
+        "field": "memory.MASTER KEY.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed Eb (Cm); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER MEM LEVEL",
+        "field": "memory.MASTER MEM LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 87, 93; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:TYPE",
+        "field": "effect.GUITAR SYNTH.TYPE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed SQUARE; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:FREQ",
+        "field": "effect.GUITAR SYNTH.FREQ.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 12; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:RESO",
+        "field": "effect.GUITAR SYNTH.RESO.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 46; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:FILTER SENS",
+        "field": "effect.GUITAR SYNTH.FILTER SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 83; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:FILTER DECAY",
+        "field": "effect.GUITAR SYNTH.FILTER DECAY.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 24; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:FILTER DEPTH",
+        "field": "effect.GUITAR SYNTH.FILTER DEPTH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 64; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:LEVEL",
+        "field": "effect.GUITAR SYNTH.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 13; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:GUITAR SYNTH:DIRECT",
+        "field": "effect.GUITAR SYNTH.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 44; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:MODE",
+        "field": "effect.FEEDBACKER.MODE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed OSC; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:TRIGGER",
+        "field": "effect.FEEDBACKER.TRIGGER.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed OFF; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:DEPTH",
+        "field": "effect.FEEDBACKER.DEPTH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 25; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:RISE TIME",
+        "field": "effect.FEEDBACKER.RISE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 58; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:OCT RISE TM",
+        "field": "effect.FEEDBACKER.OCT RISE TM.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 52; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:FEEDBACK",
+        "field": "effect.FEEDBACKER.FEEDBACK.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 18; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:OCT F-BACK",
+        "field": "effect.FEEDBACKER.OCT F-BACK.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 35; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:VIB RATE",
+        "field": "effect.FEEDBACKER.VIB RATE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 88; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:FEEDBACKER:VIB DEPTH",
+        "field": "effect.FEEDBACKER.VIB DEPTH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 43; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TWIST MODE",
+        "field": "effect.DELAY.TWIST MODE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed RISE>FADE (TWIST); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TWIST RISE TIME",
+        "field": "effect.DELAY.TWIST RISE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 66 (TWIST); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:FADE TIME",
+        "field": "effect.DELAY.FADE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 76 (TWIST); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TWIST LEVEL",
+        "field": "effect.DELAY.TWIST LEVEL.stored_panel",
+        "finding": "F-0040",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 38 (TWIST), 50 and 72 (WARP); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:FILTER",
+        "field": "effect.DELAY.FILTER.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed ON (VINT.DIGITAL); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:RANGE",
+        "field": "effect.DELAY.RANGE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 8 kHz (VINT.DIGITAL); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:DELAY PHASE",
+        "field": "effect.DELAY.DELAY PHASE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed INVERT (VINT.DIGITAL); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:FB PHASE",
+        "field": "effect.DELAY.FB PHASE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed INVERT (VINT.DIGITAL); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:S/R SEND LEVEL",
+        "field": "memory.S/R SEND LEVEL.stored_panel",
+        "finding": "F-0038",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "written to a stored memory, read back and restored; panel not compared because the send and return were not in use; one pedal",
+        "semantic_confidence": "inferred",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:S/R RETURN LEVEL",
+        "field": "memory.S/R RETURN LEVEL.stored_panel",
+        "finding": "F-0038",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "written to a stored memory, read back and restored; panel not compared because the send and return were not in use; one pedal",
+        "semantic_confidence": "inferred",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:SENS",
+        "field": "effect.ENHANCER.SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 20; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:LOW",
+        "field": "effect.ENHANCER.LOW.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 55; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:HIGH",
+        "field": "effect.ENHANCER.HIGH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 67; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:LOW FREQ",
+        "field": "effect.ENHANCER.LOW FREQ.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 50.0Hz; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:HIGH FREQ",
+        "field": "effect.ENHANCER.HIGH FREQ.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 6.30kHz; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENHANCER:LEVEL",
+        "field": "effect.ENHANCER.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 24; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENV FILTER:SENS",
+        "field": "effect.ENV FILTER.SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 68; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENV FILTER:TONE",
+        "field": "effect.ENV FILTER.TONE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 30; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENV FILTER:PEAK",
+        "field": "effect.ENV FILTER.PEAK.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 34; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENV FILTER:LEVEL",
+        "field": "effect.ENV FILTER.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 48; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:ENV FILTER:DIRECT",
+        "field": "effect.ENV FILTER.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 13; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:PEDAL BEND:PITCH MIN",
+        "field": "effect.PEDAL BEND.PITCH MIN.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed +5; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:PEDAL BEND:PITCH MAX",
+        "field": "effect.PEDAL BEND.PITCH MAX.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed +15; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:PEDAL BEND:PDL POS",
+        "field": "effect.PEDAL BEND.PDL POS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 53; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:PEDAL BEND:LEVEL",
+        "field": "effect.PEDAL BEND.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 14; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:PEDAL BEND:DIRECT",
+        "field": "effect.PEDAL BEND.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 26; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TARGET",
+        "field": "effect.DELAY.TARGET.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed ALL (SLOW ATTACK); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:SENS",
+        "field": "effect.DELAY.SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 44 (SLOW ATTACK); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:RISE TIME",
+        "field": "effect.DELAY.RISE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 23 (SLOW ATTACK); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:CURVE",
+        "field": "effect.DELAY.CURVE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed +44 (SLOW ATTACK); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS1 THRESHOLD",
+        "field": "memory.NS1 THRESHOLD.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 27; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS1 RELEASE",
+        "field": "memory.NS1 RELEASE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 43; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS2 THRESHOLD",
+        "field": "memory.NS2 THRESHOLD.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 34; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS2 RELEASE",
+        "field": "memory.NS2 RELEASE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 58; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:HEAVY OCT:-1 OCT",
+        "field": "effect.HEAVY OCT.-1 OCT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 57; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:HEAVY OCT:-2 OCT",
+        "field": "effect.HEAVY OCT.-2 OCT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 52; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:HEAVY OCT:DIRECT",
+        "field": "effect.HEAVY OCT.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 41; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:TUNE DOWN:PITCH",
+        "field": "effect.TUNE DOWN.PITCH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed -1; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:TYPE",
+        "field": "effect.BASS SYNTH.TYPE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed SQUARE; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:FREQ",
+        "field": "effect.BASS SYNTH.FREQ.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 37; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:RESO",
+        "field": "effect.BASS SYNTH.RESO.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 46; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:FILTER SENS",
+        "field": "effect.BASS SYNTH.FILTER SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 18; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:FILTER DECAY",
+        "field": "effect.BASS SYNTH.FILTER DECAY.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 26; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:FILTER DEPTH",
+        "field": "effect.BASS SYNTH.FILTER DEPTH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 44; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:LEVEL",
+        "field": "effect.BASS SYNTH.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 47; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SYNTH:DIRECT",
+        "field": "effect.BASS SYNTH.DIRECT.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 60; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:DELAY:TONE",
+        "field": "effect.DELAY.TONE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 76 (GIGA DELAY); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:FV MIN",
+        "field": "memory.FV MIN.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 13; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:FV MAX",
+        "field": "memory.FV MAX.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 88; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:FV CURVE",
+        "field": "memory.FV CURVE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed FAST; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:SW",
+        "field": "assignment.SW.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed OFF, ON; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:ASSIGN MODE",
+        "field": "assignment.ASSIGN MODE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed MANUAL, MANUAL; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:SOURCE",
+        "field": "assignment.SOURCE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed WAVE PEDAL, WAVE PEDAL; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MODE",
+        "field": "assignment.MODE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed MOMENT, MOMENT; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:WAVE FORM",
+        "field": "assignment.WAVE FORM.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed SINE, SAW; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:WAVE RATE",
+        "field": "assignment.WAVE RATE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 1/4, 35; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.TARGET.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed FX3 BASS SYNTH FREQ, FX1 AC BASS LEVEL; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MIN",
+        "field": "assignment.MIN.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 25, 20; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MAX",
+        "field": "assignment.MAX.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 75, 60; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:AC BASS:LOW",
+        "field": "effect.AC BASS.LOW.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 48; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:AC BASS:HIGH",
+        "field": "effect.AC BASS.HIGH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 78; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:AC BASS:LEVEL",
+        "field": "effect.AC BASS.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed moving between 20 and 60 under a WAVE PEDAL assignment; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SLOW GEAR:SENS",
+        "field": "effect.BASS SLOW GEAR.SENS.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 57; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SLOW GEAR:RISE TIME",
+        "field": "effect.BASS SLOW GEAR.RISE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 61; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:BASS SLOW GEAR:LEVEL",
+        "field": "effect.BASS SLOW GEAR.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 36; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:VIBRATO:RATE",
+        "field": "effect.VIBRATO.RATE.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 82; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:VIBRATO:DEPTH",
+        "field": "effect.VIBRATO.DEPTH.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 24; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:VIBRATO:RISE TIME",
+        "field": "effect.VIBRATO.RISE TIME.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 42; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:VIBRATO:TRIGGER",
+        "field": "effect.VIBRATO.TRIGGER.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed OFF; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:VIBRATO:LEVEL",
+        "field": "effect.VIBRATO.LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 14; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER SEAM LEVEL",
+        "field": "memory.MASTER SEAM LEVEL.stored_panel",
+        "finding": "F-0039",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "panel showed 41; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -26452,6 +28853,95 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0038",
+        "limitations": "Whole blocks only, user memories U001-U005 only. No routing byte was changed. The pedal does not acknowledge a write. This grants no write authority",
+        "method": "Whole preset blocks written to U001-U005 over direct USB, one DT1 at a time, each read back; the five memories and two neighbours read in full before and after; the memories recalled by Program Change and the temporary sound compared; the pedal turned off and on by the operator and the memories read in full again; the earlier contents written back the same way",
+        "related": [
+          "F-0010",
+          "F-0011",
+          "F-0032",
+          "F-0037"
+        ],
+        "remaining_unknowns": [
+          "partial-block stored writes",
+          "routing and SYSTEM writes"
+        ],
+        "scope": "One pedal, 2026-12-22, blocks of 2 to 243 bytes. A two-block pilot, then 35 and 47 blocks, all read back as written. U006 and U007 did not change. The temporary sound did not change until a recall, after which it equalled the stored memory. After the power cycle all 30 blocks of the five memories equalled what had been written. Four memories were then returned to their earlier contents in all 30 blocks",
+        "title": "A DT1 to a stored memory replaces the saved bytes without a panel WRITE and survives a power cycle; the loaded sound changes only on recall",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0039",
+        "limitations": "The operator reported exceptions, not each value. Most fields rest on one value, so range ends and other list entries are untested. S/R SEND and RETURN LEVEL were not compared. Audio was not judged",
+        "method": "Five stored memories were given distinct, mostly non-default values; the expected panel text was decoded from the bytes with this specification before the operator looked; the operator compared each memory with that list and reported only mismatches. A WAVE PEDAL assignment was also watched with reads",
+        "related": [
+          "F-0006",
+          "F-0027",
+          "F-0038"
+        ],
+        "remaining_unknowns": [
+          "range ends",
+          "the 32 effects not in these memories"
+        ],
+        "scope": "One pedal, 2026-12-22. 113 definitions compared, most at one value; the values are in the evidence overlay. One mismatch, DELAY LEVEL with WARP (F-0040). WAVE FORM SAW and SINE, WAVE RATE 35 and 1/4, and TARGET positions 89 (FX1 AC BASS LEVEL) and 780 (FX3 BASS SYNTH FREQ) matched. With that assignment on, SAW, MIN 20 and MAX 60, only the AC BASS LEVEL byte of FX1's block moved in the temporary sound, between 21 and 60",
+        "title": "Values written across fourteen effects, the master settings and a WAVE PEDAL assignment showed on the panel as the specification decodes them",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0040",
+        "limitations": "Two readings, one slot. The ends of the range are untested for WARP",
+        "method": "With 44 at offset 303 and 50 at offset 324 the panel showed WARP LEVEL 50. The candidate bytes that held 50 were then each given a different value, 72 at offset 324, and the operator read LEVEL again",
+        "related": [
+          "F-0038",
+          "F-0039"
+        ],
+        "remaining_unknowns": [
+          "whether WARP's LEVEL can exceed 100"
+        ],
+        "scope": "One pedal, 2026-12-22, FX3 of one memory. The second reading was 72, a value held by no other byte of the DELAY fields; offset 303 still held 44",
+        "title": "WARP takes its LEVEL from the byte mapped as TWIST LEVEL (offset 324), not from DELAY LEVEL (offset 303)",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -26711,6 +29201,31 @@
           "submission_id": "2026-12-22-memory-switching-handoff",
           "unknowns": [
             "U-MIDI-002"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-22.4",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "effect:DELAY:LEVEL",
+            "effect:DELAY:TWIST LEVEL",
+            "assignment:WAVE FORM",
+            "assignment:WAVE RATE",
+            "assignment:TARGET"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0038",
+            "F-0039",
+            "F-0040"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0038 (stored-memory writes), F-0039 (panel comparisons, WAVE PEDAL fields and two TARGET positions) and F-0040 (WARP LEVEL). DELAY LEVEL no longer applies to WARP and TWIST LEVEL now does; its name is kept. Prose, because a verification client does not submit persistent-write evidence. Write timing, block size and backup rules are the client's policy.",
+          "received": "2026-12-22",
+          "submission_id": "2026-12-22-stored-write-panel-handoff",
+          "unknowns": [
+            "U-BYTE-003",
+            "U-PERSIST-001"
           ]
         }
       ],
@@ -27970,18 +30485,18 @@
               "kind": "readonly",
               "nibbles": 4
             },
-            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. The interior of each effect's parameter run and any dependence on effect type or firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
           },
           "WAVE FORM": {
             "encoding": "u8: SAW 0, TRI 1, SINE 2",
-            "interpretation_status": "source_only",
+            "interpretation_status": "correlated",
             "offset": 20,
             "source_status": "confirmed",
             "ui": {
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21), after the imported revision 804ca6c. No independent hardware evidence: F-0006 found bytes 17-21 constant across the recorded corpus, so that corpus does not exercise the field. Whether the byte matters only when SOURCE is WAVE PEDAL, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
+            "uncertainty": "F-0039: with SOURCE = WAVE PEDAL on A7, bytes 00 and 02 showed SAW and SINE on the panel. TRI (01) is what every other record holds and was not compared. One pedal. Whether the byte matters with another SOURCE, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003.",
             "values": [
               "SAW",
               "TRI",
@@ -27990,7 +30505,7 @@
           },
           "WAVE RATE": {
             "encoding": "u8: 0-100, 101-118 = BPM_NOTES (as the CHORUS RATE)",
-            "interpretation_status": "source_only",
+            "interpretation_status": "correlated",
             "offset": 21,
             "range": [
               0,
@@ -28007,7 +30522,7 @@
                 "table": "BPM_NOTES"
               }
             },
-            "uncertainty": "Upstream source claim from revision e609c63 (2026-12-21); the upstream comment equates the note range with CHORUS RATE (raw 101-118). No independent hardware evidence; the BPM_NOTES table content is the specification's own unresolved third-party-derived table. See U-BYTE-003."
+            "uncertainty": "F-0039: raw 35 showed 35 and raw 109 showed 1/4 on the panel with SOURCE = WAVE PEDAL on A7. The other note values rest on the source's BPM_NOTES table. One pedal. See U-BYTE-003."
           }
         }
       },
@@ -29805,8 +32320,7 @@
               "GIGA DELAY",
               "VINT.DIGITAL",
               "SLOW ATTACK",
-              "SHIMMER",
-              "WARP"
+              "SHIMMER"
             ],
             "range": [
               1,
@@ -29818,7 +32332,8 @@
               "kind": "num",
               "max": 120,
               "min": 1
-            }
+            },
+            "uncertainty": "F-0040: the source mapping also listed WARP here. With 44 at this byte the panel showed WARP LEVEL 50; WARP uses offset 324."
           },
           "MOD DEPTH": {
             "encoding": "u8",
@@ -30090,8 +32605,10 @@
           },
           "TWIST LEVEL": {
             "encoding": "u8",
+            "interpretation_status": "correlated",
             "offset": 324,
             "only_for": [
+              "WARP",
               "TWIST"
             ],
             "range": [
@@ -30104,7 +32621,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0040: the panel calls this LEVEL for both WARP and TWIST; the source name is kept so the reference stays stable. WARP read 50 and 72 on the panel with those values here, TWIST 38. The 0-100 range is the source range for TWIST; the ends are untested for WARP."
           },
           "TWIST MODE": {
             "encoding": "u8, index",
@@ -34849,7 +37367,7 @@
       "schema_version": "1.0",
       "semantics": {
         "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
-        "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+        "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
         "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
         "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
       },
@@ -35226,7 +37744,7 @@
     "schema_version": "1.0",
     "semantics": {
       "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
-      "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+      "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
       "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
@@ -35312,7 +37830,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-22.3",
+  "revision": "2026-12-22.4",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

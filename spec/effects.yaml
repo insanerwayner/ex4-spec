@@ -591,9 +591,9 @@
           "GIGA DELAY",
           "VINT.DIGITAL",
           "SLOW ATTACK",
-          "SHIMMER",
-          "WARP"
-        ]
+          "SHIMMER"
+        ],
+        "uncertainty": "F-0040: the source mapping also listed WARP here. With 44 at this byte the panel showed WARP LEVEL 50; WARP uses offset 324."
       },
       "DIRECT": {
         "offset": 304,
@@ -1211,8 +1211,11 @@
           100
         ],
         "only_for": [
+          "WARP",
           "TWIST"
         ],
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0040: the panel calls this LEVEL for both WARP and TWIST; the source name is kept so the reference stays stable. WARP read 50 and 72 on the panel with those values here, TWIST 38. The 0-100 range is the source range for TWIST; the ends are untested for WARP.",
         "encoding": "u8",
         "source_status": "confirmed",
         "ui": {

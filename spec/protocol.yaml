@@ -59,7 +59,7 @@
   "semantics": {
     "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot.",
     "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
-    "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+    "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
     "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone."
   },
   "bulk": {
