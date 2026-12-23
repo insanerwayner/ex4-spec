@@ -20324,6 +20324,117 @@
     {
       "address": {
         "offset": {
+          "digits": "00 60 08",
+          "numeric": 12296,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "CTL1(3) CC",
+      "id": "system:CTL1(3) CC",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 09",
+          "numeric": 12297,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "CTL2(4) CC",
+      "id": "system:CTL2(4) CC",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 0A",
+          "numeric": 12298,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "EXP CC",
+      "id": "system:EXP CC",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
+      }
+    },
+    {
+      "address": {
+        "offset": {
           "digits": "00 00 06",
           "numeric": 6,
           "representation": "base128",
@@ -20646,43 +20757,6 @@
     {
       "address": {
         "offset": {
-          "digits": "00 60 00",
-          "numeric": 12288,
-          "representation": "base128",
-          "width_bytes": 3
-        },
-        "space": "system-relative",
-        "width_bytes": 1
-      },
-      "condition": null,
-      "domain": "system",
-      "encoding": {
-        "display_range": null,
-        "enumeration": null,
-        "name": "unknown",
-        "nibbles": null,
-        "raw_range": null,
-        "special_values": null,
-        "width_bytes": 1
-      },
-      "evidence_refs": [],
-      "family": "",
-      "field": "MIDI 00 60 00-02",
-      "id": "system:MIDI 00 60 00-02",
-      "interpretation": {
-        "authoritative": true,
-        "status": "source_only",
-        "superseded_by": null,
-        "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
-      },
-      "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
-        "status": "assumed"
-      }
-    },
-    {
-      "address": {
-        "offset": {
           "digits": "00 60 03",
           "numeric": 12291,
           "representation": "base128",
@@ -20715,6 +20789,48 @@
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
         "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 04",
+          "numeric": 12292,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "OFF",
+          "MIDI OUT",
+          "USB OUT",
+          "MIDI&USB"
+        ],
+        "name": "u8, index",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "MIDI IN THRU",
+      "id": "system:MIDI IN THRU",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
       }
     },
     {
@@ -20806,6 +20922,97 @@
     {
       "address": {
         "offset": {
+          "digits": "00 60 07",
+          "numeric": 12295,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": null,
+        "name": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "PDL2 CC",
+      "id": "system:PDL2 CC",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 00",
+          "numeric": 12288,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "CH5",
+          "CH6",
+          "CH7",
+          "CH8",
+          "CH9",
+          "CH10",
+          "CH11",
+          "CH12",
+          "CH13",
+          "CH14",
+          "CH15",
+          "CH16"
+        ],
+        "name": "u8, channel - 1",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "RX CH",
+      "id": "system:RX CH",
+      "interpretation": {
+        "authoritative": true,
+        "status": "correlated",
+        "superseded_by": null,
+        "uncertainty": "F-0037: read 01 with the panel at CH2, and Program Changes were followed on channel 2 only. One setting; the other values follow from the pattern."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "assumed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
           "digits": "00 00 05",
           "numeric": 5,
           "representation": "base128",
@@ -20841,6 +21048,48 @@
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
         "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 02",
+          "numeric": 12290,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "AUTO",
+          "INTERNAL",
+          "MIDI (AUTO)",
+          "USB (AUTO)"
+        ],
+        "name": "u8, index",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "SYNC",
+      "id": "system:SYNC",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: the only MIDI SETTING left for this byte once the others are placed. It read 01 every time and was never compared with the panel."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "assumed"
       }
     },
     {
@@ -20897,6 +21146,102 @@
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
         "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 01",
+          "numeric": 12289,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "CH5",
+          "CH6",
+          "CH7",
+          "CH8",
+          "CH9",
+          "CH10",
+          "CH11",
+          "CH12",
+          "CH13",
+          "CH14",
+          "CH15",
+          "CH16"
+        ],
+        "name": "u8, channel - 1; the stored value of the option RX CH is unknown",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "TX CH",
+      "id": "system:TX CH",
+      "interpretation": {
+        "authoritative": true,
+        "status": "correlated",
+        "superseded_by": null,
+        "uncertainty": "F-0037: read 00 with the panel at CH1. One setting. The panel also offers RX CH, whose stored value is unknown."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "assumed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "digits": "00 60 05",
+          "numeric": 12293,
+          "representation": "base128",
+          "width_bytes": 3
+        },
+        "space": "system-relative",
+        "width_bytes": 1
+      },
+      "condition": null,
+      "domain": "system",
+      "encoding": {
+        "display_range": null,
+        "enumeration": [
+          "OFF",
+          "MIDI OUT",
+          "USB OUT",
+          "MIDI&USB"
+        ],
+        "name": "u8, index",
+        "nibbles": null,
+        "raw_range": null,
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "",
+      "field": "USB IN THRU",
+      "id": "system:USB IN THRU",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "status": "unknown"
       }
     }
   ],
@@ -30915,6 +31260,38 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 (offline comparison of existing records)",
+        "classification": "inferred",
+        "firmware": "unrecorded",
+        "id": "F-0049",
+        "limitations": "Bytes 4 and 5 were equal in every record, so their order rests on the guide. The THRU settings for 02 02 and 00 00 were not stated for the moment of the read. SYNC and the controller numbers rest on position alone. The guide lists SYNC and CLOCK OUT after the THRU settings, while the block holds them before, so its order is not the stored order throughout",
+        "method": "The block in two bulk dumps, one backup and two sets of single-byte reads was compared with the order and the option lists of MIDI SETTING in the Parameter Guide, and with what was recorded about the pedal's settings and its traffic at the time. No new device access",
+        "related": [
+          "F-0008",
+          "F-0030",
+          "F-0037"
+        ],
+        "remaining_unknowns": [
+          "which of bytes 4 and 5 is MIDI IN THRU",
+          "SYNC values against the panel",
+          "the stored value of TX CH = RX CH",
+          "how CC#1-31 and CC#64-95 are stored"
+        ],
+        "scope": "One pedal. 2026-12-11, both THRU settings stated as MIDI&USB: bytes 4 and 5 read 03 03. Later that day and on 2026-12-16: 02 02, the position of USB OUT, while RQ1 echoes were seen as F-0030 describes for USB OUT. 2026-12-22: 00 00, the position of OFF, with no echo in 10502 exchanges the same evening. Byte 3 read 01 while MIDI Clock arrived from the pedal. Byte 2 read 01 and bytes 6-10 read 00 every time",
+        "title": "The eleven bytes at 10 00 60 00 fit the Parameter Guide's eleven MIDI SETTING items; bytes 4 and 5 follow the two THRU settings",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "partial",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -31162,7 +31539,8 @@
           "answered_in_revision": "2026-12-22.3",
           "client": "EX-4 verification workbench",
           "definition_refs": [
-            "system:MIDI 00 60 00-02"
+            "system:RX CH",
+            "system:TX CH"
           ],
           "disposition": "accepted",
           "findings": [
@@ -41194,6 +41572,27 @@
             "offset": "00 00 08",
             "source_status": "confirmed"
           },
+          "CTL1(3) CC": {
+            "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+            "interpretation_status": "inferred",
+            "offset": "00 60 08",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+          },
+          "CTL2(4) CC": {
+            "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+            "interpretation_status": "inferred",
+            "offset": "00 60 09",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+          },
+          "EXP CC": {
+            "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+            "interpretation_status": "inferred",
+            "offset": "00 60 0A",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+          },
           "EXP HOLD": {
             "encoding": "u8 0/1",
             "offset": "00 00 06",
@@ -41247,15 +41646,23 @@
             },
             "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
           },
-          "MIDI 00 60 00-02": {
-            "offset": "00 60 00",
-            "source_status": "assumed",
-            "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
-          },
           "MIDI CLOCK OUT": {
             "encoding": "u8 0/1",
             "offset": "00 60 03",
             "source_status": "confirmed"
+          },
+          "MIDI IN THRU": {
+            "encoding": "u8, index",
+            "interpretation_status": "inferred",
+            "offset": "00 60 04",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+            "values": [
+              "OFF",
+              "MIDI OUT",
+              "USB OUT",
+              "MIDI&USB"
+            ]
           },
           "OUT LEVEL": {
             "encoding": "nib2, 1-200",
@@ -41279,6 +41686,38 @@
             "offset": "00 60 06",
             "source_status": "assumed"
           },
+          "PDL2 CC": {
+            "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+            "interpretation_status": "inferred",
+            "offset": "00 60 07",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+          },
+          "RX CH": {
+            "encoding": "u8, channel - 1",
+            "interpretation_status": "correlated",
+            "offset": "00 60 00",
+            "source_status": "assumed",
+            "uncertainty": "F-0037: read 01 with the panel at CH2, and Program Changes were followed on channel 2 only. One setting; the other values follow from the pattern.",
+            "values": [
+              "CH1",
+              "CH2",
+              "CH3",
+              "CH4",
+              "CH5",
+              "CH6",
+              "CH7",
+              "CH8",
+              "CH9",
+              "CH10",
+              "CH11",
+              "CH12",
+              "CH13",
+              "CH14",
+              "CH15",
+              "CH16"
+            ]
+          },
           "S/R MODE": {
             "encoding": "u8, index",
             "offset": "00 00 05",
@@ -41286,6 +41725,19 @@
             "values": [
               "STEREO I/O",
               "SEND/RETURN"
+            ]
+          },
+          "SYNC": {
+            "encoding": "u8, index",
+            "interpretation_status": "inferred",
+            "offset": "00 60 02",
+            "source_status": "assumed",
+            "uncertainty": "F-0049: the only MIDI SETTING left for this byte once the others are placed. It read 01 every time and was never compared with the panel.",
+            "values": [
+              "AUTO",
+              "INTERNAL",
+              "MIDI (AUTO)",
+              "USB (AUTO)"
             ]
           },
           "SYSTEM-ASSIGN 1-8": {
@@ -41301,6 +41753,44 @@
             },
             "source_status": "confirmed",
             "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
+          },
+          "TX CH": {
+            "encoding": "u8, channel - 1; the stored value of the option RX CH is unknown",
+            "interpretation_status": "correlated",
+            "offset": "00 60 01",
+            "source_status": "assumed",
+            "uncertainty": "F-0037: read 00 with the panel at CH1. One setting. The panel also offers RX CH, whose stored value is unknown.",
+            "values": [
+              "CH1",
+              "CH2",
+              "CH3",
+              "CH4",
+              "CH5",
+              "CH6",
+              "CH7",
+              "CH8",
+              "CH9",
+              "CH10",
+              "CH11",
+              "CH12",
+              "CH13",
+              "CH14",
+              "CH15",
+              "CH16"
+            ]
+          },
+          "USB IN THRU": {
+            "encoding": "u8, index",
+            "interpretation_status": "inferred",
+            "offset": "00 60 05",
+            "source_status": "unknown",
+            "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+            "values": [
+              "OFF",
+              "MIDI OUT",
+              "USB OUT",
+              "MIDI&USB"
+            ]
           }
         }
       },
@@ -41449,7 +41939,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-22.7",
+  "revision": "2026-12-23.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -41614,6 +42104,27 @@
           "offset": "00 00 08",
           "source_status": "confirmed"
         },
+        "CTL1(3) CC": {
+          "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+          "interpretation_status": "inferred",
+          "offset": "00 60 08",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+        },
+        "CTL2(4) CC": {
+          "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+          "interpretation_status": "inferred",
+          "offset": "00 60 09",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+        },
+        "EXP CC": {
+          "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+          "interpretation_status": "inferred",
+          "offset": "00 60 0A",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+        },
         "EXP HOLD": {
           "encoding": "u8 0/1",
           "offset": "00 00 06",
@@ -41667,15 +42178,23 @@
           },
           "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
         },
-        "MIDI 00 60 00-02": {
-          "offset": "00 60 00",
-          "source_status": "assumed",
-          "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
-        },
         "MIDI CLOCK OUT": {
           "encoding": "u8 0/1",
           "offset": "00 60 03",
           "source_status": "confirmed"
+        },
+        "MIDI IN THRU": {
+          "encoding": "u8, index",
+          "interpretation_status": "inferred",
+          "offset": "00 60 04",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+          "values": [
+            "OFF",
+            "MIDI OUT",
+            "USB OUT",
+            "MIDI&USB"
+          ]
         },
         "OUT LEVEL": {
           "encoding": "nib2, 1-200",
@@ -41699,6 +42218,38 @@
           "offset": "00 60 06",
           "source_status": "assumed"
         },
+        "PDL2 CC": {
+          "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+          "interpretation_status": "inferred",
+          "offset": "00 60 07",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+        },
+        "RX CH": {
+          "encoding": "u8, channel - 1",
+          "interpretation_status": "correlated",
+          "offset": "00 60 00",
+          "source_status": "assumed",
+          "uncertainty": "F-0037: read 01 with the panel at CH2, and Program Changes were followed on channel 2 only. One setting; the other values follow from the pattern.",
+          "values": [
+            "CH1",
+            "CH2",
+            "CH3",
+            "CH4",
+            "CH5",
+            "CH6",
+            "CH7",
+            "CH8",
+            "CH9",
+            "CH10",
+            "CH11",
+            "CH12",
+            "CH13",
+            "CH14",
+            "CH15",
+            "CH16"
+          ]
+        },
         "S/R MODE": {
           "encoding": "u8, index",
           "offset": "00 00 05",
@@ -41706,6 +42257,19 @@
           "values": [
             "STEREO I/O",
             "SEND/RETURN"
+          ]
+        },
+        "SYNC": {
+          "encoding": "u8, index",
+          "interpretation_status": "inferred",
+          "offset": "00 60 02",
+          "source_status": "assumed",
+          "uncertainty": "F-0049: the only MIDI SETTING left for this byte once the others are placed. It read 01 every time and was never compared with the panel.",
+          "values": [
+            "AUTO",
+            "INTERNAL",
+            "MIDI (AUTO)",
+            "USB (AUTO)"
           ]
         },
         "SYSTEM-ASSIGN 1-8": {
@@ -41721,6 +42285,44 @@
           },
           "source_status": "confirmed",
           "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
+        },
+        "TX CH": {
+          "encoding": "u8, channel - 1; the stored value of the option RX CH is unknown",
+          "interpretation_status": "correlated",
+          "offset": "00 60 01",
+          "source_status": "assumed",
+          "uncertainty": "F-0037: read 00 with the panel at CH1. One setting. The panel also offers RX CH, whose stored value is unknown.",
+          "values": [
+            "CH1",
+            "CH2",
+            "CH3",
+            "CH4",
+            "CH5",
+            "CH6",
+            "CH7",
+            "CH8",
+            "CH9",
+            "CH10",
+            "CH11",
+            "CH12",
+            "CH13",
+            "CH14",
+            "CH15",
+            "CH16"
+          ]
+        },
+        "USB IN THRU": {
+          "encoding": "u8, index",
+          "interpretation_status": "inferred",
+          "offset": "00 60 05",
+          "source_status": "unknown",
+          "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+          "values": [
+            "OFF",
+            "MIDI OUT",
+            "USB OUT",
+            "MIDI&USB"
+          ]
         }
       }
     },

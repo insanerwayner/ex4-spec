@@ -93,10 +93,73 @@
         "encoding": "u8, value = CC# (assumed)",
         "source_status": "assumed"
       },
-      "MIDI 00 60 00-02": {
+      "RX CH": {
         "offset": "00 60 00",
+        "encoding": "u8, channel - 1",
+        "values": ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8", "CH9", "CH10", "CH11", "CH12", "CH13", "CH14", "CH15", "CH16"],
         "source_status": "assumed",
-        "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0037: read 01 with the panel at CH2, and Program Changes were followed on channel 2 only. One setting; the other values follow from the pattern."
+      },
+      "TX CH": {
+        "offset": "00 60 01",
+        "encoding": "u8, channel - 1; the stored value of the option RX CH is unknown",
+        "values": ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8", "CH9", "CH10", "CH11", "CH12", "CH13", "CH14", "CH15", "CH16"],
+        "source_status": "assumed",
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0037: read 00 with the panel at CH1. One setting. The panel also offers RX CH, whose stored value is unknown."
+      },
+      "SYNC": {
+        "offset": "00 60 02",
+        "encoding": "u8, index",
+        "values": ["AUTO", "INTERNAL", "MIDI (AUTO)", "USB (AUTO)"],
+        "source_status": "assumed",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: the only MIDI SETTING left for this byte once the others are placed. It read 01 every time and was never compared with the panel."
+      },
+      "MIDI IN THRU": {
+        "offset": "00 60 04",
+        "encoding": "u8, index",
+        "values": ["OFF", "MIDI OUT", "USB OUT", "MIDI&USB"],
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+      },
+      "USB IN THRU": {
+        "offset": "00 60 05",
+        "encoding": "u8, index",
+        "values": ["OFF", "MIDI OUT", "USB OUT", "MIDI&USB"],
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+      },
+      "PDL2 CC": {
+        "offset": "00 60 07",
+        "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "CTL1(3) CC": {
+        "offset": "00 60 08",
+        "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "CTL2(4) CC": {
+        "offset": "00 60 09",
+        "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
+      },
+      "EXP CC": {
+        "offset": "00 60 0A",
+        "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
+        "source_status": "unknown",
+        "interpretation_status": "inferred",
+        "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
       },
       "SYSTEM-ASSIGN 1-8": {
         "offset": {

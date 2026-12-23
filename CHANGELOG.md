@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- Added F-0049: the eleven bytes at `10 00 60 00` fit the Parameter Guide's MIDI SETTING list. `system:MIDI 00 60 00-02` is replaced by `RX CH`, `TX CH` and `SYNC`, and `MIDI IN THRU`, `USB IN THRU`, `PDL2 CC`, `CTL1(3) CC`, `CTL2(4) CC` and `EXP CC` are new. Most are `inferred`: which THRU byte is which, `SYNC` and the controller numbers have not been compared with the panel. Export revision `2026-12-23.1`.
+
 ## 2026-12-22
 
 - Added F-0045: one new block order per structure was accepted and shown, and in SERIAL1 the panel follows the PLACE bytes instead of the chain. That PLACE means directly after the named block is likely, not confirmed. Added F-0046: a SYSTEM ASSIGN record can be written, and **a write that changes TARGET can leave another MIN and MAX than was sent**. Added F-0047: loading U125 replaced TARGET and MODE of two MANUAL assignments, which narrows U-RECALL-001. Added F-0048: a Program Change is sometimes ignored. Routing writes stay blocked by this specification. Export revision `2026-12-22.7`.
