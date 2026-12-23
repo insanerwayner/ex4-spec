@@ -25385,6 +25385,38 @@
           "restoration": "observed",
           "temporary_write": "observed"
         }
+      },
+      {
+        "attribution": "AEX4 independent",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0035",
+        "limitations": "The request order was fixed, so the previous reply's size was not varied independently of the address or of the next request. The host was the same in every run, so a host-side cause is not excluded. Through the router the time was longer after 112 bytes (75.7 ms) and, at the 100 ms wait only, after 243 bytes (187 ms), unexplained. Most replies were watched for 25 ms or less, so the absence of late bytes is not a maximum reply gap. 0.32 ms per byte equals the byte time at 31,250 baud; that the pedal paces replies at that speed is an inference and nothing was measured on a DIN port. One pedal; one host; firmware unrecorded",
+        "method": "Read-only RQ1 exchanges over a persistent native RawMIDI port, one request in flight. The same 284 reads were repeated with the client waiting 100, 50, 25 and 10 ms after each complete reply, through a USB MIDI router and then directly connected; two longer sessions each included a full synchronization of the 128 stored memories. Analysed offline by AEX4 from retained evidence with userspace timestamps; not independently reproduced",
+        "related": [
+          "F-0028",
+          "F-0030",
+          "F-0031"
+        ],
+        "remaining_unknowns": [
+          "whether the hold depends only on the previous reply's size",
+          "dependence on host, firmware and THRU settings",
+          "whether writes are held in the same way",
+          "behaviour while the pedal is busy"
+        ],
+        "scope": "One pedal, one host, reads only, 2026-12-22, 12,774 exchanges. Directly connected with a 10 ms wait, the median time from the end of one reply to the start of the next was 30.0 ms after 16 data bytes, 32.0 after 22, 42.2 after 52, 61.0 after 112 and 103.9 after 243, close to 21 ms plus 0.32 ms per byte of the previous frame. After 243 bytes it was 104 ms at waits of 50, 25 and 10 ms alike. The hold also appeared through the router. Every read got exactly one matching reply, no non-realtime byte followed a reply before the next request, and no echo was seen with USB IN THRU off (operator-stated). Two full synchronizations, one per connection, returned identical data in 3,840 blocks",
+        "title": "A reply requested soon after another is held back, longer after a larger previous reply",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -25586,6 +25618,29 @@
             "U-ENUM-002",
             "U-PROTO-002"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-22.1",
+          "client": "AEX4",
+          "decisions": [
+            {
+              "decision": "Yes, for facts about the connection between a host and the pedal: schema/transport-intake.schema.json. Anything that fits neither format remains a handoff.",
+              "question": "Is there a structured submission for facts that name no definition?",
+              "rationale": "Transport facts had arrived as prose often enough to show a common shape. A separate contract leaves the field submission, which the workbench vendors by checksum, unchanged."
+            }
+          ],
+          "definition_refs": [],
+          "disposition": "accepted_modified",
+          "findings": [
+            "F-0035"
+          ],
+          "origin": "submission",
+          "reason": "The first transport submission. Recorded as F-0035: a reply requested soon after another is held back, longer after a larger previous reply. Its two inferred statements are not recorded as established: that the pedal sets the pace is kept with the host not excluded, and the match with MIDI cable speed is kept as an inference in the limitations. The absence of an echo with USB IN THRU off agrees with F-0030, which is not changed. AEX4's quiet intervals are client policy and are not specification content.",
+          "received": "2026-12-22",
+          "submission_id": "2026-12-22-aex4-read-pacing",
+          "unknowns": [
+            "U-PROTO-001"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -25602,7 +25657,7 @@
     "kind": "findings",
     "provenance": {
       "as_of": "2026-12-18",
-      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field. F-0032, F-0033 and F-0034 (from the workbench) followed on 2026-12-20 from its host writes to the temporary sound, the only workbench findings that are not reads only.",
+      "later_additions": "F-0021 through F-0025 were added 2026-12-19 and F-0026 and F-0027 on 2026-12-20 from EX-4 verification workbench findings (reads only, one pedal); they are attributed separately from the AEX4 records F-0001 through F-0020. F-0022, F-0024, F-0025 and F-0026 were extended on 2026-12-20 with later workbench reads. F-0028 (from AEX4) and F-0029 (from the workbench) were added on 2026-12-20 from transport documentation those clients handed over; F-0030 and F-0031 (from the workbench) followed on 2026-12-20 from its read-only hardware sessions; all four describe the host-to-pedal exchange, not a field. F-0032, F-0033 and F-0034 (from the workbench) followed on 2026-12-20 from its host writes to the temporary sound, the only workbench findings that are not reads only. F-0035 (from AEX4, reads only) was added on 2026-12-22 from the first transport submission.",
       "source": "AEX4 docs/FINDINGS.md and sanitized research summaries",
       "source_status": "independently documented"
     },
@@ -33725,7 +33780,7 @@
         "observed": "RQ1 echo followed by DT1 reply in qualified read sessions where the pedal passes the echo; with its THRU settings off the DT1 reply arrived with no echo (F-0030)",
         "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
         "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
-        "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031).",
+        "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031). A reply requested soon after another was held back, longer after a larger previous reply: from the end of one reply to the start of the next took about 30 ms after 16 data bytes and 104 ms after 243 (F-0035). One pedal and one host; a client must not rely on these figures as limits.",
         "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
       }
     },
@@ -34090,7 +34145,7 @@
       "observed": "RQ1 echo followed by DT1 reply in qualified read sessions where the pedal passes the echo; with its THRU settings off the DT1 reply arrived with no echo (F-0030)",
       "response_sizes": "Existing records show one RQ1 echo and one DT1 reply for qualified targeted reads; this is an observation, not a device-wide guarantee. Native bulk records are fragmented into multiple DT1 frames over sparse blocks.",
       "runtime_transport": "ALSA amidi was the initial AEX4 transport; this specification is transport-independent",
-      "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031).",
+      "timing_observed": "In one 284-exchange session replies completed within about 22 ms of the request and no non-realtime byte followed a complete reply (F-0028). Observed, session-scoped, not a device maximum. A later workbench session measured whole exchanges including a 100 ms quiet interval at about 102 ms directly connected, so replies were complete within about 2 ms (F-0031). A reply requested soon after another was held back, longer after a larger previous reply: from the end of one reply to the start of the next took about 30 ms after 16 data bytes and 104 ms after 243 (F-0035). One pedal and one host; a client must not rely on these figures as limits.",
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
@@ -34162,7 +34217,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-21.1",
+  "revision": "2026-12-22.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

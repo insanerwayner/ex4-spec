@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a client's finding submission against the intake contract, and the intake ledger.
+"""Check a client's field or transport submission against its intake contract, and the intake ledger.
 
 ``intake.py check <file>`` reads the one submission it is given and the committed
 canonical export, prints a review summary and a scaffold, and applies no edit.
@@ -26,6 +26,7 @@ except ImportError:  # the repository declares the dependency; validate.py enfor
     Draft202012Validator = None  # type: ignore[assignment]
 
 EXPORT = ROOT / "canonical" / "ex4-spec.json"
+TRANSPORT_KIND = "ex4-transport-submission"
 
 
 def _dig(value: Any, path: str) -> Any:
@@ -97,6 +98,50 @@ def staleness(sub: dict[str, Any], export: dict[str, Any]) -> list[dict[str, Any
     return results
 
 
+def transport_errors(sub: dict[str, Any], export: dict[str, Any]) -> list[str]:
+    """What the transport schema cannot express: id references, ordered statistics, and names the export must hold."""
+    errors: list[str] = []
+    ids = {key: [item["id"] for item in sub.get(key, [])] for key in ("runs", "measurements", "statements")}
+    for key, seen in ids.items():
+        errors += [f"{key}: duplicate id {dup}" for dup in sorted({i for i in seen if seen.count(i) > 1})]
+    for item in sub.get("measurements", []):
+        errors += [f"measurement {item['id']}: unknown run {ref}" for ref in item["runs"] if ref not in ids["runs"]]
+        ordered = [item["stats"][key] for key in ("min", "median", "p95", "max") if key in item["stats"]]
+        if ordered != sorted(ordered):
+            errors.append(f"measurement {item['id']}: min, median, p95 and max are out of order")
+    for item in sub.get("statements", []):
+        errors += [f"statement {item['id']}: unknown measurement {ref}" for ref in item.get("measurements", []) if ref not in ids["measurements"]]
+    findings = {item["id"] for item in export["findings"]["findings"]}
+    errors += [f"extends unknown finding {ref}" for ref in sub.get("extends", []) if ref not in findings]
+    unknowns = {item["id"] for item in load_data(ROOT / "research" / "unknowns.yaml").get("items", [])}
+    errors += [f"related unknown {ref} does not exist" for ref in sub.get("related_unknowns", []) if ref not in unknowns]
+    errors += [f"concerns {path}, which is not in the current export" for path in sub.get("concerns", []) if _dig(export, path) is None]
+    return errors
+
+
+def check_transport(path: Path, sub: dict[str, Any]) -> tuple[int, list[str]]:
+    errors = _schema_errors(sub, load_data(ROOT / "schema" / "transport-intake.schema.json"))
+    export, digest = _load_export()
+    if not errors and sub["status"] != "withdrawn":
+        errors = transport_errors(sub, export)
+    if errors:
+        return 1, [f"INVALID {path.name}"] + [f"  - {e}" for e in errors]
+    pin = sub["spec"]
+    state = "the current export" if pin["sha256"] == digest else f"not the current export {export['revision']} {digest[:12]}"
+    out = [f"{sub['submission_id']}: {sub['title']}", f"  pin      {pin['revision']} {pin['sha256'][:12]}  ({state})"]
+    if sub["status"] == "withdrawn":
+        return 0, out + [f"  withdrawn: {sub['withdrawn_reason']}"]
+    scope = sub["scope"]
+    out.append(f"  scope    {scope['pedals']} pedal(s), {scope['hosts']} host(s), firmware {scope['firmware']}, {scope['clock']} timestamps")
+    out.append(f"  contents {len(sub['runs'])} runs, {sum(run['exchanges'] for run in sub['runs'])} exchanges, {len(sub['measurements'])} measurements, {len(sub['statements'])} statements")
+    out += [f"  inferred {item['id']}: not excluded: {item['alternatives']}" for item in sub["statements"] if item["layer"] == "inferred"]
+    out += [f"  client policy, not specification content: {item}" for item in sub.get("client_policy", [])]
+    out.append("  scaffold (for the reviewer; ids and wording are assigned by the specification)")
+    out.append(f"    finding: classification suggested {sub.get('suggested_classification')!r}; extends {', '.join(sub.get('extends', [])) or 'nothing'}")
+    out += [f"    review text: {name}" for name in sub.get("concerns", []) + sub.get("related_unknowns", [])]
+    return 0, out
+
+
 def check_submission(path: Path) -> tuple[int, list[str]]:
     schema = load_data(ROOT / "schema" / "intake.schema.json")
     out: list[str] = []
@@ -104,6 +149,8 @@ def check_submission(path: Path) -> tuple[int, list[str]]:
         sub = load_data(path)
     except Exception as exc:  # malformed JSON or duplicate keys
         return 1, [f"INVALID {path.name}: {exc}"]
+    if isinstance(sub, dict) and sub.get("kind") == TRANSPORT_KIND:
+        return check_transport(path, sub)
     errors = _schema_errors(sub, schema)
     if not errors and sub.get("status") != "withdrawn":
         errors += cross_reference_errors(sub)

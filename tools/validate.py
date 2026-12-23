@@ -362,6 +362,12 @@ def main(argv: list[str] | None = None) -> int:
     intake_example = load_data(ROOT / "examples" / "finding-submission.json")
     if not validate_draft_schema(intake_example, intake_schema, "examples/finding-submission.json", errors):
         validate_against_schema(intake_example, intake_schema, "examples/finding-submission.json", errors)
+    transport_schema = load_data(ROOT / "schema" / "transport-intake.schema.json")
+    if transport_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+        fail(errors, "schema/transport-intake.schema.json: not JSON Schema Draft 2020-12")
+    transport_example = load_data(ROOT / "examples" / "transport-submission.json")
+    if not validate_draft_schema(transport_example, transport_schema, "examples/transport-submission.json", errors):
+        validate_against_schema(transport_example, transport_schema, "examples/transport-submission.json", errors)
     from intake import ledger_errors
     ledger_schema = load_data(ROOT / "schema" / "intake-ledger.schema.json")
     ledger_value = load_data(ROOT / "findings" / "intake.yaml")

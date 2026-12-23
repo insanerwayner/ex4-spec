@@ -305,6 +305,62 @@ class IntakeToolTests(unittest.TestCase):
         status, _ = self._check(lambda c: c["proposed_changes"][0].update(definition_ref="system:NO SUCH FIELD"))
         self.assertEqual(status, 1)
 
+    def _transport(self, mutate=None):
+        import intake
+        example = load_data(ROOT / "examples" / "transport-submission.json")
+        if mutate:
+            mutate(example)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "candidate.transport.json"
+            path.write_text(json.dumps(example), encoding="utf-8")
+            status, lines = intake.check_submission(path)
+            return status, "\n".join(lines)
+
+    def test_a_transport_submission_is_checked_by_its_own_contract(self):
+        status, text = self._transport()
+        self.assertEqual(status, 0, text)
+        self.assertIn("12774 exchanges", text)
+        self.assertIn("not excluded: The host", text)
+        self.assertIn("client policy, not specification content", text)
+
+    @unittest.skipIf(Draft202012Validator is None, "jsonschema is required for full Draft 2020-12 validation")
+    def test_transport_submissions_keep_layers_policy_and_private_material_apart(self):
+        for name, mutate in {
+            "finding id": lambda c: c.update(finding_id="F-0099"),
+            "field evidence": lambda c: c.update(evidence_axes=[]),
+            "raw frame": lambda c: c["measurements"][0].update(frame_hex="F0 F7"),
+            "port name": lambda c: c["limitations"].append("port hw:3,0,0 was used"),
+            "local path": lambda c: c["limitations"].append("see /home/someone/run.json"),
+            "cause without alternatives": lambda c: c["statements"][6].pop("alternatives"),
+            "demonstrated without measurements": lambda c: c["statements"][0].pop("measurements"),
+            "no limitations": lambda c: c.update(limitations=[]),
+            "settings left out": lambda c: c["runs"][0].pop("settings"),
+            "unexplained quantity": lambda c: c["measurements"][-1].update(quantity="other") or c["measurements"][-1].pop("condition"),
+            "withdrawn without a reason": lambda c: c.update(status="withdrawn"),
+        }.items():
+            with self.subTest(name):
+                self.assertEqual(self._transport(mutate)[0], 1)
+
+    def test_transport_references_and_statistics_are_checked(self):
+        for expected, mutate in {
+            "unknown run R99": lambda c: c["measurements"][0].update(runs=["R99"]),
+            "unknown measurement M99": lambda c: c["statements"][0].update(measurements=["M99"]),
+            "out of order": lambda c: c["measurements"][0]["stats"].update(min=500),
+            "unknown finding F-9999": lambda c: c.update(extends=["F-9999"]),
+            "U-NONE-999 does not exist": lambda c: c.update(related_unknowns=["U-NONE-999"]),
+            "protocol.no_such_entry": lambda c: c.update(concerns=["protocol.no_such_entry"]),
+            "duplicate id R1": lambda c: c["runs"][1].update(id="R1"),
+        }.items():
+            with self.subTest(expected):
+                status, text = self._transport(mutate)
+                self.assertEqual(status, 1)
+                self.assertIn(expected, text)
+
+    def test_both_contracts_share_their_privacy_rules(self):
+        field, transport = (load_data(ROOT / "schema" / name) for name in ("intake.schema.json", "transport-intake.schema.json"))
+        self.assertEqual(field["$defs"]["safe_text"], transport["$defs"]["safe_text"])
+        self.assertEqual(field["properties"]["privacy"]["properties"], transport["properties"]["privacy"]["properties"])
+
     def test_the_checker_never_edits_the_specification(self):
         before = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
         self._check()

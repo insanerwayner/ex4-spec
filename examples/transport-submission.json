@@ -1,0 +1,623 @@
+{
+  "kind": "ex4-transport-submission",
+  "transport_version": 1,
+  "submission_id": "2026-12-22-aex4-read-pacing",
+  "status": "submitted",
+  "title": "The time to the next reply depends on the size of the previous reply",
+  "client": "AEX4",
+  "narrative": "docs/SPEC-HANDOFF-20261222-READ-PACING.md",
+  "spec": {
+    "revision": "2026-12-21.1",
+    "sha256": "3359d269f3dcb5347f205899c3cccd7a6df93cc86c4a4ccc8aecd4075c9dad5f",
+    "artifact": "canonical/ex4-spec.json"
+  },
+  "scope": {
+    "device_model": "BOSS EX-4",
+    "firmware": "unrecorded",
+    "pedals": 1,
+    "hosts": 1,
+    "observed_on": "2026-12-22",
+    "clock": "userspace"
+  },
+  "suggested_classification": "observed",
+  "runs": [
+    {
+      "id": "R1",
+      "connection": "usb_direct",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 100,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "connection": "usb_direct",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 50,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "connection": "usb_direct",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 25,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "connection": "usb_direct",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 10,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "connection": "usb_router",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 100,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "connection": "usb_router",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 50,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "connection": "usb_router",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 25,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "connection": "usb_router",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 284,
+      "quiet_interval_ms": 10,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "connection": "usb_router",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 5210,
+      "quiet_interval_ms": 100,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ],
+      "condition": "Session with a full synchronization of all 128 stored memories"
+    },
+    {
+      "id": "R10",
+      "connection": "usb_direct",
+      "operations": [
+        "rq1_read"
+      ],
+      "exchanges": 5292,
+      "quiet_interval_ms": 25,
+      "settings": [
+        {
+          "name": "USB IN THRU",
+          "value": "off",
+          "source": "operator_stated"
+        }
+      ],
+      "condition": "Session with a full synchronization of all 128 stored memories"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 144,
+      "stats": {
+        "min": 29.6,
+        "median": 30.0,
+        "max": 30.8
+      },
+      "condition": "Previous reply carried 16 data bytes in a 29-byte frame"
+    },
+    {
+      "id": "M2",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 32,
+      "stats": {
+        "min": 31.6,
+        "median": 32.0,
+        "max": 32.6
+      },
+      "condition": "Previous reply carried 22 data bytes in a 35-byte frame"
+    },
+    {
+      "id": "M3",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 4,
+      "stats": {
+        "min": 41.7,
+        "median": 42.2,
+        "max": 42.3
+      },
+      "condition": "Previous reply carried 52 data bytes in a 65-byte frame"
+    },
+    {
+      "id": "M4",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 60.5,
+        "median": 61.0,
+        "max": 61.5
+      },
+      "condition": "Previous reply carried 112 data bytes in a 125-byte frame"
+    },
+    {
+      "id": "M5",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 103.3,
+        "median": 103.9,
+        "max": 105.4
+      },
+      "condition": "Previous reply carried 243 data bytes in a 256-byte frame"
+    },
+    {
+      "id": "M6",
+      "runs": [
+        "R2"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 103.4,
+        "median": 104.0,
+        "max": 104.9
+      },
+      "condition": "Previous reply carried 243 data bytes"
+    },
+    {
+      "id": "M7",
+      "runs": [
+        "R3"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 103.5,
+        "median": 104.0,
+        "max": 105.3
+      },
+      "condition": "Previous reply carried 243 data bytes"
+    },
+    {
+      "id": "M8",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "fit_constant",
+      "unit": "ms",
+      "n": 282,
+      "stats": {
+        "value": 21.1
+      },
+      "condition": "Line through the medians for ten frame sizes, 15 to 256 bytes; worst residual 1.8 ms"
+    },
+    {
+      "id": "M9",
+      "runs": [
+        "R4"
+      ],
+      "quantity": "fit_slope",
+      "unit": "ms_per_byte",
+      "n": 282,
+      "stats": {
+        "value": 0.323
+      },
+      "condition": "Same line; per byte of the previous reply's frame"
+    },
+    {
+      "id": "M10",
+      "runs": [
+        "R8"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 144,
+      "stats": {
+        "min": 28.4,
+        "median": 29.4,
+        "max": 30.5
+      },
+      "condition": "Previous reply carried 16 data bytes"
+    },
+    {
+      "id": "M11",
+      "runs": [
+        "R8"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 74.5,
+        "median": 75.7,
+        "max": 78.0
+      },
+      "condition": "Previous reply carried 112 data bytes"
+    },
+    {
+      "id": "M12",
+      "runs": [
+        "R8"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 96.7,
+        "median": 98.2,
+        "max": 99.8
+      },
+      "condition": "Previous reply carried 243 data bytes"
+    },
+    {
+      "id": "M13",
+      "runs": [
+        "R5"
+      ],
+      "quantity": "reply_complete_to_next_reply_start",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "min": 186.7,
+        "median": 187.3,
+        "max": 188.8
+      },
+      "condition": "Previous reply carried 243 data bytes"
+    },
+    {
+      "id": "M14",
+      "runs": [
+        "R1"
+      ],
+      "quantity": "request_to_reply_complete",
+      "unit": "ms",
+      "n": 144,
+      "stats": {
+        "median": 2.5,
+        "max": 3.7
+      },
+      "condition": "Replies with 16 data bytes, after the pedal had been idle about 100 ms"
+    },
+    {
+      "id": "M15",
+      "runs": [
+        "R1"
+      ],
+      "quantity": "request_to_reply_complete",
+      "unit": "ms",
+      "n": 16,
+      "stats": {
+        "median": 21.0,
+        "max": 21.8
+      },
+      "condition": "Replies with 243 data bytes, after the pedal had been idle about 100 ms"
+    },
+    {
+      "id": "M16",
+      "runs": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "quantity": "bytes_after_reply",
+      "unit": "bytes",
+      "n": 12774,
+      "stats": {
+        "value": 0
+      }
+    },
+    {
+      "id": "M17",
+      "runs": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "quantity": "unanswered_requests",
+      "unit": "count",
+      "n": 12774,
+      "stats": {
+        "value": 0
+      }
+    },
+    {
+      "id": "M18",
+      "runs": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "quantity": "unexpected_replies",
+      "unit": "count",
+      "n": 12774,
+      "stats": {
+        "value": 0
+      }
+    },
+    {
+      "id": "M19",
+      "runs": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "quantity": "echoes",
+      "unit": "count",
+      "n": 12774,
+      "stats": {
+        "value": 0
+      }
+    },
+    {
+      "id": "M20",
+      "runs": [
+        "R9",
+        "R10"
+      ],
+      "quantity": "differing_replies",
+      "unit": "count",
+      "n": 3840,
+      "stats": {
+        "value": 0
+      },
+      "condition": "Stored blocks compared between the two synchronizations"
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "layer": "demonstrated",
+      "text": "A reply requested soon after the previous one started later the larger the previous reply was: about 30 ms after 16 data bytes and 104 ms after 243.",
+      "measurements": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "id": "S2",
+      "layer": "demonstrated",
+      "text": "After a 243-byte reply the time to the next reply did not change with the client's quiet interval at 50, 25 and 10 ms.",
+      "measurements": [
+        "M5",
+        "M6",
+        "M7"
+      ]
+    },
+    {
+      "id": "S3",
+      "layer": "demonstrated",
+      "text": "In the direct 10 ms run the time was close to 21 ms plus 0.32 ms per byte of the previous reply's frame.",
+      "measurements": [
+        "M8",
+        "M9"
+      ]
+    },
+    {
+      "id": "S4",
+      "layer": "demonstrated",
+      "text": "The hold also appeared through a USB MIDI router, with longer times after a 112-byte reply and, at the 100 ms interval only, after a 243-byte reply.",
+      "measurements": [
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    },
+    {
+      "id": "S5",
+      "layer": "demonstrated",
+      "text": "Every read got exactly one matching reply, with no byte after it before the next request, and no request echo was seen.",
+      "measurements": [
+        "M16",
+        "M17",
+        "M18",
+        "M19"
+      ]
+    },
+    {
+      "id": "S6",
+      "layer": "demonstrated",
+      "text": "Two full synchronizations, one through the router and one direct, returned identical stored data.",
+      "measurements": [
+        "M20"
+      ]
+    },
+    {
+      "id": "S7",
+      "layer": "inferred",
+      "text": "The pedal, and not the connection, sets the pace.",
+      "rests_on": "The hold appears with and without the router and does not follow the client's interval.",
+      "alternatives": "The host, its USB controller and its MIDI driver were the same in every run."
+    },
+    {
+      "id": "S8",
+      "layer": "inferred",
+      "text": "The hold is the time to send the previous reply at MIDI cable speed.",
+      "rests_on": "0.32 ms per byte is the byte time at 31,250 baud.",
+      "alternatives": "Any internal processing time proportional to size. Nothing was measured on a DIN port."
+    }
+  ],
+  "concerns": [
+    "protocol.transport.timing_observed",
+    "protocol.transport.echo_behavior"
+  ],
+  "remaining_unknowns": [
+    {
+      "description": "Whether the hold depends only on the previous reply's size.",
+      "would_settle": "Equal-size reads at different addresses and mixed sizes in random order."
+    },
+    {
+      "description": "Whether another host shows the same hold.",
+      "would_settle": "The same reads on a second computer."
+    },
+    {
+      "description": "Why two cases were slower through the router.",
+      "would_settle": "The same reads through another router or a plain hub."
+    }
+  ],
+  "limitations": [
+    "One pedal, one host, one session per run; timestamps include host scheduling.",
+    "The request order was fixed, so the previous reply's size was not varied independently of the address or the next request.",
+    "Reads only; other THRU settings, a busy pedal and more than one request in flight were not tested.",
+    "Late bytes were watched for only until the next request, 25 ms or less after most replies."
+  ],
+  "client_policy": [
+    "AEX4 listens 25 ms after a reply when reading and 100 ms in sessions that may write."
+  ],
+  "extends": [
+    "F-0028",
+    "F-0030"
+  ],
+  "related_unknowns": [
+    "U-PROTO-001",
+    "U-PROTO-002"
+  ],
+  "privacy": {
+    "raw_captures_included": false,
+    "local_paths_included": false,
+    "serial_numbers_included": false
+  }
+}

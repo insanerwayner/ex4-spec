@@ -1,0 +1,553 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/boss-ex4-spec/schema/transport-intake.schema.json",
+  "title": "EX-4 transport submission (client to specification intake)",
+  "description": "Measured facts about the connection between a host and the pedal that name no definition: reply timing, echoes, unanswered reads, disconnects. It never carries finding ids, field evidence, frames or captures, and client policy is listed only so that it stays out of the specification. Facts about a field use intake.schema.json. Id cross-references are checked by tools/intake.py. See docs/workbench-intake.md.",
+  "type": "object",
+  "required": [
+    "kind",
+    "transport_version",
+    "submission_id",
+    "status",
+    "title",
+    "client",
+    "spec",
+    "scope",
+    "privacy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "ex4-transport-submission"
+    },
+    "transport_version": {
+      "const": 1
+    },
+    "submission_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable, chosen by the submitter, never reused. Date of first observation plus a slug."
+    },
+    "status": {
+      "enum": [
+        "submitted",
+        "withdrawn"
+      ]
+    },
+    "withdrawn_reason": {
+      "$ref": "#/$defs/safe_text"
+    },
+    "title": {
+      "$ref": "#/$defs/safe_text"
+    },
+    "narrative": {
+      "type": "string",
+      "pattern": "^(?![./~])(?!.*\\.\\.)[A-Za-z0-9._/-]+$",
+      "description": "Relative path of the human-readable write-up in the submitter's repository. A pointer only; the narrative is not ingested."
+    },
+    "client": {
+      "$ref": "#/$defs/safe_text"
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "artifact": {
+          "type": "string",
+          "pattern": "^(?![./~])(?!.*\\.\\.)[A-Za-z0-9._/-]+$"
+        }
+      },
+      "description": "The canonical export the submission was written against."
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "device_model",
+        "firmware",
+        "pedals",
+        "hosts",
+        "observed_on",
+        "clock"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "device_model": {
+          "$ref": "#/$defs/safe_text"
+        },
+        "firmware": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "A version string, or the literal \"unrecorded\"."
+        },
+        "pedals": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Distinct devices observed. One means no independent replication across devices."
+        },
+        "hosts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Distinct computers. One means a host-side cause is not excluded."
+        },
+        "observed_on": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "clock": {
+          "enum": [
+            "userspace",
+            "kernel",
+            "hardware",
+            "operator"
+          ],
+          "description": "Where the timestamps were taken."
+        }
+      }
+    },
+    "suggested_classification": {
+      "enum": [
+        "unknown",
+        "hypothesis",
+        "inferred",
+        "documented",
+        "observed",
+        "replicated",
+        "disputed"
+      ],
+      "description": "A suggestion. The specification decides the classification."
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "concerns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^protocol(\\.[a-z_][a-z0-9_]*)+$"
+      },
+      "description": "Protocol entries of the pinned export this bears on. A pointer, not proposed text: the specification writes the text."
+    },
+    "remaining_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description",
+          "would_settle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "$ref": "#/$defs/safe_text"
+          },
+          "would_settle": {
+            "$ref": "#/$defs/safe_text"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/safe_text"
+      },
+      "minItems": 1
+    },
+    "client_policy": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/safe_text"
+      },
+      "description": "Values the client chose, such as quiet intervals, timeouts and budgets. Listed so they are not mistaken for device facts."
+    },
+    "extends": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^F-[0-9]{4}$"
+      },
+      "description": "Existing finding ids this submission adds to. The specification decides between extending them and opening a new finding."
+    },
+    "related_unknowns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^U-[A-Z]+-[0-9]{3}$"
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "raw_captures_included",
+        "local_paths_included",
+        "serial_numbers_included"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw_captures_included": {
+          "const": false
+        },
+        "local_paths_included": {
+          "const": false
+        },
+        "serial_numbers_included": {
+          "const": false
+        }
+      },
+      "description": "The submitter's attestation. Measurements are summaries, never frames, captures or journals."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "withdrawn"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "withdrawn_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "submitted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "runs",
+          "measurements",
+          "statements",
+          "limitations"
+        ],
+        "properties": {
+          "runs": {
+            "minItems": 1
+          },
+          "measurements": {
+            "minItems": 1
+          },
+          "statements": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "safe_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "not": {
+        "pattern": "(^|[\\s\"'(=])~?(/[A-Za-z0-9._-]+){2,}|[A-Za-z]:\\\\|\\bhw:[0-9A-Za-z]|\\bplughw\\b"
+      },
+      "description": "Free text without absolute paths or raw-MIDI port names."
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "id",
+        "connection",
+        "operations",
+        "exchanges",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "connection": {
+          "enum": [
+            "usb_direct",
+            "usb_router",
+            "din"
+          ]
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "rq1_read",
+              "host_temporary_write",
+              "listen_only",
+              "operator_panel_change",
+              "operator_cable_event"
+            ]
+          }
+        },
+        "exchanges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quiet_interval_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How long the client listened after a complete reply. A condition of the run, not a device property."
+        },
+        "settings": {
+          "type": "array",
+          "description": "Pedal settings that can change traffic, such as the THRU settings. Empty means none was recorded.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/safe_text"
+              },
+              "value": {
+                "$ref": "#/$defs/safe_text"
+              },
+              "source": {
+                "enum": [
+                  "operator_stated",
+                  "operator_observed"
+                ]
+              }
+            }
+          }
+        },
+        "condition": {
+          "$ref": "#/$defs/safe_text"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "id",
+        "runs",
+        "quantity",
+        "unit",
+        "n",
+        "stats"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M[0-9]+$"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^R[0-9]+$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "quantity": {
+          "enum": [
+            "request_to_reply_start",
+            "request_to_reply_complete",
+            "reply_complete_to_next_reply_start",
+            "gap_inside_reply",
+            "realtime_spacing",
+            "device_absent",
+            "fit_constant",
+            "fit_slope",
+            "bytes_after_reply",
+            "echoes",
+            "unanswered_requests",
+            "unexpected_replies",
+            "differing_replies",
+            "other"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "ms",
+            "ms_per_byte",
+            "count",
+            "bytes"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many exchanges, replies or blocks the figure covers."
+        },
+        "stats": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "median": {
+              "type": "number"
+            },
+            "p95": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "condition": {
+          "$ref": "#/$defs/safe_text"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantity": {
+                "const": "other"
+              }
+            },
+            "required": [
+              "quantity"
+            ]
+          },
+          "then": {
+            "required": [
+              "condition"
+            ]
+          }
+        }
+      ]
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "id",
+        "layer",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]+$"
+        },
+        "layer": {
+          "enum": [
+            "demonstrated",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/safe_text"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^M[0-9]+$"
+          },
+          "uniqueItems": true
+        },
+        "rests_on": {
+          "$ref": "#/$defs/safe_text"
+        },
+        "alternatives": {
+          "$ref": "#/$defs/safe_text",
+          "description": "What else could explain it and was not excluded: the host, a router, a setting, the fixed request order."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "demonstrated"
+              }
+            },
+            "required": [
+              "layer"
+            ]
+          },
+          "then": {
+            "required": [
+              "measurements"
+            ],
+            "properties": {
+              "measurements": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layer": {
+                "const": "inferred"
+              }
+            },
+            "required": [
+              "layer"
+            ]
+          },
+          "then": {
+            "required": [
+              "rests_on",
+              "alternatives"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

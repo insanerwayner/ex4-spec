@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- Added a transport submission contract (`schema/transport-intake.schema.json`, `examples/transport-submission.json`) for facts about the host-to-pedal connection, which name no definition and had to arrive as prose. `tools/intake.py check` and `tools/validate.py` handle it. The field submission schema is unchanged, so clients that vendor it have nothing to update.
+- Added F-0035 from AEX4's first transport submission: a reply requested soon after another is held back, longer after a larger previous reply. One pedal, one host, reads only. Updated `protocol.transport.timing_observed`, `U-PROTO-001` and `docs/timing.md`. No definition changed. Export revision `2026-12-22.1`.
+
 ## 2026-12-21
 
 - Reviewed upstream `hungryjos/ex4-editor` revision `e609c63` against the imported `804ca6c` and ingested the `mapping.json` changes as source claims (`spec/provenance.yaml` `latest_reviewed`; the imported revision is unchanged). Nothing here is hardware evidence.

@@ -21,6 +21,7 @@ A submission is proposed evidence. The maintainer reviews it and edits `spec/`, 
 | --- | --- |
 | [`schema/intake.schema.json`](../schema/intake.schema.json) | Built, validated by `tools/validate.py` and tests |
 | [`examples/finding-submission.json`](../examples/finding-submission.json) | Built, checked against the schema |
+| [`schema/transport-intake.schema.json`](../schema/transport-intake.schema.json) and [`examples/transport-submission.json`](../examples/transport-submission.json) | Built, validated by `tools/validate.py` and tests; the workbench does not vendor it yet |
 | Intake ledger [`findings/intake.yaml`](../findings/intake.yaml) ([schema](../schema/intake-ledger.schema.json)), exported as `findings.intake` | Built, checked by `tools/validate.py` against findings, definitions and unknowns; seeded with the handoffs received before this format existed |
 | `tools/intake.py check <file>` and `tools/intake.py ledger` | Built, tested; `check` reads one file, applies no edit, and exits 0 (valid and current), 1 (invalid) or 2 (valid but stale) |
 | Workbench `export-finding` command | The workbench's step; see its `docs/intake-agreement.md` |
@@ -45,6 +46,20 @@ A submission carries:
 A `suggested_classification` may be included. It is a suggestion.
 
 Free text may not contain absolute paths or raw-MIDI port names; the schema rejects both. Interface and device names that cannot be detected mechanically must still be left out.
+
+### Transport submissions
+
+A fact about the connection between a host and the pedal names no definition, so it has its own contract, `kind: ex4-transport-submission`, in a file named `<submission_id>.transport.json`. Any client may send one. Use it for reply timing, echoes, unanswered or unexpected replies, disconnects and similar.
+
+It shares the identity, pin, privacy attestation, `extends` and withdrawal rules above, and replaces observations of fields with:
+
+- **Runs.** Connection, operations, number of exchanges, the client's quiet interval, and the pedal settings that can change traffic, each with who stated it.
+- **Measurements.** A named quantity over one or more runs, with its unit, count and statistics. Summaries only: no frames, captures or journals.
+- **Statements.** `demonstrated` cites measurements. `inferred` must also say, in `alternatives`, what else could explain it. Causes are the usual mistake here: a change of host, router or setting is easily read as a property of the pedal.
+- **Concerns.** The `protocol` entries and unknowns it bears on. It proposes no text, so it cannot go stale; the specification writes the wording.
+- **Client policy.** Timeouts, quiet intervals and budgets the client chose, listed so that they stay out of the specification.
+
+A fact about a field, including how it reacts to a write, uses the field submission. A session that shows both sends one of each. Anything that fits neither is still a handoff.
 
 ### Withdrawal
 
@@ -72,11 +87,11 @@ The ledger is exported under `findings.intake` in the canonical artifact. The wo
 
 ## Intake tool
 
-`tools/intake.py check <file>` validates the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It prints a review summary and a scaffold of the finding and evidence entries, and reports each change as `current`, `already_applied` or `stale`. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
+`tools/intake.py check <file>` reads `kind` to choose the contract. For a field submission it validates the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It prints a review summary and a scaffold of the finding and evidence entries, and reports each change as `current`, `already_applied` or `stale`. For a transport submission it validates the schema, the id references, the order of the statistics and that the findings, unknowns and protocol entries named exist, and prints each inference with what was not excluded. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
 
 ## Versioning
 
-`intake_version` is 1. The schema rejects unknown keys, so any change to the contract is a new version, announced in the changelog. The workbench vendors the schema with a checksum and fails its tests if the sibling copy drifts.
+`intake_version` is 1 and `transport_version` is 1; the two contracts are versioned separately. Each schema rejects unknown keys, so any change to the contract is a new version, announced in the changelog. The workbench vendors the schema with a checksum and fails its tests if the sibling copy drifts.
 
 ## Revision label
 
@@ -84,5 +99,5 @@ From 2026-12-20 the export's `revision` is `YYYY-MM-DD.N`: an ISO date and a cou
 
 ## Not settled
 
-- **Facts that are not about a field.** The submission schema is built around observations of definition refs, so a host-to-pedal transport fact (timing, a USB outage) does not fit it. Those arrive as handoffs, are recorded in the ledger with `origin: handoff`, and become findings such as F-0028 and F-0029. A transport submission kind would be a new `intake_version`; it is not built, because only two such handoffs have occurred.
+- **Earlier transport handoffs.** F-0028 to F-0031 arrived as prose and are not replayed as transport submissions; reconstructing their measurements would add nothing. The new contract has been used by AEX4 once and has not been reviewed by the workbench.
 - **Build order (done on this side).** Suggested: ledger and `check` tool on the specification side, then the exporter on the workbench side, then replay the existing findings as submissions to test both.
