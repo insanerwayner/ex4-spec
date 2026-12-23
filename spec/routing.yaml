@@ -7,7 +7,7 @@
   },
   "write_policy": {
     "routing_writes": "blocked",
-    "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041); composed or partial routing is untested"
+    "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041), and so did copies with the blocks in a new order (F-0045); inconsistent or partial routing is untested"
   },
   "layout_code": {
     "offsets": [
@@ -96,5 +96,5 @@
       "F-0018"
     ]
   },
-  "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"}
+  "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"}
 }

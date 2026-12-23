@@ -20892,7 +20892,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
+        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -30795,6 +30795,126 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0045",
+        "limitations": "The panel names the block for NS1, NS2 and FV but does not draw them in the chain, and the Parameter Guide only says that PLACE specifies the position. Not checked by ear. S/R was not moved across blocks in SEND/RETURN mode. No inconsistent CHAIN and PLACE pair was written. This grants no write authority",
+        "method": "The routing of a stored memory of each structure was copied into U001-U005 with only the CHAIN order and the NS1, NS2 and FV PLACE bytes changed; every block read back, each memory loaded and compared, and the operator compared the CHAIN screens with a list of the intended order and named places; the earlier contents were written back. Separately, the operator read NS1's place for one unmodified memory",
+        "related": [
+          "F-0005",
+          "F-0016",
+          "F-0018",
+          "F-0041"
+        ],
+        "remaining_unknowns": [
+          "whether PLACE is after the named block in the sound",
+          "orders in SEND/RETURN mode",
+          "which of CHAIN and PLACE decides the sound in SERIAL1"
+        ],
+        "scope": "One pedal, stereo I/O mode, 2026-12-22, one new order per structure, 68 of 68 blocks read back. PLACE was set to the block that the utility follows in the chain. An unmodified SERIAL1 memory with the chain FX1 FX2 FX3 FX4 DIV NS1 and NS1 PLACE 0 shows NS1 at INPUT. That PLACE means directly after the named block is an inference: it holds for the chain in 255 of 256 stored memories of two backups, and DIV(A) and DIV(B) would otherwise not differ",
+        "title": "The pedal accepts and shows blocks in a new order in all five structures; in SERIAL1 the panel follows the PLACE bytes, not the chain",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0046",
+        "limitations": "One target. That a new TARGET resets the range is inferred from the pair of writes. The range written back with the original record may have been that target's own range, so it does not contradict the reset. A power cycle was not checked. This grants no write authority",
+        "method": "Whole 23-byte DT1s to SYSTEM ASSIGN 8, each followed by a read of the record; the operator compared the record with the panel; the original record written back and all eight records read",
+        "related": [
+          "F-0024",
+          "F-0026",
+          "F-0027",
+          "F-0038"
+        ],
+        "remaining_unknowns": [
+          "whether every TARGET change resets MIN and MAX",
+          "persistence across a power cycle",
+          "whether a partial write is accepted"
+        ],
+        "scope": "One pedal, 2026-12-22, one record. A write with a new TARGET (FX2 DELAY LEVEL), MIN 23 and MAX 61 read back with MIN 0 and MAX 120 and every other byte as sent, and the panel showed that record. The same bytes written again, TARGET now unchanged, read back exactly. Writing the original record back, which changed TARGET again, also read back exactly. The other seven records did not change",
+        "title": "A DT1 to a SYSTEM ASSIGN record replaces it; when it changed TARGET, MIN and MAX read back as another range",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0047",
+        "limitations": "Both records have SYSTEM PREF = SYSTEM on this pedal, and the unchanged A7 and A8 have PREF = MEMORY. PREF was not varied, so whether it decides is unknown",
+        "method": "U125 was loaded by Program Change and its temporary assignments compared with the stored records of the same memory; no write",
+        "related": [
+          "F-0034",
+          "F-0044"
+        ],
+        "remaining_unknowns": [
+          "whether PREF decides it",
+          "the rule for other PRESET indices"
+        ],
+        "scope": "One pedal, 2026-12-22, one memory. A5 (PRESET 17) loaded with TARGET 1370 instead of 1135, and A6 (PRESET 0, MODE 1) with MODE 0 and TARGET 1379 instead of 1138: the values that F-0044 lists for PRESET 17 and 0. MIN and MAX stayed. A7 and A8 loaded as stored",
+        "title": "Loading a memory can replace TARGET and MODE of a MANUAL assignment with the values of its PRESET index",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0048",
+        "limitations": "Two occurrences; the conditions were not isolated, and the pedal gives no sign that it ignored the message",
+        "method": "Bank Select and Program Change on the receive channel, followed by repeated reads of the current memory number",
+        "related": [
+          "F-0037"
+        ],
+        "remaining_unknowns": [
+          "when a Program Change is ignored"
+        ],
+        "scope": "One pedal, 2026-12-22. Two messages had no effect: one sent seconds after the pedal was connected, one sent after the operator had used the panel. Others loaded the memory within 0.4 s",
+        "title": "A Program Change that should load a memory is sometimes ignored",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -31134,6 +31254,36 @@
             "U-MIDI-001",
             "U-ADDR-003",
             "U-RECALL-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-22.7",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:TARGET",
+            "assignment:MODE",
+            "assignment:MIN",
+            "assignment:MAX",
+            "memory:NS1 PLACE",
+            "memory:NS2 PLACE",
+            "memory:FV PLACE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0045",
+            "F-0046",
+            "F-0047",
+            "F-0048"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0045 (new block orders and PLACE), F-0046 (SYSTEM ASSIGN write), F-0047 (assignments replaced on loading) and F-0048 (ignored Program Changes). Routing writes stay blocked by this specification. Prose, because a verification client does not submit persistent-write evidence.",
+          "received": "2026-12-22",
+          "submission_id": "2026-12-22-block-order-and-system-assignment",
+          "unknowns": [
+            "U-REL-001",
+            "U-ROUTE-001",
+            "U-RECALL-001",
+            "U-MIDI-002"
           ]
         }
       ],
@@ -41027,11 +41177,11 @@
       "utilities": {
         "authoritative_rule": false,
         "interpretation_status": "correlated",
-        "summary": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved",
+        "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved",
         "unknown_ref": "U-REL-001"
       },
       "write_policy": {
-        "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041); composed or partial routing is untested",
+        "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041), and so did copies with the blocks in a new order (F-0045); inconsistent or partial routing is untested",
         "routing_writes": "blocked"
       }
     },
@@ -41150,7 +41300,7 @@
               "stride": "00 10 00"
             },
             "source_status": "confirmed",
-            "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
+            "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
           }
         }
       },
@@ -41299,7 +41449,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-22.6",
+  "revision": "2026-12-22.7",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -41414,11 +41564,11 @@
     "utilities": {
       "authoritative_rule": false,
       "interpretation_status": "correlated",
-      "summary": "PLACE bytes correlate with several observed chain moves, but counterexamples and initialization behavior remain unresolved",
+      "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved",
       "unknown_ref": "U-REL-001"
     },
     "write_policy": {
-      "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041); composed or partial routing is untested",
+      "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041), and so did copies with the blocks in a new order (F-0045); inconsistent or partial routing is untested",
       "routing_writes": "blocked"
     }
   },
@@ -41570,7 +41720,7 @@
             "stride": "00 10 00"
           },
           "source_status": "confirmed",
-          "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record."
+          "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
         }
       }
     },
