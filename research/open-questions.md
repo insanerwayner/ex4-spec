@@ -2,12 +2,13 @@
 
 These are questions already present in the AEX4 records. They are not a new research plan.
 
-- What do the unexplained SYSTEM bytes mean, and how does the memory extent encode values beyond the observed range (the two-byte nibble width is now observed, F-0021)?
-- Which CHAIN nodes represent divider, branch, mix, and S/R in all layouts, and how do utility PLACE bytes interact with initialization?
-- Are effect parameters algorithm-dependent beyond the COMPRESSOR evidence, and what are the complete displayed enumerations?
-- What are the semantics of nonzero MEMORY MIDI sets 2-4, Bank Select without other messages, and PC OFF?
+- Which of SYSTEM bytes `10 00 60 04` and `05` is MIDI IN THRU and which is USB IN THRU (F-0049), and how does the memory extent encode values beyond the observed range (the two-byte nibble width is now observed, F-0021)?
+- Does the CHAIN screen confirm that node 8 is S/R (F-0052), are divider, branch and mix the same nodes in all layouts, and how do utility PLACE bytes interact with initialization?
+- Does the panel hide the parameters that the Parameter Guide limits to a TYPE, VOICE or MODE (F-0051), and what are the complete displayed enumerations?
+- What do Bank Select without other messages and PC OFF do? All four MEMORY MIDI sets transmit (F-0042).
 - What are the boundaries and semantics of the 40-43 GEAR SUITE regions?
-- Which operations, if any, persist to stored memory or SYSTEM, and what recovery procedure is safe?
+- Does a SYSTEM ASSIGN record written over MIDI survive a power cycle (F-0046)? Stored-memory writes do (F-0038). Other SYSTEM bytes, partial blocks and bulk load are untested.
+- Does the pedal answer a universal Identity Request (U-PROTO-003)?
 - Are there firmware-specific differences? Existing firmware identifiers are generally unrecorded.
 
 The answers require separate approved research. This repository records them as unknown and does not infer values from raw captures.

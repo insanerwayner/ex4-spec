@@ -76,15 +76,15 @@
       "5": "NS1",
       "6": "NS2",
       "7": "FV",
-      "8": "S/R (source label; identity not directly established)",
+      "8": "S/R",
       "9": "DIV",
       "10": "BRANCH-BOUNDARY",
       "11": "MIX"
     },
-    "source_status": "observed on U005; node 8 and general placement rules remain uncertain",
+    "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain",
     "interpretation_status": "inferred",
     "node_uncertainty": {
-      "8": {"candidate_source_label": "S/R", "status": "disputed", "reason": "The node is present in the successor-list reading, but it was not directly shown on the CHAIN screen in the existing walk.", "unknown_ref": "U-ROUTE-001"},
+      "8": {"candidate": "S/R", "status": "supported", "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN; not shown on the CHAIN screen in the recorded walk", "unknown_ref": "U-ROUTE-001"},
       "9": {"candidate": "DIV", "status": "supported", "scope": "recorded U005 arrangements only"},
       "10": {"candidate": "branch boundary", "status": "supported", "scope": "recorded U005 arrangements only"},
       "11": {"candidate": "MIX", "status": "supported", "scope": "recorded U005 arrangements only"}
@@ -93,8 +93,27 @@
       "F-0003",
       "F-0016",
       "F-0017",
-      "F-0018"
+      "F-0018",
+      "F-0052"
     ]
+  },
+  "structures": {
+    "interpretation_status": "source_only",
+    "source": "BOSS EX-4 Parameter Guide, STRUCTURE, DIVIDER/MIXER, SEND/RETURN, MASTER and HARDWARE SETTING",
+    "summary": "What each structure does with the two inputs and outputs, and which blocks it has. Shared means one signal; separate means that paths A and B have their own input or output.",
+    "layouts": {
+      "SERIAL1": {"inputs": "shared", "outputs": "shared", "divider_mixer": false, "ns2": false},
+      "SERIAL2": {"inputs": "separate", "outputs": "separate", "divider_mixer": true, "ns2": true},
+      "PARALLEL1": {"inputs": "shared", "outputs": "shared", "divider_mixer": true, "ns2": true},
+      "PARALLEL2": {"inputs": "shared", "outputs": "separate", "divider_mixer": true, "ns2": true},
+      "PARALLEL3": {"inputs": "separate", "outputs": "shared", "divider_mixer": true, "ns2": true}
+    },
+    "layout_code_fit": "Read with this table, the second code byte (01 50 03) is 1 where the inputs are separate and the third (01 60 00) is 1 where the outputs are; the first (02 00 00) is 0 only for SERIAL1. This is an inference (F-0052).",
+    "place_availability": "SEND/RETURN only when the SYSTEM S/R MODE is SEND/RETURN; DIV(A), DIV(B) and MIX only outside SERIAL1.",
+    "send_return_mode": "With S/R MODE at SEND/RETURN the R jacks carry the send and return. INPUT L then feeds both sides and the sides are mixed to OUTPUT L, so the guide warns that SERIAL2, PARALLEL2 and PARALLEL3 may not have the desired effect.",
+    "initialization": "Changing STRUCTURE on the pedal initializes the positions of the effects, NS and FV.",
+    "uncertainty": "Guide statements, not checked by ear or at the jacks. The guide does not say which of A and B is L and which is R.",
+    "related_findings": ["F-0015", "F-0041", "F-0052"]
   },
   "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"}
 }

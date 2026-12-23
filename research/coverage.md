@@ -18,13 +18,13 @@ The generator computes the current counts from `spec/`, the evidence overlay, an
 | TYPE selector families | 9 |
 | Common enumeration tables | 9 |
 | Common enumeration values | 178 |
-| Findings | 20 |
+| Findings | generated |
 | Evidence entries with host-read verification | generated |
 | Direct E4 field/slot demonstrations | 44 |
 | Generalized qualification templates | 275 private existing record |
 | Generalized qualification exclusions | 52 private existing record |
 | Definitions without a field-level evidence join | generated |
-| Persistent-write verification | 0 |
-| Routing-write verification | 0 |
+| Persistent-write verification | generated |
+| Routing-write verification | none at field level; whole copies in F-0041, F-0045 and F-0050 |
 
 The field-level distinction between source-derived, directly observed, inferred, independently verified, unknown, contradicted, and disputed is retained in the source modules, normalized export, and findings. Direct physical qualification and generalized eligibility are separate measures. The old cross-address-space count of 384 normalized offsets is intentionally removed.

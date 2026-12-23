@@ -1441,7 +1441,7 @@
             "label": "HUMANIZR DEPTH"
           },
           {
-            "definition_ref": "effect:HUMANIZER:?242",
+            "definition_ref": "effect:HUMANIZER:MANUAL",
             "label": "HUMANIZR MANUAL"
           },
           {
@@ -6225,7 +6225,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_for": [
+          "BOSS COMP",
+          "D-COMP",
+          "ORANGE",
+          "X-COMP",
+          "STEREO"
+        ]
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -6250,7 +6258,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9099,7 +9107,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "NORMAL"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9130,7 +9145,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9147,7 +9162,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9178,7 +9200,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9240,7 +9262,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9271,7 +9300,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9288,7 +9317,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9319,7 +9355,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9336,7 +9372,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9367,7 +9410,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9432,7 +9475,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9463,7 +9513,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -9480,7 +9530,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "OSC"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -9511,7 +9568,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -10921,7 +10978,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": null,
@@ -10940,7 +11005,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -10957,7 +11022,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -10982,7 +11055,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -10999,7 +11072,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 4
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -11043,7 +11124,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -11279,42 +11360,6 @@
     {
       "address": {
         "offset": {
-          "numeric": 242,
-          "representation": "relative-bytes",
-          "width_bytes": 1
-        },
-        "space": "effect-parameter-block",
-        "width_bytes": 1
-      },
-      "condition": null,
-      "domain": "effect",
-      "encoding": {
-        "display_range": null,
-        "enumeration": null,
-        "name": "unknown",
-        "nibbles": null,
-        "raw_range": null,
-        "special_values": null,
-        "width_bytes": 1
-      },
-      "evidence_refs": [],
-      "family": "HUMANIZER",
-      "field": "?242",
-      "id": "effect:HUMANIZER:?242",
-      "interpretation": {
-        "authoritative": true,
-        "status": "source_only",
-        "superseded_by": null,
-        "uncertainty": null
-      },
-      "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
-        "status": "unknown"
-      }
-    },
-    {
-      "address": {
-        "offset": {
           "numeric": 241,
           "representation": "relative-bytes",
           "width_bytes": 1
@@ -11394,6 +11439,55 @@
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
         "status": "confirmed"
+      }
+    },
+    {
+      "address": {
+        "offset": {
+          "numeric": 242,
+          "representation": "relative-bytes",
+          "width_bytes": 1
+        },
+        "space": "effect-parameter-block",
+        "width_bytes": 1
+      },
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "AUTO"
+          ]
+        }
+      },
+      "domain": "effect",
+      "encoding": {
+        "display_range": [
+          0,
+          100
+        ],
+        "enumeration": null,
+        "name": "u8",
+        "nibbles": null,
+        "raw_range": [
+          0.0,
+          100.0
+        ],
+        "special_values": null,
+        "width_bytes": 1
+      },
+      "evidence_refs": [],
+      "family": "HUMANIZER",
+      "field": "MANUAL",
+      "id": "effect:HUMANIZER:MANUAL",
+      "interpretation": {
+        "authoritative": true,
+        "status": "inferred",
+        "superseded_by": null,
+        "uncertainty": "F-0051: was ?242. The Parameter Guide's TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where this byte lies, and every stored slot holds 50, the guide's neutral setting. Never changed or compared with the panel. The condition comes from the guide."
+      },
+      "source_claim": {
+        "source": "AEX4 local mapping and offline catalog tests",
+        "status": "unknown"
       }
     },
     {
@@ -11506,7 +11600,14 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "MODE",
+          "values": [
+            "PICKING"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -11531,7 +11632,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -13951,7 +14052,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -13976,7 +14085,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -13993,7 +14102,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -14018,7 +14135,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -14035,7 +14152,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": null,
@@ -14059,7 +14184,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -14076,7 +14201,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 1
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -14101,7 +14234,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -14118,7 +14251,15 @@
         "space": "effect-parameter-block",
         "width_bytes": 4
       },
-      "condition": null,
+      "condition": {
+        "only_when": {
+          "param": "VOICE",
+          "values": [
+            "2 MONO",
+            "2 STEREO"
+          ]
+        }
+      },
       "domain": "effect",
       "encoding": {
         "display_range": [
@@ -14162,7 +14303,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
         "source": "AEX4 local mapping and offline catalog tests",
@@ -22497,6 +22638,13 @@
         "SUSTAIN": {
           "encoding": "u8",
           "offset": 1,
+          "only_for": [
+            "BOSS COMP",
+            "D-COMP",
+            "ORANGE",
+            "X-COMP",
+            "STEREO"
+          ],
           "range": [
             0,
             100
@@ -22507,7 +22655,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "THRESHOLD": {
           "encoding": "u8",
@@ -23577,6 +23726,14 @@
       },
       "FEEDBACKER": {
         "DEPTH": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "NORMAL"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 109,
           "range": [
@@ -23589,9 +23746,18 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "FEEDBACK": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 112,
           "range": [
@@ -23604,7 +23770,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "MODE": {
           "encoding": "u8, index (order of the parameter guide)",
@@ -23621,6 +23788,14 @@
           ]
         },
         "OCT F-BACK": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 113,
           "range": [
@@ -23633,9 +23808,18 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "OCT RISE TM": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 111,
           "range": [
@@ -23648,9 +23832,18 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "RISE TIME": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 110,
           "range": [
@@ -23663,7 +23856,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "TRIGGER": {
           "encoding": "u8, 0 = OFF, 1 = ON",
@@ -23678,6 +23872,14 @@
           }
         },
         "VIB DEPTH": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 115,
           "range": [
@@ -23690,9 +23892,18 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "VIB RATE": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "OSC"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 114,
           "range": [
@@ -23705,7 +23916,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         }
       },
       "FLANGER": {
@@ -24210,6 +24422,15 @@
           "unit": "ms"
         },
         "2: HARMONY": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8, index in value_tables.HARMONY",
           "offset": 271,
           "source_status": "confirmed",
@@ -24217,9 +24438,19 @@
             "kind": "list",
             "min_index": 0,
             "table": "HARMONY"
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "2: LEVEL": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 272,
           "range": [
@@ -24232,9 +24463,19 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "2: PRE-DELAY": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "nib4",
           "length": 4,
           "offset": 273,
@@ -24256,6 +24497,7 @@
             },
             "unit": "ms"
           },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
           "unit": "ms"
         },
         "DIRECT": {
@@ -24337,10 +24579,6 @@
         }
       },
       "HUMANIZER": {
-        "?242": {
-          "offset": 242,
-          "source_status": "unknown"
-        },
         "DEPTH": {
           "encoding": "u8",
           "offset": 241,
@@ -24370,6 +24608,31 @@
             "max": 100,
             "min": 0
           }
+        },
+        "MANUAL": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "AUTO"
+              ]
+            }
+          },
+          "encoding": "u8",
+          "interpretation_status": "inferred",
+          "offset": 242,
+          "range": [
+            0,
+            100
+          ],
+          "source_status": "unknown",
+          "ui": {
+            "add": 0,
+            "kind": "num",
+            "max": 100,
+            "min": 0
+          },
+          "uncertainty": "F-0051: was ?242. The Parameter Guide's TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where this byte lies, and every stored slot holds 50, the guide's neutral setting. Never changed or compared with the panel. The condition comes from the guide."
         },
         "MODE": {
           "encoding": "u8, index in values (order of the parameter guide)",
@@ -24405,6 +24668,14 @@
           }
         },
         "SENS": {
+          "condition": {
+            "only_when": {
+              "param": "MODE",
+              "values": [
+                "PICKING"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 239,
           "range": [
@@ -24417,7 +24688,8 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
         },
         "VOWEL1": {
           "encoding": "u8, index in values (order of the parameter guide)",
@@ -25281,6 +25553,15 @@
           "unit": "ms"
         },
         "2: FINE": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8, value = display + 50",
           "offset": 255,
           "range": [
@@ -25293,9 +25574,19 @@
             "kind": "num",
             "max": 50,
             "min": -50
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "2: LEVEL": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8",
           "offset": 261,
           "range": [
@@ -25308,9 +25599,19 @@
             "kind": "num",
             "max": 100,
             "min": 0
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "2: MODE": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8, index in values (order of the parameter guide)",
           "offset": 256,
           "source_status": "assumed",
@@ -25319,6 +25620,7 @@
             "min_index": 0,
             "values": "self"
           },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
           "values": [
             "FAST",
             "MEDIUM",
@@ -25327,6 +25629,15 @@
           ]
         },
         "2: PITCH": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "u8, value = display + 24",
           "offset": 254,
           "range": [
@@ -25339,9 +25650,19 @@
             "kind": "num",
             "max": 24,
             "min": -24
-          }
+          },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
         },
         "2: PRE-DELAY": {
+          "condition": {
+            "only_when": {
+              "param": "VOICE",
+              "values": [
+                "2 MONO",
+                "2 STEREO"
+              ]
+            }
+          },
           "encoding": "nib4",
           "length": 4,
           "offset": 257,
@@ -25363,6 +25684,7 @@
             },
             "unit": "ms"
           },
+          "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
           "unit": "ms"
         },
         "DIRECT": {
@@ -31292,6 +31614,98 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0050",
+        "limitations": "The memory was not compared with the panel or by ear, and no power cycle was made in between. The times include client policy and are not a device property. No SYSTEM record was written. This grants no write authority",
+        "method": "All 30 blocks of U005 were read and backed up; each of the 15 differing blocks was written once and read back before the next; all 30 blocks were then read and compared. 47 minutes later, in a new session of a restarted client, the backup was written back in the same way",
+        "related": [
+          "F-0038",
+          "F-0041",
+          "F-0045"
+        ],
+        "remaining_unknowns": [
+          "whether the panel shows the written order",
+          "partial-block stored writes"
+        ],
+        "scope": "One pedal, directly connected by USB, 2026-12-23, one memory, twice 15 blocks of 2 to 243 bytes. The memory changed from SERIAL2 (code 1 1 1) to SERIAL1 (0 0 0) with the blocks in an order made by the client. All 30 writes read back as sent, and both final comparisons matched. From sending a block to its verified readback took 202 to 223 ms, including the client's own 100 ms wait",
+        "title": "A second client replaced a whole stored memory, with another structure and a changed block order, and put the original back in a later session",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 (offline comparison of the Parameter Guide with stored presets)",
+        "classification": "inferred",
+        "firmware": "unrecorded",
+        "id": "F-0051",
+        "limitations": "The conditions are the guide's. The presets are mostly the maker's, so equal values can also be defaults; nothing tests FEEDBACKER, and one HUMANIZER slot exists. Not compared with the panel. The guide's DELAY footnotes are not taken over: they differ from what the pedal showed (F-0040)",
+        "method": "The availability footnotes and the TARGET list of the Parameter Guide were compared with the definitions and with the 512 stored effect slots of one full backup. No device access",
+        "related": [
+          "F-0009",
+          "F-0012",
+          "F-0043"
+        ],
+        "remaining_unknowns": [
+          "whether the panel hides these parameters as the guide says",
+          "HUMANIZER MANUAL against the panel"
+        ],
+        "scope": "COMPRESSOR SUSTAIN: every TYPE but X-BASS; all nine X-BASS slots hold 50 while their THRESHOLD varies. PITCH SHIFT and HARMONIST second voice: VOICE 2 MONO or 2 STEREO; ten PITCH SHIFT slots with 1 VOICE hold one set of second-voice values and the four with 2 MONO vary. FEEDBACKER DEPTH: MODE NORMAL, its other timing, level and vibrato parameters: OSC. HUMANIZER SENS: MODE PICKING, MANUAL: AUTO. The TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where offset 242 lies, and all 512 slots hold 50 there, which the guide calls the setting with equal times",
+        "title": "Effect parameters that the Parameter Guide limits to a TYPE, VOICE or MODE; HUMANIZER offset 242 is MANUAL",
+        "verification": {
+          "address": "inferred",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 (offline comparison of the Parameter Guide with stored presets)",
+        "classification": "inferred",
+        "firmware": "unrecorded",
+        "id": "F-0052",
+        "limitations": "The two backups hold mostly the same presets, so the cases are not independent. Node 8 was not seen on the CHAIN screen, and no block was placed there in SEND/RETURN mode. Not checked by ear or at the jacks",
+        "method": "In two full backups, every NS1, NS2 and FV whose direct predecessor in CHAIN is node 8 was compared with its PLACE byte; the five layout codes were compared with the guide's description of the structures. No device access",
+        "related": [
+          "F-0005",
+          "F-0015",
+          "F-0016",
+          "F-0018",
+          "F-0045"
+        ],
+        "remaining_unknowns": [
+          "node 8 on the CHAIN screen in SEND/RETURN mode",
+          "which of A and B is L and which is R"
+        ],
+        "scope": "256 stored memories. A utility directly follows node 8 in 224 cases, always NS2, and its PLACE is 5 (SEND/RETURN) in 223; the exception has DIV(B), the place before node 8. The guide gives separate inputs to SERIAL2 and PARALLEL3, whose second code byte is 1, and separate outputs to SERIAL2 and PARALLEL2, whose third is 1",
+        "title": "CHAIN node 8 is S/R, and the layout code follows the guide's shared or separate inputs and outputs",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "inferred",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -31662,6 +32076,76 @@
             "U-ROUTE-001",
             "U-RECALL-001",
             "U-MIDI-002"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-23.1",
+          "client": "AEX4",
+          "definition_refs": [
+            "system:RX CH",
+            "system:TX CH",
+            "system:SYNC",
+            "system:MIDI IN THRU",
+            "system:USB IN THRU",
+            "system:PDL2 CC",
+            "system:CTL1(3) CC",
+            "system:CTL2(4) CC",
+            "system:EXP CC"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0049"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0049 in revision 2026-12-23.1, which left out this entry. The eleven MIDI SETTING bytes are named from existing records and the Parameter Guide. Prose, because it names bytes that had no definition.",
+          "received": "2026-12-23",
+          "submission_id": "2026-12-23-midi-setting-block",
+          "unknowns": [
+            "U-BYTE-001",
+            "U-MIDI-002"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-23.2",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0050"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0050: one stored memory replaced and put back by a second client. Prose, because a verification client does not submit persistent-write evidence in the field format. A SYSTEM save in the same client's records was made on a simulated pedal and is not evidence.",
+          "received": "2026-12-23",
+          "submission_id": "2026-12-23-aex4-stored-save",
+          "unknowns": [
+            "U-PERSIST-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-23.2",
+          "client": "AEX4",
+          "definition_refs": [
+            "effect:COMPRESSOR:SUSTAIN",
+            "effect:HUMANIZER:MANUAL",
+            "effect:HUMANIZER:SENS",
+            "effect:FEEDBACKER:DEPTH",
+            "effect:PITCH SHIFT:2: PITCH",
+            "effect:HARMONIST:2: HARMONY"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0051",
+            "F-0052"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0051 (conditions on effect parameters, HUMANIZER MANUAL) and F-0052 (node 8 as S/R, structures). The conditions carry an uncertainty that they are the guide's and were not compared with the panel. HUMANIZER ?242 is renamed MANUAL.",
+          "received": "2026-12-23",
+          "submission_id": "2026-12-23-guide-conditions-and-structures",
+          "unknowns": [
+            "U-ALG-001",
+            "U-ENUM-001",
+            "U-ROUTE-001",
+            "U-PROTO-003"
           ]
         }
       ],
@@ -33948,7 +34432,7 @@
               "label": "HUMANIZR DEPTH"
             },
             {
-              "definition_ref": "effect:HUMANIZER:?242",
+              "definition_ref": "effect:HUMANIZER:MANUAL",
               "label": "HUMANIZR MANUAL"
             },
             {
@@ -35782,6 +36266,13 @@
           "SUSTAIN": {
             "encoding": "u8",
             "offset": 1,
+            "only_for": [
+              "BOSS COMP",
+              "D-COMP",
+              "ORANGE",
+              "X-COMP",
+              "STEREO"
+            ],
             "range": [
               0,
               100
@@ -35792,7 +36283,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "THRESHOLD": {
             "encoding": "u8",
@@ -36862,6 +37354,14 @@
         },
         "FEEDBACKER": {
           "DEPTH": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "NORMAL"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 109,
             "range": [
@@ -36874,9 +37374,18 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "FEEDBACK": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 112,
             "range": [
@@ -36889,7 +37398,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "MODE": {
             "encoding": "u8, index (order of the parameter guide)",
@@ -36906,6 +37416,14 @@
             ]
           },
           "OCT F-BACK": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 113,
             "range": [
@@ -36918,9 +37436,18 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "OCT RISE TM": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 111,
             "range": [
@@ -36933,9 +37460,18 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "RISE TIME": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 110,
             "range": [
@@ -36948,7 +37484,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "TRIGGER": {
             "encoding": "u8, 0 = OFF, 1 = ON",
@@ -36963,6 +37500,14 @@
             }
           },
           "VIB DEPTH": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 115,
             "range": [
@@ -36975,9 +37520,18 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "VIB RATE": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "OSC"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 114,
             "range": [
@@ -36990,7 +37544,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           }
         },
         "FLANGER": {
@@ -37495,6 +38050,15 @@
             "unit": "ms"
           },
           "2: HARMONY": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8, index in value_tables.HARMONY",
             "offset": 271,
             "source_status": "confirmed",
@@ -37502,9 +38066,19 @@
               "kind": "list",
               "min_index": 0,
               "table": "HARMONY"
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "2: LEVEL": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 272,
             "range": [
@@ -37517,9 +38091,19 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "2: PRE-DELAY": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "nib4",
             "length": 4,
             "offset": 273,
@@ -37541,6 +38125,7 @@
               },
               "unit": "ms"
             },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
             "unit": "ms"
           },
           "DIRECT": {
@@ -37622,10 +38207,6 @@
           }
         },
         "HUMANIZER": {
-          "?242": {
-            "offset": 242,
-            "source_status": "unknown"
-          },
           "DEPTH": {
             "encoding": "u8",
             "offset": 241,
@@ -37655,6 +38236,31 @@
               "max": 100,
               "min": 0
             }
+          },
+          "MANUAL": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "AUTO"
+                ]
+              }
+            },
+            "encoding": "u8",
+            "interpretation_status": "inferred",
+            "offset": 242,
+            "range": [
+              0,
+              100
+            ],
+            "source_status": "unknown",
+            "ui": {
+              "add": 0,
+              "kind": "num",
+              "max": 100,
+              "min": 0
+            },
+            "uncertainty": "F-0051: was ?242. The Parameter Guide's TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where this byte lies, and every stored slot holds 50, the guide's neutral setting. Never changed or compared with the panel. The condition comes from the guide."
           },
           "MODE": {
             "encoding": "u8, index in values (order of the parameter guide)",
@@ -37690,6 +38296,14 @@
             }
           },
           "SENS": {
+            "condition": {
+              "only_when": {
+                "param": "MODE",
+                "values": [
+                  "PICKING"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 239,
             "range": [
@@ -37702,7 +38316,8 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
           },
           "VOWEL1": {
             "encoding": "u8, index in values (order of the parameter guide)",
@@ -38566,6 +39181,15 @@
             "unit": "ms"
           },
           "2: FINE": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8, value = display + 50",
             "offset": 255,
             "range": [
@@ -38578,9 +39202,19 @@
               "kind": "num",
               "max": 50,
               "min": -50
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "2: LEVEL": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8",
             "offset": 261,
             "range": [
@@ -38593,9 +39227,19 @@
               "kind": "num",
               "max": 100,
               "min": 0
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "2: MODE": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8, index in values (order of the parameter guide)",
             "offset": 256,
             "source_status": "assumed",
@@ -38604,6 +39248,7 @@
               "min_index": 0,
               "values": "self"
             },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
             "values": [
               "FAST",
               "MEDIUM",
@@ -38612,6 +39257,15 @@
             ]
           },
           "2: PITCH": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "u8, value = display + 24",
             "offset": 254,
             "range": [
@@ -38624,9 +39278,19 @@
               "kind": "num",
               "max": 24,
               "min": -24
-            }
+            },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
           },
           "2: PRE-DELAY": {
+            "condition": {
+              "only_when": {
+                "param": "VOICE",
+                "values": [
+                  "2 MONO",
+                  "2 STEREO"
+                ]
+              }
+            },
             "encoding": "nib4",
             "length": 4,
             "offset": 257,
@@ -38648,6 +39312,7 @@
               },
               "unit": "ms"
             },
+            "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared.",
             "unit": "ms"
           },
           "DIRECT": {
@@ -41364,7 +42029,7 @@
       "schema_version": "1.0",
       "semantics": {
         "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
-        "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+        "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
         "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
         "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
       },
@@ -41457,9 +42122,9 @@
             "status": "supported"
           },
           "8": {
-            "candidate_source_label": "S/R",
-            "reason": "The node is present in the successor-list reading, but it was not directly shown on the CHAIN screen in the existing walk.",
-            "status": "disputed",
+            "candidate": "S/R",
+            "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN; not shown on the CHAIN screen in the recorded walk",
+            "status": "supported",
             "unknown_ref": "U-ROUTE-001"
           },
           "9": {
@@ -41479,7 +42144,7 @@
           "5": "NS1",
           "6": "NS2",
           "7": "FV",
-          "8": "S/R (source label; identity not directly established)",
+          "8": "S/R",
           "9": "DIV"
         },
         "offset": "00 10 00",
@@ -41488,9 +42153,10 @@
           "F-0003",
           "F-0016",
           "F-0017",
-          "F-0018"
+          "F-0018",
+          "F-0052"
         ],
-        "source_status": "observed on U005; node 8 and general placement rules remain uncertain"
+        "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
       },
       "kind": "routing",
       "layout_code": {
@@ -41552,6 +42218,53 @@
         "source_status": "observed; supported but not fully verified"
       },
       "schema_version": "1.0",
+      "structures": {
+        "initialization": "Changing STRUCTURE on the pedal initializes the positions of the effects, NS and FV.",
+        "interpretation_status": "source_only",
+        "layout_code_fit": "Read with this table, the second code byte (01 50 03) is 1 where the inputs are separate and the third (01 60 00) is 1 where the outputs are; the first (02 00 00) is 0 only for SERIAL1. This is an inference (F-0052).",
+        "layouts": {
+          "PARALLEL1": {
+            "divider_mixer": true,
+            "inputs": "shared",
+            "ns2": true,
+            "outputs": "shared"
+          },
+          "PARALLEL2": {
+            "divider_mixer": true,
+            "inputs": "shared",
+            "ns2": true,
+            "outputs": "separate"
+          },
+          "PARALLEL3": {
+            "divider_mixer": true,
+            "inputs": "separate",
+            "ns2": true,
+            "outputs": "shared"
+          },
+          "SERIAL1": {
+            "divider_mixer": false,
+            "inputs": "shared",
+            "ns2": false,
+            "outputs": "shared"
+          },
+          "SERIAL2": {
+            "divider_mixer": true,
+            "inputs": "separate",
+            "ns2": true,
+            "outputs": "separate"
+          }
+        },
+        "place_availability": "SEND/RETURN only when the SYSTEM S/R MODE is SEND/RETURN; DIV(A), DIV(B) and MIX only outside SERIAL1.",
+        "related_findings": [
+          "F-0015",
+          "F-0041",
+          "F-0052"
+        ],
+        "send_return_mode": "With S/R MODE at SEND/RETURN the R jacks carry the send and return. INPUT L then feeds both sides and the sides are mixed to OUTPUT L, so the guide warns that SERIAL2, PARALLEL2 and PARALLEL3 may not have the desired effect.",
+        "source": "BOSS EX-4 Parameter Guide, STRUCTURE, DIVIDER/MIXER, SEND/RETURN, MASTER and HARDWARE SETTING",
+        "summary": "What each structure does with the two inputs and outputs, and which blocks it has. Shared means one signal; separate means that paths A and B have their own input or output.",
+        "uncertainty": "Guide statements, not checked by ear or at the jacks. The guide does not say which of A and B is L and which is R."
+      },
       "utilities": {
         "authoritative_rule": false,
         "interpretation_status": "correlated",
@@ -41853,7 +42566,7 @@
     "schema_version": "1.0",
     "semantics": {
       "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
-      "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
+      "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
       "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
@@ -41939,7 +42652,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-23.1",
+  "revision": "2026-12-23.2",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -41956,9 +42669,9 @@
           "status": "supported"
         },
         "8": {
-          "candidate_source_label": "S/R",
-          "reason": "The node is present in the successor-list reading, but it was not directly shown on the CHAIN screen in the existing walk.",
-          "status": "disputed",
+          "candidate": "S/R",
+          "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN; not shown on the CHAIN screen in the recorded walk",
+          "status": "supported",
           "unknown_ref": "U-ROUTE-001"
         },
         "9": {
@@ -41978,7 +42691,7 @@
         "5": "NS1",
         "6": "NS2",
         "7": "FV",
-        "8": "S/R (source label; identity not directly established)",
+        "8": "S/R",
         "9": "DIV"
       },
       "offset": "00 10 00",
@@ -41987,9 +42700,10 @@
         "F-0003",
         "F-0016",
         "F-0017",
-        "F-0018"
+        "F-0018",
+        "F-0052"
       ],
-      "source_status": "observed on U005; node 8 and general placement rules remain uncertain"
+      "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
     },
     "kind": "routing",
     "layout_code": {
@@ -42051,6 +42765,53 @@
       "source_status": "observed; supported but not fully verified"
     },
     "schema_version": "1.0",
+    "structures": {
+      "initialization": "Changing STRUCTURE on the pedal initializes the positions of the effects, NS and FV.",
+      "interpretation_status": "source_only",
+      "layout_code_fit": "Read with this table, the second code byte (01 50 03) is 1 where the inputs are separate and the third (01 60 00) is 1 where the outputs are; the first (02 00 00) is 0 only for SERIAL1. This is an inference (F-0052).",
+      "layouts": {
+        "PARALLEL1": {
+          "divider_mixer": true,
+          "inputs": "shared",
+          "ns2": true,
+          "outputs": "shared"
+        },
+        "PARALLEL2": {
+          "divider_mixer": true,
+          "inputs": "shared",
+          "ns2": true,
+          "outputs": "separate"
+        },
+        "PARALLEL3": {
+          "divider_mixer": true,
+          "inputs": "separate",
+          "ns2": true,
+          "outputs": "shared"
+        },
+        "SERIAL1": {
+          "divider_mixer": false,
+          "inputs": "shared",
+          "ns2": false,
+          "outputs": "shared"
+        },
+        "SERIAL2": {
+          "divider_mixer": true,
+          "inputs": "separate",
+          "ns2": true,
+          "outputs": "separate"
+        }
+      },
+      "place_availability": "SEND/RETURN only when the SYSTEM S/R MODE is SEND/RETURN; DIV(A), DIV(B) and MIX only outside SERIAL1.",
+      "related_findings": [
+        "F-0015",
+        "F-0041",
+        "F-0052"
+      ],
+      "send_return_mode": "With S/R MODE at SEND/RETURN the R jacks carry the send and return. INPUT L then feeds both sides and the sides are mixed to OUTPUT L, so the guide warns that SERIAL2, PARALLEL2 and PARALLEL3 may not have the desired effect.",
+      "source": "BOSS EX-4 Parameter Guide, STRUCTURE, DIVIDER/MIXER, SEND/RETURN, MASTER and HARDWARE SETTING",
+      "summary": "What each structure does with the two inputs and outputs, and which blocks it has. Shared means one signal; separate means that paths A and B have their own input or output.",
+      "uncertainty": "Guide statements, not checked by ear or at the jacks. The guide does not say which of A and B is L and which is R."
+    },
     "utilities": {
       "authoritative_rule": false,
       "interpretation_status": "correlated",

@@ -2,6 +2,10 @@
 
 ## 2026-12-23
 
+- Added F-0050: a second client, AEX4, replaced one stored memory (another structure, another block order) and put the original back in a later session. Not compared with the panel.
+- Added F-0051: conditions from the Parameter Guide on COMPRESSOR `SUSTAIN` (not with X-BASS), the second voice of PITCH SHIFT and HARMONIST, FEEDBACKER and HUMANIZER. **`effect:HUMANIZER:?242` is now `effect:HUMANIZER:MANUAL`** (inferred), also in `assignments.target_list`. Clients that apply `only_for` will hide SUSTAIN with X-BASS.
+- Added F-0052: CHAIN node 8 is S/R by inference, no longer `disputed`. New `routing.structures` states which structures have separate inputs, separate outputs, a divider and mixer, and NS2.
+- Added U-PROTO-003 (universal Identity Request) and the ledger entry that F-0049 lacked. Brought `protocol.semantics.persistent_write`, [routing.md](docs/routing.md), [memory-layout.md](docs/memory-layout.md) and [open-questions.md](research/open-questions.md) up to date with F-0038 to F-0049. Export revision `2026-12-23.2`.
 - Added F-0049: the eleven bytes at `10 00 60 00` fit the Parameter Guide's MIDI SETTING list. `system:MIDI 00 60 00-02` is replaced by `RX CH`, `TX CH` and `SYNC`, and `MIDI IN THRU`, `USB IN THRU`, `PDL2 CC`, `CTL1(3) CC`, `CTL2(4) CC` and `EXP CC` are new. Most are `inferred`: which THRU byte is which, `SYNC` and the controller numbers have not been compared with the panel. Export revision `2026-12-23.1`.
 
 ## 2026-12-22

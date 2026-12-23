@@ -231,7 +231,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "only_for": ["BOSS COMP", "D-COMP", "ORANGE", "X-COMP", "STEREO"],
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "ATTACK": {
         "offset": 3,
@@ -2960,7 +2962,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["PICKING"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "RATE": {
         "offset": 240,
@@ -3011,9 +3015,23 @@
           "add": 0
         }
       },
-      "?242": {
+      "MANUAL": {
         "offset": 242,
-        "source_status": "unknown"
+        "range": [
+          0,
+          100
+        ],
+        "encoding": "u8",
+        "source_status": "unknown",
+        "ui": {
+          "kind": "num",
+          "min": 0,
+          "max": 100,
+          "add": 0
+        },
+        "interpretation_status": "inferred",
+        "condition": {"only_when": {"param": "MODE", "values": ["AUTO"]}},
+        "uncertainty": "F-0051: was ?242. The Parameter Guide's TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where this byte lies, and every stored slot holds 50, the guide's neutral setting. Never changed or compared with the panel. The condition comes from the guide."
       }
     },
     "PITCH SHIFT": {
@@ -3145,7 +3163,9 @@
           "min": -24,
           "max": 24,
           "add": 24
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: LEVEL": {
         "offset": 261,
@@ -3160,7 +3180,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: MODE": {
         "offset": 256,
@@ -3176,7 +3198,9 @@
           "kind": "list",
           "min_index": 0,
           "values": "self"
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: FINE": {
         "offset": 255,
@@ -3191,7 +3215,9 @@
           "min": -50,
           "max": 50,
           "add": 50
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: PRE-DELAY": {
         "offset": 257,
@@ -3215,7 +3241,9 @@
             "table": "BPM_NOTES",
             "reverse": true
           }
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "DIRECT": {
         "offset": 262,
@@ -3321,7 +3349,9 @@
           "kind": "list",
           "min_index": 0,
           "table": "HARMONY"
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: LEVEL": {
         "offset": 272,
@@ -3336,7 +3366,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "2: PRE-DELAY": {
         "offset": 273,
@@ -3360,7 +3392,9 @@
             "table": "BPM_NOTES",
             "reverse": true
           }
-        }
+        },
+        "condition": {"only_when": {"param": "VOICE", "values": ["2 MONO", "2 STEREO"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "DIRECT": {
         "offset": 277,
@@ -5211,7 +5245,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["NORMAL"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "RISE TIME": {
         "offset": 110,
@@ -5226,7 +5262,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "TRIGGER": {
         "offset": 108,
@@ -5253,7 +5291,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "FEEDBACK": {
         "offset": 112,
@@ -5268,7 +5308,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "OCT F-BACK": {
         "offset": 113,
@@ -5283,7 +5325,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "VIB RATE": {
         "offset": 114,
@@ -5298,7 +5342,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "VIB DEPTH": {
         "offset": 115,
@@ -5313,7 +5359,9 @@
           "min": 0,
           "max": 100,
           "add": 0
-        }
+        },
+        "condition": {"only_when": {"param": "MODE", "values": ["OSC"]}},
+        "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       }
     },
     "PARA EQ": {

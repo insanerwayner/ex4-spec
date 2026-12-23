@@ -1080,7 +1080,7 @@
         },
         {
           "label": "HUMANIZR MANUAL",
-          "definition_ref": "effect:HUMANIZER:?242"
+          "definition_ref": "effect:HUMANIZER:MANUAL"
         },
         {
           "label": "HUMANIZR LEVEL",
