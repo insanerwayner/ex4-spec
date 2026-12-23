@@ -341,6 +341,26 @@ def validate_git_metadata(errors: list[str]) -> None:
         fail(errors, "git metadata audit: no recent commits found")
 
 
+def validate_target_list(modules: dict[str, Any], errors: list[str]) -> None:
+    """The TARGET list covers every position once and names only existing definitions."""
+    area = modules.get("assignments", {}).get("assignments", {})
+    listed = area.get("target_list")
+    if not isinstance(listed, dict):
+        fail(errors, "assignments.target_list: missing")
+        return
+    parts = [listed.get(key, []) for key in ("function", "fx", "after_fx")]
+    total = len(parts[0]) + 4 * len(parts[1]) + len(parts[2])
+    if len(parts[0]) != listed.get("fx_first") or len(parts[1]) != listed.get("fx_stride") or total != 1380:
+        fail(errors, f"assignments.target_list: {total} positions do not match fx_first, fx_stride and 1380 entries")
+    known = {":".join(filter(None, (row["domain"], row["family"], row["field"]))) for row in definition_rows(modules)}
+    for entry in (item for part in parts for item in part):
+        if entry.get("definition_ref") is not None and entry["definition_ref"] not in known:
+            fail(errors, f"assignments.target_list: unknown definition {entry['definition_ref']}")
+    for record in area.get("preset_records", {}).get("records", []):
+        if not 0 <= record["target"] < total or record["min"] > record["max"]:
+            fail(errors, f"assignments.preset_records: preset {record['preset']} is outside the TARGET list")
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = set(sys.argv[1:] if argv is None else argv)
     allow_fallback = "--allow-fallback" in arguments
@@ -407,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     if not (ROOT / "REVISION").exists() or not REVISION_PATTERN.match((ROOT / "REVISION").read_text(encoding="utf-8").strip()):
         fail(errors, "REVISION: missing or not YYYY-MM-DD.N")
     validate_definitions(modules, errors)
+    validate_target_list(modules, errors)
     from generate import export_mapping
     generated = export_mapping(modules)
     if not validate_draft_schema(generated, normalized_schema, "generated canonical export", errors):

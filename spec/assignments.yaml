@@ -14,7 +14,9 @@
         "source_status": "assumed",
         "ui": {
           "kind": "bool"
-        }
+        },
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0039: bytes 00 and 01 showed OFF and ON on the panel, on A7. One pedal."
       },
       "PREF?": {
         "offset": 5,
@@ -104,7 +106,9 @@
         "ui": {
           "kind": "list",
           "values": "self"
-        }
+        },
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0034, F-0039: byte 02 showed CTL1(3) and byte 06 WAVE PEDAL. The other entries rest on the order of the Parameter Guide. One pedal."
       },
       "ASSIGN MODE": {
         "offset": 1,
@@ -194,7 +198,7 @@
           "encoding": "nib3",
           "status": "unreadable on the pedal (F-0025); width superseded by the specification's choice of a four-nibble unit (F-0027)"
         },
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index.",
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index.",
         "ui": {
           "kind": "readonly",
           "nibbles": 4
@@ -208,7 +212,9 @@
         "ui": {
           "kind": "readonly",
           "nibbles": 4
-        }
+        },
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0039, F-0043: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
       },
       "MAX": {
         "offset": 13,
@@ -218,7 +224,9 @@
         "ui": {
           "kind": "readonly",
           "nibbles": 4
-        }
+        },
+        "interpretation_status": "correlated",
+        "uncertainty": "F-0039, F-0043: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
       },
       "17-19": {
         "offset": 17,
@@ -263,6 +271,1559 @@
           }
         }
       }
+    },
+    "target_list": {
+      "_doc": "TARGET positions in order. 0-3 are FUNCTION, then each FX has fx_stride entries from fx_first, the same list for FX1 to FX4, then after_fx. Labels follow the source; definition_ref names the field the entry controls, and null marks an entry with no parameter definition.",
+      "source": "hungryjos/ex4-editor e609c63 targets.json (MIT), the Parameter Guide's TARGET list",
+      "source_status": "confirmed",
+      "uncertainty": "F-0027, F-0039, F-0043: 20 positions were paired with the panel or a guide preset, including the last entry of FX1 and FX4. Positions between CHORUS and the last entry of an FX block rest on the source's list. Stored targets 57, 394, 1135 and 1138 agree with it.",
+      "fx_first": 4,
+      "fx_stride": 337,
+      "function": [
+        {
+          "label": "MEMORY (down)",
+          "definition_ref": null
+        },
+        {
+          "label": "MEMORY (up)",
+          "definition_ref": null
+        },
+        {
+          "label": "MEMORY/MANUAL",
+          "definition_ref": null
+        },
+        {
+          "label": "BPM TAP",
+          "definition_ref": null
+        }
+      ],
+      "fx": [
+        {
+          "label": "ON/OFF",
+          "definition_ref": null
+        },
+        {
+          "label": "FX TYPE",
+          "definition_ref": null
+        },
+        {
+          "label": "COMPRESSOR TYPE",
+          "definition_ref": "effect:COMPRESSOR:TYPE"
+        },
+        {
+          "label": "COMPRESSOR SUSTAIN",
+          "definition_ref": "effect:COMPRESSOR:SUSTAIN"
+        },
+        {
+          "label": "COMPRESSOR THRESHOLD",
+          "definition_ref": "effect:COMPRESSOR:THRESHOLD"
+        },
+        {
+          "label": "COMPRESSOR ATTACK",
+          "definition_ref": "effect:COMPRESSOR:ATTACK"
+        },
+        {
+          "label": "COMPRESSOR LEVEL",
+          "definition_ref": "effect:COMPRESSOR:LEVEL"
+        },
+        {
+          "label": "COMPRESSOR TONE",
+          "definition_ref": "effect:COMPRESSOR:TONE"
+        },
+        {
+          "label": "COMPRESSOR RATIO",
+          "definition_ref": "effect:COMPRESSOR:RATIO"
+        },
+        {
+          "label": "COMPRESSOR DIRECT",
+          "definition_ref": "effect:COMPRESSOR:DIRECT"
+        },
+        {
+          "label": "LIMITER TYPE",
+          "definition_ref": "effect:LIMITER:TYPE"
+        },
+        {
+          "label": "LIMITER THRESHOLD",
+          "definition_ref": "effect:LIMITER:THRESHOLD"
+        },
+        {
+          "label": "LIMITER RATIO",
+          "definition_ref": "effect:LIMITER:RATIO"
+        },
+        {
+          "label": "LIMITER LEVEL",
+          "definition_ref": "effect:LIMITER:LEVEL"
+        },
+        {
+          "label": "LIMITER ATTACK",
+          "definition_ref": "effect:LIMITER:ATTACK"
+        },
+        {
+          "label": "LIMITER RELEASE",
+          "definition_ref": "effect:LIMITER:RELEASE"
+        },
+        {
+          "label": "SLOW GEAR SENS",
+          "definition_ref": "effect:SLOW GEAR:SENS"
+        },
+        {
+          "label": "SLOW GEAR RISE TIME",
+          "definition_ref": "effect:SLOW GEAR:RISE TIME"
+        },
+        {
+          "label": "SLOW GEAR LEVEL",
+          "definition_ref": "effect:SLOW GEAR:LEVEL"
+        },
+        {
+          "label": "B.SLOW GEAR SENS",
+          "definition_ref": "effect:BASS SLOW GEAR:SENS"
+        },
+        {
+          "label": "B.SLOW GEAR RISE TIME",
+          "definition_ref": "effect:BASS SLOW GEAR:RISE TIME"
+        },
+        {
+          "label": "B.SLOW GEAR LEVEL",
+          "definition_ref": "effect:BASS SLOW GEAR:LEVEL"
+        },
+        {
+          "label": "PITCH SHIFT VOICE",
+          "definition_ref": "effect:PITCH SHIFT:VOICE"
+        },
+        {
+          "label": "PITCH SHIFT 1:PITCH",
+          "definition_ref": "effect:PITCH SHIFT:1: PITCH"
+        },
+        {
+          "label": "PITCH SHIFT 1:FINE",
+          "definition_ref": "effect:PITCH SHIFT:1: FINE"
+        },
+        {
+          "label": "PITCH SHIFT 1:MODE",
+          "definition_ref": "effect:PITCH SHIFT:1: MODE"
+        },
+        {
+          "label": "PITCH SHIFT 1:PRE-DELAY",
+          "definition_ref": "effect:PITCH SHIFT:1: PRE-DELAY"
+        },
+        {
+          "label": "PITCH SHIFT 1:FEEDBACK",
+          "definition_ref": "effect:PITCH SHIFT:1: FEEDBACK"
+        },
+        {
+          "label": "PITCH SHIFT 1:LEVEL",
+          "definition_ref": "effect:PITCH SHIFT:1: LEVEL"
+        },
+        {
+          "label": "PITCH SHIFT 2:PITCH",
+          "definition_ref": "effect:PITCH SHIFT:2: PITCH"
+        },
+        {
+          "label": "PITCH SHIFT 2:FINE",
+          "definition_ref": "effect:PITCH SHIFT:2: FINE"
+        },
+        {
+          "label": "PITCH SHIFT 2:MODE",
+          "definition_ref": "effect:PITCH SHIFT:2: MODE"
+        },
+        {
+          "label": "PITCH SHIFT 2:PRE-DELAY",
+          "definition_ref": "effect:PITCH SHIFT:2: PRE-DELAY"
+        },
+        {
+          "label": "PITCH SHIFT 2:LEVEL",
+          "definition_ref": "effect:PITCH SHIFT:2: LEVEL"
+        },
+        {
+          "label": "PITCH SHIFT DIRECT",
+          "definition_ref": "effect:PITCH SHIFT:DIRECT"
+        },
+        {
+          "label": "HARMONIST VOICE",
+          "definition_ref": "effect:HARMONIST:VOICE"
+        },
+        {
+          "label": "HARMONIST 1:HARMONY",
+          "definition_ref": "effect:HARMONIST:1: HARMONY"
+        },
+        {
+          "label": "HARMONIST 1:LEVEL",
+          "definition_ref": "effect:HARMONIST:1: LEVEL"
+        },
+        {
+          "label": "HARMONIST 1:PRE-DELAY",
+          "definition_ref": "effect:HARMONIST:1: PRE-DELAY"
+        },
+        {
+          "label": "HARMONIST 1:FEEDBACK",
+          "definition_ref": "effect:HARMONIST:1: FEEDBACK"
+        },
+        {
+          "label": "HARMONIST 2:HARMONY",
+          "definition_ref": "effect:HARMONIST:2: HARMONY"
+        },
+        {
+          "label": "HARMONIST 2:LEVEL",
+          "definition_ref": "effect:HARMONIST:2: LEVEL"
+        },
+        {
+          "label": "HARMONIST 2:PRE-DELAY",
+          "definition_ref": "effect:HARMONIST:2: PRE-DELAY"
+        },
+        {
+          "label": "HARMONIST DIRECT",
+          "definition_ref": "effect:HARMONIST:DIRECT"
+        },
+        {
+          "label": "OCTAVE -1 OCT",
+          "definition_ref": "effect:OCTAVE:-1 OCT"
+        },
+        {
+          "label": "OCTAVE -2 OCT",
+          "definition_ref": "effect:OCTAVE:-2 OCT"
+        },
+        {
+          "label": "OCTAVE DIRECT",
+          "definition_ref": "effect:OCTAVE:DIRECT"
+        },
+        {
+          "label": "B.OCTAVE -1 OCT",
+          "definition_ref": "effect:BASS OCTAVE:-1 OCT"
+        },
+        {
+          "label": "B.OCTAVE -2 OCT",
+          "definition_ref": "effect:BASS OCTAVE:-2 OCT"
+        },
+        {
+          "label": "B.OCTAVE DIRECT",
+          "definition_ref": "effect:BASS OCTAVE:DIRECT"
+        },
+        {
+          "label": "HEAVY OCT -1 OCT",
+          "definition_ref": "effect:HEAVY OCT:-1 OCT"
+        },
+        {
+          "label": "HEAVY OCT -2 OCT",
+          "definition_ref": "effect:HEAVY OCT:-2 OCT"
+        },
+        {
+          "label": "HEAVY OCT DIRECT",
+          "definition_ref": "effect:HEAVY OCT:DIRECT"
+        },
+        {
+          "label": "SBEND TRIGGER",
+          "definition_ref": "effect:S-BEND:TRIGGER"
+        },
+        {
+          "label": "SBEND PITCH",
+          "definition_ref": "effect:S-BEND:PITCH"
+        },
+        {
+          "label": "SBEND RISE TIME",
+          "definition_ref": "effect:S-BEND:RISE TIME"
+        },
+        {
+          "label": "SBEND FALL TIME",
+          "definition_ref": "effect:S-BEND:FALL TIME"
+        },
+        {
+          "label": "PEDAL BEND PITCH MIN",
+          "definition_ref": "effect:PEDAL BEND:PITCH MIN"
+        },
+        {
+          "label": "PEDAL BEND PITCH MAX",
+          "definition_ref": "effect:PEDAL BEND:PITCH MAX"
+        },
+        {
+          "label": "PEDAL BEND POSITION",
+          "definition_ref": "effect:PEDAL BEND:PDL POS"
+        },
+        {
+          "label": "PEDAL BEND LEVEL",
+          "definition_ref": "effect:PEDAL BEND:LEVEL"
+        },
+        {
+          "label": "PEDAL BEND DIRECT",
+          "definition_ref": "effect:PEDAL BEND:DIRECT"
+        },
+        {
+          "label": "TUNE DOWN PITCH",
+          "definition_ref": "effect:TUNE DOWN:PITCH"
+        },
+        {
+          "label": "DEFRETTER SENS",
+          "definition_ref": "effect:DEFRETTER:SENS"
+        },
+        {
+          "label": "DEFRETTER ATTACK",
+          "definition_ref": "effect:DEFRETTER:ATTACK"
+        },
+        {
+          "label": "DEFRETTER DEPTH",
+          "definition_ref": "effect:DEFRETTER:DEPTH"
+        },
+        {
+          "label": "DEFRETTER RESO",
+          "definition_ref": "effect:DEFRETTER:RESO"
+        },
+        {
+          "label": "DEFRETTER TONE",
+          "definition_ref": "effect:DEFRETTER:TONE"
+        },
+        {
+          "label": "DEFRETTER LEVEL",
+          "definition_ref": "effect:DEFRETTER:LEVEL"
+        },
+        {
+          "label": "DEFRETTER DIRECT",
+          "definition_ref": "effect:DEFRETTER:DIRECT"
+        },
+        {
+          "label": "B.DEFRETTER SENS",
+          "definition_ref": "effect:BASS DEFRETTER:SENS"
+        },
+        {
+          "label": "B.DEFRETTER ATTACK",
+          "definition_ref": "effect:BASS DEFRETTER:ATTACK"
+        },
+        {
+          "label": "B.DEFRETTER TONE",
+          "definition_ref": "effect:BASS DEFRETTER:TONE"
+        },
+        {
+          "label": "B.DEFRETTER LEVEL",
+          "definition_ref": "effect:BASS DEFRETTER:LEVEL"
+        },
+        {
+          "label": "B.DEFRETTER DIRECT",
+          "definition_ref": "effect:BASS DEFRETTER:DIRECT"
+        },
+        {
+          "label": "AC.GTR SIM HIGH",
+          "definition_ref": "effect:AC. GTR SIM:HIGH"
+        },
+        {
+          "label": "AC.GTR SIM BODY",
+          "definition_ref": "effect:AC. GTR SIM:BODY"
+        },
+        {
+          "label": "AC.GTR SIM LOW",
+          "definition_ref": "effect:AC. GTR SIM:LOW"
+        },
+        {
+          "label": "AC.GTR SIM LEVEL",
+          "definition_ref": "effect:AC. GTR SIM:LEVEL"
+        },
+        {
+          "label": "AC RESO TYPE",
+          "definition_ref": "effect:AC RESO:TYPE"
+        },
+        {
+          "label": "AC RESO RESO",
+          "definition_ref": "effect:AC RESO:RESO"
+        },
+        {
+          "label": "AC RESO TONE",
+          "definition_ref": "effect:AC RESO:TONE"
+        },
+        {
+          "label": "AC RESO LEVEL",
+          "definition_ref": "effect:AC RESO:LEVEL"
+        },
+        {
+          "label": "AC.BASS LOW",
+          "definition_ref": "effect:AC BASS:LOW"
+        },
+        {
+          "label": "AC.BASS HIGH",
+          "definition_ref": "effect:AC BASS:HIGH"
+        },
+        {
+          "label": "AC.BASS LEVEL",
+          "definition_ref": "effect:AC BASS:LEVEL"
+        },
+        {
+          "label": "SITAR SIM SENS",
+          "definition_ref": "effect:SITAR SIM:SENS"
+        },
+        {
+          "label": "SITAR SIM DEPTH",
+          "definition_ref": "effect:SITAR SIM:DEPTH"
+        },
+        {
+          "label": "SITAR SIM TONE",
+          "definition_ref": "effect:SITAR SIM:TONE"
+        },
+        {
+          "label": "SITAR SIM LEVEL",
+          "definition_ref": "effect:SITAR SIM:LEVEL"
+        },
+        {
+          "label": "SITAR SIM RESO",
+          "definition_ref": "effect:SITAR SIM:RESO"
+        },
+        {
+          "label": "SITAR SIM BUZZ",
+          "definition_ref": "effect:SITAR SIM:BUZZ"
+        },
+        {
+          "label": "SITAR SIM DIRECT",
+          "definition_ref": "effect:SITAR SIM:DIRECT"
+        },
+        {
+          "label": "GUITAR SYNTH TYPE",
+          "definition_ref": "effect:GUITAR SYNTH:TYPE"
+        },
+        {
+          "label": "GUITAR SYNTH FREQ",
+          "definition_ref": "effect:GUITAR SYNTH:FREQ"
+        },
+        {
+          "label": "GUITAR SYNTH RESO",
+          "definition_ref": "effect:GUITAR SYNTH:RESO"
+        },
+        {
+          "label": "GUITAR SYNTH FILTER SENS",
+          "definition_ref": "effect:GUITAR SYNTH:FILTER SENS"
+        },
+        {
+          "label": "GUITAR SYNTH FILTER DECAY",
+          "definition_ref": "effect:GUITAR SYNTH:FILTER DECAY"
+        },
+        {
+          "label": "GUITAR SYNTH FILTER DEPTH",
+          "definition_ref": "effect:GUITAR SYNTH:FILTER DEPTH"
+        },
+        {
+          "label": "GUITAR SYNTH LEVEL",
+          "definition_ref": "effect:GUITAR SYNTH:LEVEL"
+        },
+        {
+          "label": "GUITAR SYNTH DIRECT",
+          "definition_ref": "effect:GUITAR SYNTH:DIRECT"
+        },
+        {
+          "label": "BASS SYNTH TYPE",
+          "definition_ref": "effect:BASS SYNTH:TYPE"
+        },
+        {
+          "label": "BASS SYNTH FREQ",
+          "definition_ref": "effect:BASS SYNTH:FREQ"
+        },
+        {
+          "label": "BASS SYNTH RESO",
+          "definition_ref": "effect:BASS SYNTH:RESO"
+        },
+        {
+          "label": "BASS SYNTH FILTER SENS",
+          "definition_ref": "effect:BASS SYNTH:FILTER SENS"
+        },
+        {
+          "label": "BASS SYNTH FILTER DECAY",
+          "definition_ref": "effect:BASS SYNTH:FILTER DECAY"
+        },
+        {
+          "label": "BASS SYNTH FILTER DEPTH",
+          "definition_ref": "effect:BASS SYNTH:FILTER DEPTH"
+        },
+        {
+          "label": "BASS SYNTH LEVEL",
+          "definition_ref": "effect:BASS SYNTH:LEVEL"
+        },
+        {
+          "label": "BASS SYNTH DIRECT",
+          "definition_ref": "effect:BASS SYNTH:DIRECT"
+        },
+        {
+          "label": "OD/DS TYPE",
+          "definition_ref": "effect:OD/DS:TYPE"
+        },
+        {
+          "label": "OD/DS DRIVE",
+          "definition_ref": "effect:OD/DS:DRIVE"
+        },
+        {
+          "label": "OD/DS TONE",
+          "definition_ref": "effect:OD/DS:TONE"
+        },
+        {
+          "label": "OD/DS LEVEL",
+          "definition_ref": "effect:OD/DS:LEVEL"
+        },
+        {
+          "label": "OD/DS BOTTOM",
+          "definition_ref": "effect:OD/DS:BOTTOM"
+        },
+        {
+          "label": "OD/DS DIRECT",
+          "definition_ref": "effect:OD/DS:DIRECT"
+        },
+        {
+          "label": "OD/DS SOLO SW",
+          "definition_ref": "effect:OD/DS:SOLO SW"
+        },
+        {
+          "label": "OD/DS SOLO LEVEL",
+          "definition_ref": "effect:OD/DS:SOLO LEVEL"
+        },
+        {
+          "label": "PARA EQ LOW GAIN",
+          "definition_ref": "effect:PARA EQ:LOW GAIN"
+        },
+        {
+          "label": "PARA EQ HIGH GAIN",
+          "definition_ref": "effect:PARA EQ:HIGH GAIN"
+        },
+        {
+          "label": "PARA EQ LEVEL",
+          "definition_ref": "effect:PARA EQ:LEVEL"
+        },
+        {
+          "label": "PARA EQ LOW-MID FREQ",
+          "definition_ref": "effect:PARA EQ:L MID FREQ"
+        },
+        {
+          "label": "PARA EQ LOW-MID Q",
+          "definition_ref": "effect:PARA EQ:L MID Q"
+        },
+        {
+          "label": "PARA EQ LOW-MID GAIN",
+          "definition_ref": "effect:PARA EQ:L MID GAIN"
+        },
+        {
+          "label": "PARA EQ HIGH-MID FREQ",
+          "definition_ref": "effect:PARA EQ:H MID FREQ"
+        },
+        {
+          "label": "PARA EQ HIGH-MID Q",
+          "definition_ref": "effect:PARA EQ:H MID Q"
+        },
+        {
+          "label": "PARA EQ HIGH-MID GAIN",
+          "definition_ref": "effect:PARA EQ:H MID GAIN"
+        },
+        {
+          "label": "PARA EQ LOW CUT",
+          "definition_ref": "effect:PARA EQ:LOW CUT"
+        },
+        {
+          "label": "PARA EQ HIGH CUT",
+          "definition_ref": "effect:PARA EQ:HIGH CUT"
+        },
+        {
+          "label": "GEQ 31.5 Hz",
+          "definition_ref": "effect:GEQ:31.5 Hz"
+        },
+        {
+          "label": "GEQ 63 Hz",
+          "definition_ref": "effect:GEQ:63 Hz"
+        },
+        {
+          "label": "GEQ 125 Hz",
+          "definition_ref": "effect:GEQ:125 Hz"
+        },
+        {
+          "label": "GEQ 250 Hz",
+          "definition_ref": "effect:GEQ:250 Hz"
+        },
+        {
+          "label": "GEQ 500 Hz",
+          "definition_ref": "effect:GEQ:500 Hz"
+        },
+        {
+          "label": "GEQ 1 kHz",
+          "definition_ref": "effect:GEQ:1 kHz"
+        },
+        {
+          "label": "GEQ 2 kHz",
+          "definition_ref": "effect:GEQ:2 kHz"
+        },
+        {
+          "label": "GEQ 4 kHz",
+          "definition_ref": "effect:GEQ:4 kHz"
+        },
+        {
+          "label": "GEQ 8 kHz",
+          "definition_ref": "effect:GEQ:8 kHz"
+        },
+        {
+          "label": "GEQ 16 kHz",
+          "definition_ref": "effect:GEQ:16 kHz"
+        },
+        {
+          "label": "GEQ LEVEL",
+          "definition_ref": "effect:GEQ:LEVEL"
+        },
+        {
+          "label": "ENHANCER SENS",
+          "definition_ref": "effect:ENHANCER:SENS"
+        },
+        {
+          "label": "ENHANCER LOW",
+          "definition_ref": "effect:ENHANCER:LOW"
+        },
+        {
+          "label": "ENHANCER HIGH",
+          "definition_ref": "effect:ENHANCER:HIGH"
+        },
+        {
+          "label": "ENHANCER LOW FREQ",
+          "definition_ref": "effect:ENHANCER:LOW FREQ"
+        },
+        {
+          "label": "ENHANCER HIGH FREQ",
+          "definition_ref": "effect:ENHANCER:HIGH FREQ"
+        },
+        {
+          "label": "ENHANCER LEVEL",
+          "definition_ref": "effect:ENHANCER:LEVEL"
+        },
+        {
+          "label": "THOUCH WAH FILTER",
+          "definition_ref": "effect:TOUCH WAH:FILTER"
+        },
+        {
+          "label": "THOUCH WAH POLARITY",
+          "definition_ref": "effect:TOUCH WAH:POLARITY"
+        },
+        {
+          "label": "THOUCH WAH SENS",
+          "definition_ref": "effect:TOUCH WAH:SENS"
+        },
+        {
+          "label": "THOUCH WAH FREQ",
+          "definition_ref": "effect:TOUCH WAH:FREQ"
+        },
+        {
+          "label": "THOUCH WAH RESO",
+          "definition_ref": "effect:TOUCH WAH:RESO"
+        },
+        {
+          "label": "THOUCH WAH DECAY",
+          "definition_ref": "effect:TOUCH WAH:DECAY"
+        },
+        {
+          "label": "THOUCH WAH LEVEL",
+          "definition_ref": "effect:TOUCH WAH:LEVEL"
+        },
+        {
+          "label": "THOUCH WAH DIRECT MIX",
+          "definition_ref": "effect:TOUCH WAH:DIRECT"
+        },
+        {
+          "label": "B.TOUCH WAH FILTER",
+          "definition_ref": "effect:BASS TOUCH WAH:FILTER"
+        },
+        {
+          "label": "B.TOUCH WAH POLARITY",
+          "definition_ref": "effect:BASS TOUCH WAH:POLARITY"
+        },
+        {
+          "label": "B.TOUCH WAH SENS",
+          "definition_ref": "effect:BASS TOUCH WAH:SENS"
+        },
+        {
+          "label": "B.TOUCH WAH FREQ",
+          "definition_ref": "effect:BASS TOUCH WAH:FREQ"
+        },
+        {
+          "label": "B.TOUCH WAH RESO",
+          "definition_ref": "effect:BASS TOUCH WAH:RESO"
+        },
+        {
+          "label": "B.TOUCH WAH DECAY",
+          "definition_ref": "effect:BASS TOUCH WAH:DECAY"
+        },
+        {
+          "label": "B.TOUCH WAH LEVEL",
+          "definition_ref": "effect:BASS TOUCH WAH:LEVEL"
+        },
+        {
+          "label": "B.TOUCH WAH DIRECT",
+          "definition_ref": "effect:BASS TOUCH WAH:DIRECT"
+        },
+        {
+          "label": "AUTO WAH FILTER",
+          "definition_ref": "effect:AUTO WAH:FILTER"
+        },
+        {
+          "label": "AUTO WAH FREQ",
+          "definition_ref": "effect:AUTO WAH:FREQ"
+        },
+        {
+          "label": "AUTO WAH RATE",
+          "definition_ref": "effect:AUTO WAH:RATE"
+        },
+        {
+          "label": "AUTO WAH DEPTH",
+          "definition_ref": "effect:AUTO WAH:DEPTH"
+        },
+        {
+          "label": "AUTO WAH RESO",
+          "definition_ref": "effect:AUTO WAH:RESO"
+        },
+        {
+          "label": "AUTO WAH LEVEL",
+          "definition_ref": "effect:AUTO WAH:LEVEL"
+        },
+        {
+          "label": "AUTO WAH WAVEFORM",
+          "definition_ref": "effect:AUTO WAH:WAVEFORM"
+        },
+        {
+          "label": "AUTO WAH DIRECT",
+          "definition_ref": "effect:AUTO WAH:DIRECT"
+        },
+        {
+          "label": "WAH WAH TYPE",
+          "definition_ref": "effect:WAH:WAH TYPE"
+        },
+        {
+          "label": "WAH LEVEL",
+          "definition_ref": "effect:WAH:LEVEL"
+        },
+        {
+          "label": "WAH DIRECT",
+          "definition_ref": "effect:WAH:DIRECT"
+        },
+        {
+          "label": "WAH PDL POSITION",
+          "definition_ref": "effect:WAH:POSITION"
+        },
+        {
+          "label": "WAH MIN",
+          "definition_ref": "effect:WAH:MIN"
+        },
+        {
+          "label": "WAH MAX",
+          "definition_ref": "effect:WAH:MAX"
+        },
+        {
+          "label": "ENV FILTER SENS",
+          "definition_ref": "effect:ENV FILTER:SENS"
+        },
+        {
+          "label": "ENV FILTER TONE",
+          "definition_ref": "effect:ENV FILTER:TONE"
+        },
+        {
+          "label": "ENV FILTER PEAK",
+          "definition_ref": "effect:ENV FILTER:PEAK"
+        },
+        {
+          "label": "ENV FILTER LEVEL",
+          "definition_ref": "effect:ENV FILTER:LEVEL"
+        },
+        {
+          "label": "ENV FILTER DIRECT",
+          "definition_ref": "effect:ENV FILTER:DIRECT"
+        },
+        {
+          "label": "FEEDBACKER MODE",
+          "definition_ref": "effect:FEEDBACKER:MODE"
+        },
+        {
+          "label": "FEEDBACKER TRIGGER",
+          "definition_ref": "effect:FEEDBACKER:TRIGGER"
+        },
+        {
+          "label": "FEEDBACKER DEPTH",
+          "definition_ref": "effect:FEEDBACKER:DEPTH"
+        },
+        {
+          "label": "FEEDBACKER RISE TIME",
+          "definition_ref": "effect:FEEDBACKER:RISE TIME"
+        },
+        {
+          "label": "FEEDBACKER OCT RISE TM",
+          "definition_ref": "effect:FEEDBACKER:OCT RISE TM"
+        },
+        {
+          "label": "FEEDBACKER FEEDBACK",
+          "definition_ref": "effect:FEEDBACKER:FEEDBACK"
+        },
+        {
+          "label": "FEEDBACKER OCT F-BACK",
+          "definition_ref": "effect:FEEDBACKER:OCT F-BACK"
+        },
+        {
+          "label": "FEEDBACKER VIB RATE",
+          "definition_ref": "effect:FEEDBACKER:VIB RATE"
+        },
+        {
+          "label": "FEEDBACKER VIB DEPTH",
+          "definition_ref": "effect:FEEDBACKER:VIB DEPTH"
+        },
+        {
+          "label": "HUMANIZR MODE",
+          "definition_ref": "effect:HUMANIZER:MODE"
+        },
+        {
+          "label": "HUMANIZR VOWEL1",
+          "definition_ref": "effect:HUMANIZER:VOWEL1"
+        },
+        {
+          "label": "HUMANIZR VOWEL2",
+          "definition_ref": "effect:HUMANIZER:VOWEL2"
+        },
+        {
+          "label": "HUMANIZR SENS",
+          "definition_ref": "effect:HUMANIZER:SENS"
+        },
+        {
+          "label": "HUMANIZR RATE",
+          "definition_ref": "effect:HUMANIZER:RATE"
+        },
+        {
+          "label": "HUMANIZR DEPTH",
+          "definition_ref": "effect:HUMANIZER:DEPTH"
+        },
+        {
+          "label": "HUMANIZR MANUAL",
+          "definition_ref": "effect:HUMANIZER:?242"
+        },
+        {
+          "label": "HUMANIZR LEVEL",
+          "definition_ref": "effect:HUMANIZER:LEVEL"
+        },
+        {
+          "label": "CHORUS TYPE",
+          "definition_ref": "effect:CHORUS:TYPE"
+        },
+        {
+          "label": "CHORUS RATE",
+          "definition_ref": "effect:CHORUS:RATE"
+        },
+        {
+          "label": "CHORUS DEPTH",
+          "definition_ref": "effect:CHORUS:DEPTH"
+        },
+        {
+          "label": "CHORUS EFFECT LEVEL",
+          "definition_ref": "effect:CHORUS:LEVEL"
+        },
+        {
+          "label": "CHORUS PRE-DELAY",
+          "definition_ref": "effect:CHORUS:PRE-DELAY"
+        },
+        {
+          "label": "CHORUS WAVEFORM",
+          "definition_ref": "effect:CHORUS:WAVEFORM"
+        },
+        {
+          "label": "CHORUS LOW CUT",
+          "definition_ref": "effect:CHORUS:LOW CUT"
+        },
+        {
+          "label": "CHORUS HIGH CUT",
+          "definition_ref": "effect:CHORUS:HIGH CUT"
+        },
+        {
+          "label": "CHORUS DIRECT",
+          "definition_ref": "effect:CHORUS:DIRECT"
+        },
+        {
+          "label": "FLANGER RATE",
+          "definition_ref": "effect:FLANGER:RATE"
+        },
+        {
+          "label": "FLANGER DEPTH",
+          "definition_ref": "effect:FLANGER:DEPTH"
+        },
+        {
+          "label": "FLANGER RESO",
+          "definition_ref": "effect:FLANGER:RESO"
+        },
+        {
+          "label": "FLANGER MANUAL",
+          "definition_ref": "effect:FLANGER:MANUAL"
+        },
+        {
+          "label": "FLANGER LOW CUT",
+          "definition_ref": "effect:FLANGER:LOW CUT"
+        },
+        {
+          "label": "FLANGER STEP RATE",
+          "definition_ref": "effect:FLANGER:STEP RATE"
+        },
+        {
+          "label": "FLANGER LEVEL",
+          "definition_ref": "effect:FLANGER:LEVEL"
+        },
+        {
+          "label": "FLANGER DIRECT MIX",
+          "definition_ref": "effect:FLANGER:DIRECT"
+        },
+        {
+          "label": "B.FLANGER RATE",
+          "definition_ref": "effect:BASS FLANGER:RATE"
+        },
+        {
+          "label": "B.FLANGER DEPTH",
+          "definition_ref": "effect:BASS FLANGER:DEPTH"
+        },
+        {
+          "label": "B.FLANGER RESO",
+          "definition_ref": "effect:BASS FLANGER:RESO"
+        },
+        {
+          "label": "B.FLANGER MANUAL",
+          "definition_ref": "effect:BASS FLANGER:MANUAL"
+        },
+        {
+          "label": "B.FLANGER LOW CUT",
+          "definition_ref": "effect:BASS FLANGER:LOW CUT"
+        },
+        {
+          "label": "B.FLANGER STEP RATE",
+          "definition_ref": "effect:BASS FLANGER:STEP RATE"
+        },
+        {
+          "label": "B.FLANGER LEVEL",
+          "definition_ref": "effect:BASS FLANGER:LEVEL"
+        },
+        {
+          "label": "B.FLANGER DIRECT",
+          "definition_ref": "effect:BASS FLANGER:DIRECT"
+        },
+        {
+          "label": "PHASER STAGE",
+          "definition_ref": "effect:PHASER:STAGE"
+        },
+        {
+          "label": "PHASER RATE",
+          "definition_ref": "effect:PHASER:RATE"
+        },
+        {
+          "label": "PHASER DEPTH",
+          "definition_ref": "effect:PHASER:DEPTH"
+        },
+        {
+          "label": "PHASER RESO",
+          "definition_ref": "effect:PHASER:RESO"
+        },
+        {
+          "label": "PHASER MANUAL",
+          "definition_ref": "effect:PHASER:MANUAL"
+        },
+        {
+          "label": "PHASER STEP RATE",
+          "definition_ref": "effect:PHASER:STEP RATE"
+        },
+        {
+          "label": "PHASER LEVEL",
+          "definition_ref": "effect:PHASER:LEVEL"
+        },
+        {
+          "label": "PHASER DIRECT",
+          "definition_ref": "effect:PHASER:DIRECT"
+        },
+        {
+          "label": "B.PHASER STAGE",
+          "definition_ref": "effect:BASS PHASER:STAGE"
+        },
+        {
+          "label": "B.PHASER RATE",
+          "definition_ref": "effect:BASS PHASER:RATE"
+        },
+        {
+          "label": "B.PHASER DEPTH",
+          "definition_ref": "effect:BASS PHASER:DEPTH"
+        },
+        {
+          "label": "B.PHASER RESO",
+          "definition_ref": "effect:BASS PHASER:RESO"
+        },
+        {
+          "label": "B.PHASER MANUAL",
+          "definition_ref": "effect:BASS PHASER:MANUAL"
+        },
+        {
+          "label": "B.PHASER STEP RATE",
+          "definition_ref": "effect:BASS PHASER:STEP RATE"
+        },
+        {
+          "label": "B.PHASER LEVEL",
+          "definition_ref": "effect:BASS PHASER:LEVEL"
+        },
+        {
+          "label": "B.PHASER DIRECT",
+          "definition_ref": "effect:BASS PHASER:DIRECT"
+        },
+        {
+          "label": "SCRIPT PH RATE",
+          "definition_ref": "effect:SCRIPT PH:RATE"
+        },
+        {
+          "label": "SCRIPT PH DEPTH",
+          "definition_ref": "effect:SCRIPT PH:DEPTH"
+        },
+        {
+          "label": "SCRIPT PH LEVEL",
+          "definition_ref": "effect:SCRIPT PH:LEVEL"
+        },
+        {
+          "label": "SCRIPT PH DIRECT",
+          "definition_ref": "effect:SCRIPT PH:DIRECT"
+        },
+        {
+          "label": "CLASSIC VB MODE",
+          "definition_ref": "effect:CLASSIC-VIBE:MODE"
+        },
+        {
+          "label": "CLASSIC VB RATE",
+          "definition_ref": "effect:CLASSIC-VIBE:RATE"
+        },
+        {
+          "label": "CLASSIC VB DEPTH",
+          "definition_ref": "effect:CLASSIC-VIBE:DEPTH"
+        },
+        {
+          "label": "CLASSIC VB LEVEL",
+          "definition_ref": "effect:CLASSIC-VIBE:LEVEL"
+        },
+        {
+          "label": "ROTARY SPEED SELECT",
+          "definition_ref": "effect:ROTARY:SPEED SELECT"
+        },
+        {
+          "label": "ROTARY SLOW RATE",
+          "definition_ref": "effect:ROTARY:SLOW RATE"
+        },
+        {
+          "label": "ROTARY FAST RATE",
+          "definition_ref": "effect:ROTARY:FAST RATE"
+        },
+        {
+          "label": "ROTARY LEVEL",
+          "definition_ref": "effect:ROTARY:LEVEL"
+        },
+        {
+          "label": "ROTARY RISE TIME",
+          "definition_ref": "effect:ROTARY:RISE TIME"
+        },
+        {
+          "label": "ROTARY FALL TIME",
+          "definition_ref": "effect:ROTARY:FALL TIME"
+        },
+        {
+          "label": "ROTARY MIC DISTANCE",
+          "definition_ref": "effect:ROTARY:MIC DISTANCE"
+        },
+        {
+          "label": "ROTARY BALANCE",
+          "definition_ref": "effect:ROTARY:BALANCE"
+        },
+        {
+          "label": "ROTARY DRIVE",
+          "definition_ref": "effect:ROTARY:DRIVE"
+        },
+        {
+          "label": "ROTARY DIRECT",
+          "definition_ref": "effect:ROTARY:DIRECT"
+        },
+        {
+          "label": "VIBRATO RATE",
+          "definition_ref": "effect:VIBRATO:RATE"
+        },
+        {
+          "label": "VIBRATO DEPTH",
+          "definition_ref": "effect:VIBRATO:DEPTH"
+        },
+        {
+          "label": "VIBRATO RISE TIME",
+          "definition_ref": "effect:VIBRATO:RISE TIME"
+        },
+        {
+          "label": "VIBRATO TRIGGER",
+          "definition_ref": "effect:VIBRATO:TRIGGER"
+        },
+        {
+          "label": "VIBRATO LEVEL",
+          "definition_ref": "effect:VIBRATO:LEVEL"
+        },
+        {
+          "label": "TREMOLO RATE",
+          "definition_ref": "effect:TREMOLO:RATE"
+        },
+        {
+          "label": "TREMOLO DEPTH",
+          "definition_ref": "effect:TREMOLO:DEPTH"
+        },
+        {
+          "label": "TREMOLO WAVEFORM",
+          "definition_ref": "effect:TREMOLO:WAVEFORM"
+        },
+        {
+          "label": "TREMOLO LEVEL",
+          "definition_ref": "effect:TREMOLO:LEVEL"
+        },
+        {
+          "label": "TREMOLO TRIGGER",
+          "definition_ref": "effect:TREMOLO:TRIGGER"
+        },
+        {
+          "label": "TREMOLO RISE TIME",
+          "definition_ref": "effect:TREMOLO:RISE TIME"
+        },
+        {
+          "label": "TREMOLO DIRECT",
+          "definition_ref": "effect:TREMOLO:DIRECT"
+        },
+        {
+          "label": "PAN RATE",
+          "definition_ref": "effect:PAN:RATE"
+        },
+        {
+          "label": "PAN DEPTH",
+          "definition_ref": "effect:PAN:DEPTH"
+        },
+        {
+          "label": "PAN WAVEFORM",
+          "definition_ref": "effect:PAN:WAVEFORM"
+        },
+        {
+          "label": "PAN LEVEL",
+          "definition_ref": "effect:PAN:LEVEL"
+        },
+        {
+          "label": "PAN DIRECT",
+          "definition_ref": "effect:PAN:DIRECT"
+        },
+        {
+          "label": "RING MOD INTELLIGENT",
+          "definition_ref": "effect:RING MOD:INTELLIGENT"
+        },
+        {
+          "label": "RING MOD FREQ",
+          "definition_ref": "effect:RING MOD:FREQ"
+        },
+        {
+          "label": "RING MOD MOD RATE",
+          "definition_ref": "effect:RING MOD:MOD RATE"
+        },
+        {
+          "label": "RING MOD MOD DEPTH",
+          "definition_ref": "effect:RING MOD:MOD DEPTH"
+        },
+        {
+          "label": "RING MOD LEVEL",
+          "definition_ref": "effect:RING MOD:LEVEL"
+        },
+        {
+          "label": "RING MOD DIRECT",
+          "definition_ref": "effect:RING MOD:DIRECT"
+        },
+        {
+          "label": "SLICER PATTERN",
+          "definition_ref": "effect:SLICER:PATTERN"
+        },
+        {
+          "label": "SLICER RATE",
+          "definition_ref": "effect:SLICER:RATE"
+        },
+        {
+          "label": "SLICER TRIGGER",
+          "definition_ref": "effect:SLICER:TRIGGER"
+        },
+        {
+          "label": "SLICER LEVEL",
+          "definition_ref": "effect:SLICER:LEVEL"
+        },
+        {
+          "label": "SLICER ATTACK",
+          "definition_ref": "effect:SLICER:ATTACK"
+        },
+        {
+          "label": "SLICER DUTY",
+          "definition_ref": "effect:SLICER:DUTY"
+        },
+        {
+          "label": "SLICER DIRECT",
+          "definition_ref": "effect:SLICER:DIRECT"
+        },
+        {
+          "label": "DELAY TYPE",
+          "definition_ref": "effect:DELAY:TYPE"
+        },
+        {
+          "label": "DLY STD TIME",
+          "definition_ref": "effect:DELAY:TIME"
+        },
+        {
+          "label": "DLY STD FEEDBACK",
+          "definition_ref": "effect:DELAY:FEEDBACK"
+        },
+        {
+          "label": "DLY STD EFFECT LEVEL",
+          "definition_ref": "effect:DELAY:LEVEL"
+        },
+        {
+          "label": "DLY STD DIRECT",
+          "definition_ref": "effect:DELAY:DIRECT"
+        },
+        {
+          "label": "DLY STD HIGH CUT",
+          "definition_ref": "effect:DELAY:HIGH CUT"
+        },
+        {
+          "label": "DLY STD MOD RATE",
+          "definition_ref": "effect:DELAY:MOD RATE"
+        },
+        {
+          "label": "DLY STD MOD DEPTH",
+          "definition_ref": "effect:DELAY:MOD DEPTH"
+        },
+        {
+          "label": "DLY PAN TAP TIME",
+          "definition_ref": "effect:DELAY:TAP TIME"
+        },
+        {
+          "label": "DLY REVERSE AUTO TRIGGER",
+          "definition_ref": "effect:DELAY:REVERSE TRIGGER"
+        },
+        {
+          "label": "DLY ANALOG TIME",
+          "definition_ref": "effect:DELAY:ANALOG TIME"
+        },
+        {
+          "label": "DLY SPACE EC HEAD",
+          "definition_ref": "effect:DELAY:HEAD"
+        },
+        {
+          "label": "DLY SPACE EC WOW&FLUTTER",
+          "definition_ref": "effect:DELAY:WOW&FLUT"
+        },
+        {
+          "label": "DLY BIN ECHO HEAD",
+          "definition_ref": "effect:DELAY:BIN HEAD"
+        },
+        {
+          "label": "DLY BIN ECHO SELECTOR",
+          "definition_ref": "effect:DELAY:SELECTOR"
+        },
+        {
+          "label": "DLY GIGA TONE",
+          "definition_ref": "effect:DELAY:TONE"
+        },
+        {
+          "label": "DLY VINTAGE FILTER",
+          "definition_ref": "effect:DELAY:FILTER"
+        },
+        {
+          "label": "DLY VINTAGE RANGE",
+          "definition_ref": "effect:DELAY:RANGE"
+        },
+        {
+          "label": "DLY VINTAGE DELAY PHASE",
+          "definition_ref": "effect:DELAY:DELAY PHASE"
+        },
+        {
+          "label": "DLY VINTAGE FEEDBACK PHASE",
+          "definition_ref": "effect:DELAY:FB PHASE"
+        },
+        {
+          "label": "DLY SLOW ATK TARGET",
+          "definition_ref": "effect:DELAY:TARGET"
+        },
+        {
+          "label": "DLY SLOW ATK SENS",
+          "definition_ref": "effect:DELAY:SENS"
+        },
+        {
+          "label": "DLY SLOW ATK RISE TIME",
+          "definition_ref": "effect:DELAY:RISE TIME"
+        },
+        {
+          "label": "DLY SLOW ATK CURVE",
+          "definition_ref": "effect:DELAY:CURVE"
+        },
+        {
+          "label": "DLY SHIMMER PITCH",
+          "definition_ref": "effect:DELAY:PITCH"
+        },
+        {
+          "label": "DLY SHIMMER PITCH BALANCE",
+          "definition_ref": "effect:DELAY:BALANCE"
+        },
+        {
+          "label": "DLY SHIMMER PITCH FEEDBACK",
+          "definition_ref": "effect:DELAY:PITCH FB"
+        },
+        {
+          "label": "DLY TWIST MODE",
+          "definition_ref": "effect:DELAY:TWIST MODE"
+        },
+        {
+          "label": "DLY TWIST TRIGGER",
+          "definition_ref": "effect:DELAY:TRIGGER"
+        },
+        {
+          "label": "DLY TWIST RISE TIME",
+          "definition_ref": "effect:DELAY:TWIST RISE TIME"
+        },
+        {
+          "label": "DLY TWIST FALL TIME",
+          "definition_ref": "effect:DELAY:FALL TIME"
+        },
+        {
+          "label": "DLY TWIST FADE TIME",
+          "definition_ref": "effect:DELAY:FADE TIME"
+        },
+        {
+          "label": "DLY TWIST LEVEL",
+          "definition_ref": "effect:DELAY:TWIST LEVEL"
+        },
+        {
+          "label": "DLY GLITCH TIME",
+          "definition_ref": "effect:DELAY:GLITCH TIME"
+        },
+        {
+          "label": "DLY GLITCH GLITCH",
+          "definition_ref": "effect:DELAY:GLITCH"
+        },
+        {
+          "label": "DLY GLITCH BALANCE",
+          "definition_ref": "effect:DELAY:GLITCH BALANCE"
+        },
+        {
+          "label": "REVERB TYPE",
+          "definition_ref": "effect:REVERB:TYPE"
+        },
+        {
+          "label": "REVERB TIME",
+          "definition_ref": "effect:REVERB:TIME"
+        },
+        {
+          "label": "REVERB TONE",
+          "definition_ref": "effect:REVERB:TONE"
+        },
+        {
+          "label": "REVERB DENSITY",
+          "definition_ref": "effect:REVERB:DENSITY"
+        },
+        {
+          "label": "REVERB EFFECT LEVEL",
+          "definition_ref": "effect:REVERB:LEVEL"
+        },
+        {
+          "label": "REVERB PRE-DELAY",
+          "definition_ref": "effect:REVERB:PRE-DELAY"
+        },
+        {
+          "label": "REVERB LOW CUT",
+          "definition_ref": "effect:REVERB:LOW CUT"
+        },
+        {
+          "label": "REVERB HIGH CUT",
+          "definition_ref": "effect:REVERB:HIGH CUT"
+        },
+        {
+          "label": "REVERB LOW DAMP",
+          "definition_ref": "effect:REVERB:LOW DAMP"
+        },
+        {
+          "label": "REVERB HIGH DAMP",
+          "definition_ref": "effect:REVERB:HIGH DAMP"
+        },
+        {
+          "label": "REVERB DIRECT",
+          "definition_ref": "effect:REVERB:DIRECT"
+        },
+        {
+          "label": "REV SIMMER PITCH1",
+          "definition_ref": "effect:REVERB:PITCH 1"
+        },
+        {
+          "label": "REV SIMMER LEVEL1",
+          "definition_ref": "effect:REVERB:PITCH LVL 1"
+        },
+        {
+          "label": "REV SIMMER PITCH2",
+          "definition_ref": "effect:REVERB:PITCH 2"
+        },
+        {
+          "label": "REV SIMMER LEVEL2",
+          "definition_ref": "effect:REVERB:PITCH LVL 2"
+        }
+      ],
+      "after_fx": [
+        {
+          "label": "SEND/RETURN ON/OFF",
+          "definition_ref": "memory:S/R SW"
+        },
+        {
+          "label": "SEND/RETURN MODE",
+          "definition_ref": "memory:S/R MODE"
+        },
+        {
+          "label": "SEND/RETURN SEND LEVEL",
+          "definition_ref": "memory:S/R SEND LEVEL"
+        },
+        {
+          "label": "SEND/RETURN RETURN LEVEL",
+          "definition_ref": "memory:S/R RETURN LEVEL"
+        },
+        {
+          "label": "SEND/RETURN ADJUST",
+          "definition_ref": "memory:S/R ADJUST"
+        },
+        {
+          "label": "SEND/RETURN INVERT",
+          "definition_ref": "memory:S/R INVERT"
+        },
+        {
+          "label": "MIXER A LEVEL",
+          "definition_ref": "memory:MIXER A LEVEL"
+        },
+        {
+          "label": "MIXER B LEVEL",
+          "definition_ref": "memory:MIXER B LEVEL"
+        },
+        {
+          "label": "MIXER A/B BALANCE",
+          "definition_ref": "memory:MIXER A/B BALANCE"
+        },
+        {
+          "label": "MIXER SPREAD",
+          "definition_ref": "memory:MIXER SPREAD"
+        },
+        {
+          "label": "NS1 ON/OFF",
+          "definition_ref": "memory:NS1 SW"
+        },
+        {
+          "label": "NS1 THRESHOLD",
+          "definition_ref": "memory:NS1 THRESHOLD"
+        },
+        {
+          "label": "NS1 RELEASE",
+          "definition_ref": "memory:NS1 RELEASE"
+        },
+        {
+          "label": "NS1 DETECT",
+          "definition_ref": "memory:NS1 DETECT"
+        },
+        {
+          "label": "NS2 ON/OFF",
+          "definition_ref": "memory:NS2 SW"
+        },
+        {
+          "label": "NS2 THRESHOLD",
+          "definition_ref": "memory:NS2 THRESHOLD"
+        },
+        {
+          "label": "NS2 RELEASE",
+          "definition_ref": "memory:NS2 RELEASE"
+        },
+        {
+          "label": "NS2 DETECT",
+          "definition_ref": "memory:NS2 DETECT"
+        },
+        {
+          "label": "FV PDL POSITION",
+          "definition_ref": "memory:FV POSITION"
+        },
+        {
+          "label": "FV VOLUME MIN",
+          "definition_ref": "memory:FV MIN"
+        },
+        {
+          "label": "FV VOLUME MAX",
+          "definition_ref": "memory:FV MAX"
+        },
+        {
+          "label": "FV VOLUME CURVE",
+          "definition_ref": "memory:FV CURVE"
+        },
+        {
+          "label": "MASTER MEM LEVEL",
+          "definition_ref": "memory:MASTER MEM LEVEL"
+        },
+        {
+          "label": "MASTER BPM",
+          "definition_ref": "memory:MASTER BPM"
+        },
+        {
+          "label": "MASTER KEY",
+          "definition_ref": "memory:MASTER KEY"
+        },
+        {
+          "label": "MASTER OUT LEVEL",
+          "definition_ref": "system:OUT LEVEL"
+        },
+        {
+          "label": "MASTER SEAM LEVEL",
+          "definition_ref": "memory:MASTER SEAM LEVEL"
+        },
+        {
+          "label": "MASTER ALL BYPASS",
+          "definition_ref": "memory:MASTER ALL BYPASS"
+        }
+      ]
+    },
+    "preset_records": {
+      "_doc": "MODE, TARGET, MIN and MAX as stored or loaded with each PRESET index while ASSIGN MODE = PRESET (F-0044). Only the indices listed were seen.",
+      "source_status": "unknown",
+      "interpretation_status": "observed",
+      "records": [
+        {
+          "preset": 0,
+          "mode": 0,
+          "target": 1379,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 5,
+          "mode": 0,
+          "target": 4,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 6,
+          "mode": 0,
+          "target": 341,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 7,
+          "mode": 0,
+          "target": 678,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 8,
+          "mode": 0,
+          "target": 1015,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 10,
+          "mode": 1,
+          "target": 57,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 11,
+          "mode": 1,
+          "target": 394,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "preset": 17,
+          "mode": 1,
+          "target": 1370,
+          "min": 0,
+          "max": 100
+        }
+      ]
     }
   }
 }

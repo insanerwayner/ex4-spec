@@ -7,7 +7,7 @@
   },
   "write_policy": {
     "routing_writes": "blocked",
-    "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied"
+    "reason": "Routing and topology interpretations remain bounded by existing evidence; no write authority is implied. Complete copies of another stored memory's routing bytes were written and showed the same structure (F-0041); composed or partial routing is untested"
   },
   "layout_code": {
     "offsets": [

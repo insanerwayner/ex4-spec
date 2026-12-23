@@ -6,7 +6,7 @@
     "source_status": "upstream-derived"
   },
   "memory_midi": {
-    "_doc": "MEMORY MIDI 1-4 at 02 10 00, 13 bytes per set (set n at +13·(n-1), assumed for 2-4)",
+    "_doc": "MEMORY MIDI 1-4 at 02 10 00, 13 bytes per set (set n at +13·(n-1), observed for all four, F-0042)",
     "fields": {
       "CH": {
         "offset": 0,
