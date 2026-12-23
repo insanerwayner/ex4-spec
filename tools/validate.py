@@ -252,6 +252,11 @@ def validate_evidence(modules: dict[str, Any], errors: list[str]) -> None:
             fail(errors, f"evidence overlay: invalid conditional context for {entry.get('field')}")
         if entry.get("front_panel_observation") == "observed" and entry.get("host_temporary_write") == "not_tested":
             continue
+    for item in normalized_definitions(modules):
+        window = item["encoding"]["raw_range"]
+        for raw in item["encoding"]["special_values"] or {}:
+            if window is not None and window[0] <= int(raw) <= window[1]:
+                fail(errors, f"{item['id']}: special value {raw} lies inside the declared raw range")
     if len(normalized_definitions(modules)) != len(definition_rows(modules)):
         fail(errors, "normalized definitions: source/template join lost definitions")
 

@@ -14,6 +14,8 @@
     "length": "RQ1 lengths use the same four-digit base-128 representation"
   },
   "regions": [
+    {"name": "current memory", "base": "00 00 00 00", "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write is untested", "status": "observed"},
+    {"name": "program map", "base": "20 00 00 00", "description": "receive program map: 128 nibble pairs here for bank 1 and 128 at 20 00 10 00 for bank 2, each the memory number that program recalls (F-0037); a write is untested", "status": "observed"},
     {"name": "TEMP", "base": "30 00 00 00", "description": "current temporary sound; may contain unsaved changes", "status": "documented"},
     {"name": "stored memories", "base": "30 04 00 00", "description": "sparse stored preset slots using the recorded stride", "status": "documented"},
     {"name": "SYSTEM", "base": "10 00 00 00", "description": "system settings; some meanings and write behavior remain unknown", "status": "observed"},

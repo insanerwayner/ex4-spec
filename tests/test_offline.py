@@ -55,6 +55,18 @@ class OfflineSpecTests(unittest.TestCase):
         rate = next(row for row in normalized if row["id"] == "effect:TREMOLO:RATE")
         self.assertEqual(rate["evidence_refs"][0]["finding"], "F-0020")
 
+    def test_special_values_carry_off_and_note_labels_outside_the_range(self):
+        by_id = {item["id"]: item["encoding"] for item in json.loads((ROOT / "canonical" / "ex4-spec.json").read_text(encoding="utf-8"))["definitions"]}
+        self.assertEqual(by_id["memory-midi:PC#"]["special_values"], {"0": "OFF"})
+        chorus = by_id["effect:CHORUS:RATE"]["special_values"]
+        self.assertEqual((len(chorus), chorus["101"], chorus["118"]), (18, "2/1", "1/32"))
+        delay = by_id["effect:DELAY:TIME"]["special_values"]  # listed short to long
+        self.assertEqual((delay["2001"], delay["2012"], delay["2018"]), ("1/32", "1/4D", "2/1"))
+        step = by_id["effect:PHASER:STEP RATE"]
+        self.assertEqual((step["raw_range"], step["special_values"]["0"], step["special_values"]["102"]), ([1, 101], "OFF", "2/1"))
+        self.assertIsNone(by_id["effect:REVERB:LEVEL"]["special_values"])
+        self.assertEqual((by_id["system:OUT LEVEL"]["nibbles"], by_id["system:OUT LEVEL"]["raw_range"]), (2, [1, 200]))
+
     def test_repeated_system_assignment_address_is_structured(self):
         field = self.modules["system"]["area"]["fields"]["SYSTEM-ASSIGN 1-8"]
         self.assertEqual(field["offset"], {

@@ -173,9 +173,26 @@ def definition_reference_set(modules: dict[str, Any]) -> set[str]:
     return refs
 
 
+def special_values(ui: dict[str, Any], tables: dict[str, Any]) -> dict[str, str] | None:
+    """Return raw values that carry a label of their own outside the numeric range (OFF, note lengths).
+
+    Derived from the structured ``ui.off`` and ``ui.notes`` source fields, never from encoding prose.
+    """
+    result: dict[str, str] = {}
+    if isinstance(ui.get("off"), int):
+        result[str(ui["off"])] = "OFF"
+    notes = ui.get("notes")
+    if isinstance(notes, dict):
+        labels = tables[notes["table"]]["values"]
+        for index, label in enumerate(reversed(labels) if notes.get("reverse") else labels):
+            result[str(notes["from"] + index)] = label
+    return result or None
+
+
 def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
     """Return stable field-level records for clients and coverage, with evidence joined by reference."""
     joined = evidence_index()
+    tables = modules.get("enumerations", {}).get("tables", {})
     result = []
     for row in definition_rows(modules):
         source_id = f"{row['domain']}:{row['family']}:{row['field']}" if row["family"] else f"{row['domain']}:{row['field']}"
@@ -204,6 +221,7 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
             "display_range": list(display_range) if display_range != (None, None) else None,
             "raw_range": raw_range,
             "enumeration": row.get("values"),
+            "special_values": special_values(ui, tables),
         }
         interpretation_status = row.get("interpretation_status", "source_only")
         module_kind = {"memory": "memory", "memory-midi": "memory-midi", "assignment": "assignments", "effect": "effects", "system": "system"}.get(row["domain"], row["domain"])

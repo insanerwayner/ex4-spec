@@ -17,7 +17,7 @@ This repository is the authority for how the EX-4 speaks. A client that talks to
 | --- | --- |
 | What does a frame look like, and how is it checked? | `protocol` in the export; [protocol.md](protocol.md), [sysex.md](sysex.md) |
 | How do I address a byte or a repeated record? | [addressing.md](addressing.md), [memory-layout.md](memory-layout.md), `definitions[].address` |
-| What does a field mean and how is it encoded? | `definitions[]`, `enumerations`, `encodings` |
+| What does a field mean and how is it encoded? | `definitions[]` (check `encoding.special_values` before calling a raw value outside `raw_range` invalid), `enumerations`, `encodings` |
 | Is that verified, and how far? | `findings`, `evidence`, [methodology.md](methodology.md) |
 | What does the pedal do over time on the wire? | [timing.md](timing.md), `protocol.transport`, unknown `U-PROTO-001` |
 | Does the answer depend on firmware? | [firmware.md](firmware.md); most findings record it as unrecorded |

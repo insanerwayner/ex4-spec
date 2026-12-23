@@ -2,6 +2,9 @@
 
 ## 2026-12-22
 
+- Added F-0037 from the workbench: a Program Change on the receive channel recalls the memory its program map entry names, Bank Select MSB 1 LSB 0 reaches the presets, region `20` is that map, and `00 00 00 00` reads the loaded memory's number. New regions `current memory` and `program map`, unknown U-MIDI-002. Nothing was written. Export revision `2026-12-22.3`.
+- The export now carries `encoding.special_values` on every definition: raw values with a label of their own outside `raw_range`, such as `0` = OFF and the note lengths above a rate or time range, or null. It is derived from the `ui.off` and `ui.notes` source fields, which only prose and the display hints carried before. Clients that classify values by `raw_range` alone reported these as out of range. The note labels rest on the same source table as before and gain no evidence.
+- `system:OUT LEVEL` is a two-nibble unit with its source range 1-200 structured (F-0036, workbench submission `2026-12-22-out-level-width`, accepted). It had no nibble count, so clients could not plan a read. Interpretation stays `source_only`: not compared with the panel. Export revision `2026-12-22.2`.
 - Added a transport submission contract (`schema/transport-intake.schema.json`, `examples/transport-submission.json`) for facts about the host-to-pedal connection, which name no definition and had to arrive as prose. `tools/intake.py check` and `tools/validate.py` handle it. The field submission schema is unchanged, so clients that vendor it have nothing to update.
 - Added F-0035 from AEX4's first transport submission: a reply requested soon after another is held back, longer after a larger previous reply. One pedal, one host, reads only. Updated `protocol.transport.timing_observed`, `U-PROTO-001` and `docs/timing.md`. No definition changed. Export revision `2026-12-22.1`.
 

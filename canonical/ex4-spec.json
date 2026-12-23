@@ -148,6 +148,18 @@
     },
     "regions": [
       {
+        "base": "00 00 00 00",
+        "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write is untested",
+        "name": "current memory",
+        "status": "observed"
+      },
+      {
+        "base": "20 00 00 00",
+        "description": "receive program map: 128 nibble pairs here for bank 1 and 128 at 20 00 10 00 for bank 2, each the memory number that program recalls (F-0037); a write is untested",
+        "name": "program map",
+        "status": "observed"
+      },
+      {
         "base": "30 00 00 00",
         "description": "current temporary sound; may contain unsaved changes",
         "name": "TEMP",
@@ -469,6 +481,7 @@
         "name": "unknown",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 3
       },
       "evidence_refs": [],
@@ -507,6 +520,7 @@
         "name": "u8: PRESET 0, MANUAL 1",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -548,6 +562,7 @@
         "name": "nib4",
         "nibbles": 4,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -583,6 +598,7 @@
         "name": "nib4",
         "nibbles": 4,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -621,6 +637,7 @@
         "name": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -662,6 +679,7 @@
         "name": "u8",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -730,6 +748,7 @@
         "name": "u8, index in the preset list of the parameter guide (ALL BYPASS 0 … FX4 PEDALBEND 25)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -842,6 +861,7 @@
         "name": "u8, index: PDL1 0 … WAVE PEDAL 6, then CC#1-31, CC#64-95 (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -883,6 +903,7 @@
         "name": "u8 0/1",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -918,6 +939,7 @@
         "name": "nib4 = position in the TARGET list of the parameter guide (FUNCTION 0-3, FX1 ON/OFF 4, FX1 FX TYPE 5, …; 337 per FX; MASTER / ALL BYPASS 1379, the last of 1380 entries)",
         "nibbles": 4,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 4
       },
       "evidence_refs": [
@@ -968,6 +990,7 @@
         "name": "u8: SAW 0, TRI 1, SINE 2",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1009,6 +1032,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1050,6 +1093,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1091,6 +1135,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1132,6 +1177,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1173,6 +1219,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1214,6 +1261,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1255,6 +1303,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1294,6 +1343,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1335,6 +1385,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1376,6 +1427,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1417,6 +1469,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1458,6 +1511,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1499,6 +1553,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1540,6 +1595,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1579,6 +1635,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1620,6 +1677,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1661,6 +1719,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1702,6 +1761,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1743,6 +1822,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1781,6 +1861,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1822,6 +1903,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1863,6 +1945,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1904,6 +1987,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1945,6 +2029,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -1986,6 +2071,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2027,6 +2113,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2068,6 +2155,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2109,6 +2197,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2144,6 +2233,7 @@
         "name": "u8, index in value_tables.FLAT_FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2185,6 +2275,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2226,6 +2317,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2267,6 +2378,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2308,6 +2420,27 @@
           1.0,
           101.0
         ],
+        "special_values": {
+          "0": "OFF",
+          "102": "2/1",
+          "103": "1/1D",
+          "104": "1/1",
+          "105": "1/2D",
+          "106": "1/1T",
+          "107": "1/2",
+          "108": "1/4D",
+          "109": "1/2T",
+          "110": "1/4",
+          "111": "1/8D",
+          "112": "1/4T",
+          "113": "1/8",
+          "114": "1/16D",
+          "115": "1/8T",
+          "116": "1/16",
+          "117": "1/32D",
+          "118": "1/16T",
+          "119": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2349,6 +2482,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2390,6 +2524,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2431,6 +2566,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2472,6 +2608,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2513,6 +2650,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2554,6 +2692,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2595,6 +2734,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2636,6 +2776,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2677,6 +2837,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2716,6 +2877,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2757,6 +2919,27 @@
           1.0,
           101.0
         ],
+        "special_values": {
+          "0": "OFF",
+          "102": "2/1",
+          "103": "1/1D",
+          "104": "1/1",
+          "105": "1/2D",
+          "106": "1/1T",
+          "107": "1/2",
+          "108": "1/4D",
+          "109": "1/2T",
+          "110": "1/4",
+          "111": "1/8D",
+          "112": "1/4T",
+          "113": "1/8",
+          "114": "1/16D",
+          "115": "1/8T",
+          "116": "1/16",
+          "117": "1/32D",
+          "118": "1/16T",
+          "119": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2798,6 +2981,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2839,6 +3023,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2880,6 +3065,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2921,6 +3107,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -2962,6 +3149,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3003,6 +3191,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3044,6 +3233,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3085,6 +3275,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3126,6 +3317,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3167,6 +3359,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3205,6 +3398,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3246,6 +3440,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3287,6 +3482,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3325,6 +3521,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3366,6 +3563,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3407,6 +3605,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3445,6 +3644,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3486,6 +3686,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3527,6 +3728,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3568,6 +3770,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3609,6 +3812,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3650,6 +3854,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3685,6 +3890,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5_FLAT",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3726,6 +3932,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3761,6 +3968,7 @@
         "name": "u8, index in value_tables.FLAT_FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3802,6 +4010,7 @@
           0.0,
           80.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3843,6 +4052,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -3888,6 +4117,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3926,6 +4156,7 @@
         "name": "u8, index in values",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -3967,6 +4198,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4008,6 +4240,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4046,6 +4279,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4087,6 +4321,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4128,6 +4382,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4169,6 +4424,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4210,6 +4466,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4245,6 +4502,7 @@
         "name": "u8, index in value_tables.RATIO",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4286,6 +4544,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4331,6 +4590,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4372,6 +4632,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4414,6 +4675,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4455,6 +4717,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4496,6 +4759,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4537,6 +4801,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4578,6 +4843,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4619,6 +4885,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4660,6 +4927,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4701,6 +4969,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4746,6 +5015,26 @@
           1.0,
           1200.0
         ],
+        "special_values": {
+          "1201": "1/32",
+          "1202": "1/16T",
+          "1203": "1/32D",
+          "1204": "1/16",
+          "1205": "1/8T",
+          "1206": "1/16D",
+          "1207": "1/8",
+          "1208": "1/4T",
+          "1209": "1/8D",
+          "1210": "1/4",
+          "1211": "1/2T",
+          "1212": "1/4D",
+          "1213": "1/2",
+          "1214": "1/1T",
+          "1215": "1/2D",
+          "1216": "1/1",
+          "1217": "1/1D",
+          "1218": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -4791,6 +5080,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4843,6 +5133,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4888,6 +5179,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4930,6 +5222,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -4984,6 +5277,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5035,6 +5329,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5086,6 +5381,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5128,6 +5424,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5182,6 +5479,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5224,6 +5522,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5269,6 +5568,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5314,6 +5614,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5359,6 +5660,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5404,6 +5706,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5451,6 +5754,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5_FLAT",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5506,6 +5810,7 @@
           1.0,
           120.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5552,6 +5857,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5598,6 +5904,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5643,6 +5950,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5688,6 +5996,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5730,6 +6039,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5775,6 +6085,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5820,6 +6131,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5863,6 +6175,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5908,6 +6221,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5953,6 +6267,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -5995,6 +6310,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6049,6 +6365,26 @@
           1.0,
           2000.0
         ],
+        "special_values": {
+          "2001": "1/32",
+          "2002": "1/16T",
+          "2003": "1/32D",
+          "2004": "1/16",
+          "2005": "1/8T",
+          "2006": "1/16D",
+          "2007": "1/8",
+          "2008": "1/4T",
+          "2009": "1/8D",
+          "2010": "1/4",
+          "2011": "1/2T",
+          "2012": "1/4D",
+          "2013": "1/2",
+          "2014": "1/1T",
+          "2015": "1/2D",
+          "2016": "1/1",
+          "2017": "1/1D",
+          "2018": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -6094,6 +6430,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6141,6 +6478,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6186,6 +6524,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6228,6 +6567,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6273,6 +6613,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6322,6 +6663,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6368,6 +6710,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6409,6 +6752,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6444,6 +6788,7 @@
         "name": "u8, index in value_tables.ENH_HIGH_FREQ",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6485,6 +6830,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6526,6 +6872,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6561,6 +6908,7 @@
         "name": "u8, index in value_tables.ENH_LOW_FREQ",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6602,6 +6950,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6643,6 +6992,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6684,6 +7034,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6725,6 +7076,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6766,6 +7118,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6807,6 +7160,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6848,6 +7202,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6889,6 +7244,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6927,6 +7283,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -6968,6 +7325,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7009,6 +7367,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7050,6 +7409,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7091,6 +7451,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7132,6 +7493,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7173,6 +7535,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7214,6 +7577,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7255,6 +7619,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7296,6 +7661,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7331,6 +7697,7 @@
         "name": "u8, index in value_tables.FLAT_FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7372,6 +7739,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7413,6 +7781,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7454,6 +7842,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7495,6 +7884,27 @@
           1.0,
           101.0
         ],
+        "special_values": {
+          "0": "OFF",
+          "102": "2/1",
+          "103": "1/1D",
+          "104": "1/1",
+          "105": "1/2D",
+          "106": "1/1T",
+          "107": "1/2",
+          "108": "1/4D",
+          "109": "1/2T",
+          "110": "1/4",
+          "111": "1/8D",
+          "112": "1/4T",
+          "113": "1/8",
+          "114": "1/16D",
+          "115": "1/8T",
+          "116": "1/16",
+          "117": "1/32D",
+          "118": "1/16T",
+          "119": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7536,6 +7946,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7577,6 +7988,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7618,6 +8030,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7659,6 +8072,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7700,6 +8114,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7741,6 +8156,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7782,6 +8198,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7823,6 +8240,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7864,6 +8282,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7905,6 +8324,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7946,6 +8366,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -7987,6 +8408,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8028,6 +8450,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8069,6 +8492,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8110,6 +8534,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8151,6 +8576,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8192,6 +8618,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8233,6 +8660,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8271,6 +8699,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8312,6 +8741,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8347,6 +8777,7 @@
         "name": "u8, index in value_tables.HARMONY",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8388,6 +8819,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8429,6 +8861,26 @@
           0.0,
           300.0
         ],
+        "special_values": {
+          "301": "1/32",
+          "302": "1/16T",
+          "303": "1/32D",
+          "304": "1/16",
+          "305": "1/8T",
+          "306": "1/16D",
+          "307": "1/8",
+          "308": "1/4T",
+          "309": "1/8D",
+          "310": "1/4",
+          "311": "1/2T",
+          "312": "1/4D",
+          "313": "1/2",
+          "314": "1/1T",
+          "315": "1/2D",
+          "316": "1/1",
+          "317": "1/1D",
+          "318": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -8464,6 +8916,7 @@
         "name": "u8, index in value_tables.HARMONY",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8505,6 +8958,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8546,6 +9000,26 @@
           0.0,
           300.0
         ],
+        "special_values": {
+          "301": "1/32",
+          "302": "1/16T",
+          "303": "1/32D",
+          "304": "1/16",
+          "305": "1/8T",
+          "306": "1/16D",
+          "307": "1/8",
+          "308": "1/4T",
+          "309": "1/8D",
+          "310": "1/4",
+          "311": "1/2T",
+          "312": "1/4D",
+          "313": "1/2",
+          "314": "1/1T",
+          "315": "1/2D",
+          "316": "1/1",
+          "317": "1/1D",
+          "318": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -8587,6 +9061,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8626,6 +9101,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8667,6 +9143,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8708,6 +9185,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8749,6 +9227,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8784,6 +9263,7 @@
         "name": "unknown",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8825,6 +9305,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8866,6 +9347,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8904,6 +9386,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8945,6 +9428,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -8986,6 +9489,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9027,6 +9531,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9068,6 +9573,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9109,6 +9615,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9150,6 +9657,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9185,6 +9693,7 @@
         "name": "u8, index in value_tables.RATIO",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9226,6 +9735,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9267,6 +9777,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9306,6 +9817,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9347,6 +9859,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9388,6 +9901,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9429,6 +9943,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9470,6 +9985,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9511,6 +10027,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9552,6 +10069,7 @@
           1.0,
           120.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9593,6 +10111,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9634,6 +10153,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9678,6 +10198,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9719,6 +10240,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9790,6 +10312,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9831,6 +10354,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9872,6 +10396,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9913,6 +10438,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -9954,6 +10480,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -10001,6 +10547,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10036,6 +10583,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10077,6 +10625,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10112,6 +10661,7 @@
         "name": "u8, index in value_tables.EQ_Q",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10147,6 +10697,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5_FLAT",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10188,6 +10739,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10223,6 +10775,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10264,6 +10817,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10299,6 +10853,7 @@
         "name": "u8, index in value_tables.EQ_Q",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10340,6 +10895,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10375,6 +10931,7 @@
         "name": "u8, index in value_tables.FLAT_FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10416,6 +10973,7 @@
           0.0,
           40.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10457,6 +11015,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10498,6 +11057,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10539,6 +11099,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10580,6 +11141,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10621,6 +11183,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10662,6 +11225,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10703,6 +11267,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10744,6 +11309,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10785,6 +11351,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10826,6 +11393,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10867,6 +11454,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10906,6 +11494,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10947,6 +11536,27 @@
           1.0,
           101.0
         ],
+        "special_values": {
+          "0": "OFF",
+          "102": "2/1",
+          "103": "1/1D",
+          "104": "1/1",
+          "105": "1/2D",
+          "106": "1/1T",
+          "107": "1/2",
+          "108": "1/4D",
+          "109": "1/2T",
+          "110": "1/4",
+          "111": "1/8D",
+          "112": "1/4T",
+          "113": "1/8",
+          "114": "1/16D",
+          "115": "1/8T",
+          "116": "1/16",
+          "117": "1/32D",
+          "118": "1/16T",
+          "119": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -10988,6 +11598,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11029,6 +11640,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11070,6 +11682,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11110,6 +11723,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11151,6 +11765,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11192,6 +11807,26 @@
           0.0,
           300.0
         ],
+        "special_values": {
+          "301": "1/32",
+          "302": "1/16T",
+          "303": "1/32D",
+          "304": "1/16",
+          "305": "1/8T",
+          "306": "1/16D",
+          "307": "1/8",
+          "308": "1/4T",
+          "309": "1/8D",
+          "310": "1/4",
+          "311": "1/2T",
+          "312": "1/4D",
+          "313": "1/2",
+          "314": "1/1T",
+          "315": "1/2D",
+          "316": "1/1",
+          "317": "1/1D",
+          "318": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -11233,6 +11868,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11274,6 +11910,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11314,6 +11951,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11355,6 +11993,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11396,6 +12035,26 @@
           0.0,
           300.0
         ],
+        "special_values": {
+          "301": "1/32",
+          "302": "1/16T",
+          "303": "1/32D",
+          "304": "1/16",
+          "305": "1/8T",
+          "306": "1/16D",
+          "307": "1/8",
+          "308": "1/4T",
+          "309": "1/8D",
+          "310": "1/4",
+          "311": "1/2T",
+          "312": "1/4D",
+          "313": "1/2",
+          "314": "1/1T",
+          "315": "1/2D",
+          "316": "1/1",
+          "317": "1/1D",
+          "318": "2/1"
+        },
         "width_bytes": 4
       },
       "evidence_refs": [],
@@ -11437,6 +12096,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11476,6 +12136,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11517,6 +12178,7 @@
           0.0,
           9.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11558,6 +12220,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11593,6 +12256,7 @@
         "name": "u8, index in value_tables.FREQ_20_12k5_FLAT",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11634,6 +12298,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11675,6 +12340,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -11716,6 +12382,7 @@
         "name": "u8, index in value_tables.FLAT_FREQ_20_12k5",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11757,6 +12424,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11802,6 +12470,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11847,6 +12516,7 @@
           0.0,
           48.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11892,6 +12562,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11937,6 +12608,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -11978,6 +12650,7 @@
           0.0,
           200.0
         ],
+        "special_values": null,
         "width_bytes": 2
       },
       "evidence_refs": [],
@@ -12019,6 +12692,7 @@
           1.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12060,6 +12734,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12104,6 +12779,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12145,6 +12821,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12186,6 +12863,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12227,6 +12905,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12268,6 +12947,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12309,6 +12989,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12350,6 +13031,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12391,6 +13092,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12432,6 +13134,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12473,6 +13176,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12514,6 +13218,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12555,6 +13260,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12596,6 +13321,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12637,6 +13363,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12678,6 +13405,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12719,6 +13447,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12757,6 +13505,7 @@
         "name": "u8, index in values (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12798,6 +13547,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12841,6 +13591,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12882,6 +13633,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12923,6 +13675,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -12964,6 +13717,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13005,6 +13759,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13046,6 +13801,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13087,6 +13843,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13128,6 +13904,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13169,6 +13946,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13210,6 +13988,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13251,6 +14030,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13292,6 +14072,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13333,6 +14114,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13374,6 +14156,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13415,6 +14198,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13456,6 +14240,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13497,6 +14282,7 @@
           0.0,
           98.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13538,6 +14324,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13594,6 +14381,7 @@
         "name": "u8, index (P01 = 0)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13635,6 +14423,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13676,6 +14484,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13717,6 +14526,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13758,6 +14568,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13799,6 +14610,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13840,6 +14652,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13881,6 +14694,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13920,6 +14734,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -13961,6 +14776,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14002,6 +14818,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14040,6 +14857,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14081,6 +14899,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14122,6 +14941,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14163,6 +14983,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14204,6 +15025,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14245,6 +15067,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14286,6 +15109,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -14333,6 +15176,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14374,6 +15218,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14415,6 +15260,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14456,6 +15302,7 @@
           0.0,
           12.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14497,6 +15344,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14538,6 +15386,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14579,6 +15428,26 @@
           0.0,
           100.0
         ],
+        "special_values": {
+          "101": "2/1",
+          "102": "1/1D",
+          "103": "1/1",
+          "104": "1/2D",
+          "105": "1/1T",
+          "106": "1/2",
+          "107": "1/4D",
+          "108": "1/2T",
+          "109": "1/4",
+          "110": "1/8D",
+          "111": "1/4T",
+          "112": "1/8",
+          "113": "1/16D",
+          "114": "1/8T",
+          "115": "1/16",
+          "116": "1/32D",
+          "117": "1/16T",
+          "118": "1/32"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -14626,6 +15495,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14667,6 +15537,7 @@
           0.0,
           1.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14708,6 +15579,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14749,6 +15621,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14790,6 +15663,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14831,6 +15705,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14872,6 +15747,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14915,6 +15791,7 @@
         "name": "u8, index (order of the parameter guide)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14956,6 +15833,9 @@
           1.0,
           127.0
         ],
+        "special_values": {
+          "0": "OFF"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -14997,6 +15877,9 @@
           1.0,
           127.0
         ],
+        "special_values": {
+          "0": "OFF"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15038,6 +15921,7 @@
           0.0,
           127.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15079,6 +15963,9 @@
           1.0,
           128.0
         ],
+        "special_values": {
+          "0": "OFF"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15120,6 +16007,7 @@
           0.0,
           127.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15161,6 +16049,9 @@
           1.0,
           128.0
         ],
+        "special_values": {
+          "0": "OFF"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15214,6 +16105,7 @@
         "name": "u8, 0 = OFF, 1-16 = CH1-CH16",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15255,6 +16147,9 @@
           1.0,
           128.0
         ],
+        "special_values": {
+          "0": "OFF"
+        },
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15291,6 +16186,7 @@
         "name": "u8",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15327,6 +16223,7 @@
         "name": "16 bytes: observed successor list for the on-screen block arrangement; bytes 0C-0F point to themselves in the recorded corpus; branch markers are interpreted only within the recorded scope",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15374,6 +16271,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15416,6 +16314,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15464,6 +16363,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15517,6 +16417,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15565,6 +16466,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15601,6 +16503,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -15643,6 +16546,7 @@
           40.0,
           250.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15690,6 +16594,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15745,6 +16650,7 @@
         "name": "u8, chromatisch",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15793,6 +16699,7 @@
           1.0,
           200.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15841,6 +16748,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15883,6 +16791,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15931,6 +16840,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -15979,6 +16889,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16027,6 +16938,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16072,6 +16984,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16120,6 +17033,7 @@
           0.0,
           200.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16165,6 +17079,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16212,6 +17127,7 @@
         "name": "u8, index (same list as FV PLACE)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16260,6 +17176,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16302,6 +17219,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16350,6 +17268,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16395,6 +17314,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16442,6 +17362,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16490,6 +17411,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16532,6 +17454,7 @@
         "name": "u8",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16574,6 +17497,7 @@
           0.0,
           100.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16619,6 +17543,7 @@
         "name": "u8, second byte of the observed three-byte layout code; 0 or 1 in the recorded layouts",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16764,6 +17689,7 @@
         "name": "u8, 0 = OFF, 1-101 = 0-100",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16800,6 +17726,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16839,6 +17766,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -16881,6 +17809,7 @@
           0.0,
           200.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16929,6 +17858,7 @@
           0.0,
           200.0
         ],
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -16971,6 +17901,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17010,6 +17941,7 @@
         "name": "u8, first byte of the observed three-byte layout code; 0 or 1 in the recorded layouts",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17046,6 +17978,7 @@
         "name": "ascii, rechts aangevuld met spaties",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 16
       },
       "evidence_refs": [
@@ -17088,6 +18021,7 @@
         "name": "u8, GREEN = 3",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17124,6 +18058,7 @@
         "name": "u8 0/1",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17160,6 +18095,7 @@
         "name": "u8 0/1",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17196,6 +18132,7 @@
         "name": "u8: 0 = OFF?, 1-3 = SET1-SET3",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17236,6 +18173,7 @@
         "name": "8 bytes: LOW GAIN (+20 dB), HIGH GAIN (+20), MID FREQ (FREQ_20_12k5), MID Q (EQ_Q), MID GAIN (+20), LOW CUT (FLAT_FREQ_20_12k5), HIGH CUT (FREQ_20_12k5_FLAT), LEVEL (+20)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17272,6 +18210,7 @@
         "name": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 21
       },
       "evidence_refs": [],
@@ -17308,6 +18247,7 @@
         "name": "u8, 0 = OFF, 1 = ON",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17344,6 +18284,7 @@
         "name": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
         "nibbles": 2,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -17391,6 +18332,7 @@
         "name": "nib2, 0 = U001",
         "nibbles": 2,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [
@@ -17438,6 +18380,7 @@
         "name": "unknown",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17448,7 +18391,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -17474,6 +18417,7 @@
         "name": "u8 0/1",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17505,14 +18449,27 @@
       "condition": null,
       "domain": "system",
       "encoding": {
-        "display_range": null,
+        "display_range": [
+          1,
+          200
+        ],
         "enumeration": null,
         "name": "nib2, 1-200",
-        "nibbles": null,
-        "raw_range": null,
+        "nibbles": 2,
+        "raw_range": [
+          1.0,
+          200.0
+        ],
+        "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.out_level.width",
+          "finding": "F-0036",
+          "scope": "two-byte read at the field start answers 06 05 = 101 (one-byte read unanswered); not compared with the panel; one pedal"
+        }
+      ],
       "family": "",
       "field": "OUT LEVEL",
       "id": "system:OUT LEVEL",
@@ -17520,7 +18477,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -17546,6 +18503,7 @@
         "name": "u8, value = CC# (assumed)",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17585,6 +18543,7 @@
         "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 1
       },
       "evidence_refs": [],
@@ -17629,6 +18588,7 @@
         "name": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
         "nibbles": null,
         "raw_range": null,
+        "special_values": null,
         "width_bytes": 23
       },
       "evidence_refs": [
@@ -24383,6 +25343,21 @@
         "scope": "Byte 02 read while the panel showed CTL1(3), index 2 of the SOURCE list; written 02 to 03 and back in the F-0033 batch and read back each time; one slot, one pedal",
         "semantic_confidence": "correlated",
         "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:OUT LEVEL",
+        "field": "system.out_level.width",
+        "finding": "F-0036",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "two-byte read at the field start answers 06 05 = 101 (one-byte read unanswered); not compared with the panel; one pedal",
+        "semantic_confidence": "inferred",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -25417,6 +26392,66 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0036",
+        "limitations": "One value, not compared with the panel, so the field's meaning and its 1-200 limits still rest on the source; no write",
+        "method": "Two read-only RQ1 probes at the field start, one of two bytes and one of one byte",
+        "related": [
+          "F-0021"
+        ],
+        "remaining_unknowns": [
+          "the panel text for this value",
+          "the range limits",
+          "firmware scope"
+        ],
+        "scope": "SYSTEM region, one pedal, 2026-12-22. The two-byte read answered 06 05 = 101; the one-byte read, sent once, was not answered",
+        "title": "SYSTEM OUT LEVEL answers as a two-byte nibble unit",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0037",
+        "limitations": "Channels rest on one setting each. Only Bank Select MSB 1 LSB 0 was shown to reach the presets, and MSB 0 LSB 1 did not. Program Changes to user memories were sent for programs 0 and 3 only. No write was sent, so whether a DT1 to 00 00 00 00 recalls a memory, or one to region 20 changes the map, is untested. Why P001 alone answers past U128 is unknown",
+        "method": "Bank Select and Program Change sent from the host over direct USB, each followed by read-only RQ1 reads of 00 00 00 00 and the temporary sound's name; the program map at 20 00 00 00 read before and after the operator changed it on the panel; the MIDI setting bytes read beside operator-stated panel values",
+        "related": [
+          "F-0002",
+          "F-0030"
+        ],
+        "remaining_unknowns": [
+          "whether 00 00 00 00 accepts a write",
+          "receive channel values other than 01, including OFF or omni",
+          "what 10 00 60 02 holds",
+          "why only the first slot past U128 answers"
+        ],
+        "scope": "One pedal, 2026-12-22, directly connected. A Program Change on channel 1 did nothing and the same on channel 2 recalled U004, with 10 00 60 00 reading 01 and the panel's receive channel at CH2; 10 00 60 01 read 00 with the transmit channel at CH1. Bank Select MSB 1, LSB 0 then Program Change 0-127 recalled P001-P128. After each of those 128 recalls 00 00 00 00 read, as two nibbles, 128 plus the program number, and it read 0 for U001, 3 for U004 and 4 for U005. The 256 nibble pairs at 20 00 00 00 and 20 00 10 00 first named destination 0 at entries 1 and 2 and the entry's own number elsewhere; after the operator made the first memories sequential on the panel, all 256 matched. After returning to U001 by Program Change the temporary sound equalled stored U001 in all 30 blocks. A 16-byte read at 34 04 00 00 returned the name of P001; the same offset in the next four strides was silent",
+        "title": "A Program Change on the receive channel recalls the memory its map entry names; 00 00 00 00 reads the number of the loaded memory",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -25640,6 +26675,42 @@
           "submission_id": "2026-12-22-aex4-read-pacing",
           "unknowns": [
             "U-PROTO-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-22.2",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "system:OUT LEVEL"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0036"
+          ],
+          "origin": "submission",
+          "reason": "Applied as proposed: OUT LEVEL is two wire bytes of two nibbles, like the other nib2 fields that have been read, and the range its source encoding text already stated is now structured. Recorded as F-0036. The interpretation stays source_only because the value was not compared with the panel.",
+          "received": "2026-12-22",
+          "submission_id": "2026-12-22-out-level-width",
+          "unknowns": [
+            "U-ENC-002"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-22.3",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "system:MIDI 00 60 00-02"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0037"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0037: Program Change recall and its receive channel, the bank that reaches the presets, the program map in region 20, and the loaded memory's number at 00 00 00 00. It arrived as prose because it names regions the specification had not defined, so neither submission contract fits. The settle time and polling the client used after a recall are its own policy.",
+          "received": "2026-12-22",
+          "submission_id": "2026-12-22-memory-switching-handoff",
+          "unknowns": [
+            "U-MIDI-002"
           ]
         }
       ],
@@ -26633,6 +27704,18 @@
         "source_status": "documented"
       },
       "regions": [
+        {
+          "base": "00 00 00 00",
+          "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write is untested",
+          "name": "current memory",
+          "status": "observed"
+        },
+        {
+          "base": "20 00 00 00",
+          "description": "receive program map: 128 nibble pairs here for bank 1 and 128 at 20 00 10 00 for bank 2, each the memory number that program recalls (F-0037); a write is untested",
+          "name": "program map",
+          "status": "observed"
+        },
         {
           "base": "30 00 00 00",
           "description": "current temporary sound; may contain unsaved changes",
@@ -33767,7 +34850,7 @@
       "semantics": {
         "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
         "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
-        "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof.",
+        "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
         "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
       },
       "transport": {
@@ -34029,7 +35112,8 @@
           },
           "MIDI 00 60 00-02": {
             "offset": "00 60 00",
-            "source_status": "assumed"
+            "source_status": "assumed",
+            "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
           },
           "MIDI CLOCK OUT": {
             "encoding": "u8 0/1",
@@ -34039,8 +35123,19 @@
           "OUT LEVEL": {
             "encoding": "nib2, 1-200",
             "offset": "00 00 09",
+            "range": [
+              1,
+              200
+            ],
             "source_status": "confirmed",
-            "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
+            "ui": {
+              "add": 0,
+              "kind": "num",
+              "max": 200,
+              "min": 1,
+              "nibbles": 2
+            },
+            "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
           },
           "PDL1 CC": {
             "encoding": "u8, value = CC# (assumed)",
@@ -34132,7 +35227,7 @@
     "semantics": {
       "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
       "persistent_write": "Stored-memory, SYSTEM, routing, and bulk-load writes are unresolved and blocked by this specification.",
-      "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof.",
+      "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
     "transport": {
@@ -34217,7 +35312,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-22.1",
+  "revision": "2026-12-22.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -34437,7 +35532,8 @@
         },
         "MIDI 00 60 00-02": {
           "offset": "00 60 00",
-          "source_status": "assumed"
+          "source_status": "assumed",
+          "uncertainty": "F-0037: byte 0 read 01 with the panel's receive channel at CH2 and byte 1 read 00 with the transmit channel at CH1, so both look like the channel minus one. One setting each. Byte 2 read 01 and is unexplained."
         },
         "MIDI CLOCK OUT": {
           "encoding": "u8 0/1",
@@ -34447,8 +35543,19 @@
         "OUT LEVEL": {
           "encoding": "nib2, 1-200",
           "offset": "00 00 09",
+          "range": [
+            1,
+            200
+          ],
           "source_status": "confirmed",
-          "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here. Wire width follows the open nib2 question U-ENC-002 (F-0021 read MEM EXTENT, also nib2, as two wire bytes)."
+          "ui": {
+            "add": 0,
+            "kind": "num",
+            "max": 200,
+            "min": 1,
+            "nibbles": 2
+          },
+          "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
         },
         "PDL1 CC": {
           "encoding": "u8, value = CC# (assumed)",

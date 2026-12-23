@@ -29,7 +29,17 @@
         "family": {"type": "string"},
         "field": {"type": "string"},
         "address": {"type": "object", "required": ["space", "offset", "width_bytes"]},
-        "encoding": {"type": "object", "required": ["name", "width_bytes"]},
+        "encoding": {
+          "type": "object",
+          "required": ["name", "width_bytes"],
+          "properties": {
+            "special_values": {
+              "type": ["object", "null"],
+              "description": "Raw values (decimal keys) with a label of their own outside raw_range, such as OFF or a note length.",
+              "additionalProperties": {"type": "string", "minLength": 1}
+            }
+          }
+        },
         "condition": {},
         "source_claim": {"type": "object", "required": ["status"]},
         "interpretation": {"type": "object", "required": ["status", "authoritative"]},
