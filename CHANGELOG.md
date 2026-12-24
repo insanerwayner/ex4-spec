@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Added F-0053 from AEX4: an effect change with its complete parameter block, sent to the temporary sound, matched the panel and was heard, and was put back exactly. Ledger entry `2026-12-23-aex4-temporary-effect-change`. No definition changed. Export revision `2026-12-23.3`.
 - Added F-0050: a second client, AEX4, replaced one stored memory (another structure, another block order) and put the original back in a later session. Not compared with the panel.
 - Added F-0051: conditions from the Parameter Guide on COMPRESSOR `SUSTAIN` (not with X-BASS), the second voice of PITCH SHIFT and HARMONIST, FEEDBACKER and HUMANIZER. **`effect:HUMANIZER:?242` is now `effect:HUMANIZER:MANUAL`** (inferred), also in `assignments.target_list`. Clients that apply `only_for` will hide SUSTAIN with X-BASS.
 - Added F-0052: CHAIN node 8 is S/R by inference, no longer `disputed`. New `routing.structures` states which structures have separate inputs, separate outputs, a divider and mixer, and NS2.

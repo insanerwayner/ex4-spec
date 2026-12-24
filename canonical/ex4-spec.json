@@ -31706,6 +31706,37 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0053",
+        "limitations": "One slot and one pair of types, once each way. The slot was off before, so a change of type in an enabled slot is untested. The parameter block was sent after the type, so nothing is known about what the type change alone left in it. The rest of the effect (the 112-byte second part) and all other blocks were not written. The times include client policy and are not a device property. This grants no write authority",
+        "method": "All 30 blocks of the temporary sound were read. FX1 was changed by one DT1 of the two header bytes (switch and type) and then one DT1 of the 243-byte parameter block, each read back before the next step, and all 30 blocks were read and compared. The operator read the panel and listened. The old two blocks were then written back in the same way, and the temporary sound and the stored memory it was loaded from were compared with their first reading",
+        "related": [
+          "F-0009",
+          "F-0011",
+          "F-0039"
+        ],
+        "remaining_unknowns": [
+          "changing the type of an enabled effect",
+          "other effects and slots",
+          "whether the type change alone alters the parameter block"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-23, temporary FX1 of a sound loaded from U002: header 00 21 (off, PAN) to 01 16 (on, CHORUS) with CHORUS DEPTH 70 and LEVEL 90, and back. All four writes read back as sent, all complete comparisons matched, and the stored memory did not change. The operator reported CHORUS on, DEPTH 70 and LEVEL 90 on the panel, heard the effect, and noticed nothing odd. Before the trial the temporary sound differed from its stored memory in one byte, FX2 off instead of on, and still did afterwards. Each part was read back 205 to 230 ms after it was sent, including the client's own 100 ms wait",
+        "title": "An effect change with its whole parameter block in the temporary sound matched the panel, was heard, and was put back",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "observed",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
       }
     ],
     "intake": {
@@ -32146,6 +32177,25 @@
             "U-ENUM-001",
             "U-ROUTE-001",
             "U-PROTO-003"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-23.3",
+          "client": "AEX4",
+          "definition_refs": [
+            "effect:CHORUS:DEPTH",
+            "effect:CHORUS:LEVEL"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0053"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0053: one effect replaced in the temporary sound with its parameter block, compared with the panel and by ear, and put back. Prose, because the writes were whole blocks and not single fields.",
+          "received": "2026-12-23",
+          "submission_id": "2026-12-23-aex4-temporary-effect-change",
+          "unknowns": [
+            "U-ALG-001"
           ]
         }
       ],
@@ -42652,7 +42702,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-23.2",
+  "revision": "2026-12-23.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
