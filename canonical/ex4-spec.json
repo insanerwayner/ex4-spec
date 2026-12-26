@@ -2254,6 +2254,372 @@
           "interpretation_status": "inferred",
           "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
         },
+        "panel_values": {
+          "_doc": "Targets whose MIN and MAX were compared with the panel although their source status, or that of their value table, is not confirmed, or because they are a list of types (F-0060; PARA EQ LOW CUT also F-0056). values maps the stored value to the name this specification uses for what the panel showed: a note symbol is written as in BPM_NOTES, and a number without its unit. differs lists the values the panel named differently from the source; there values has the panel's name and the definition keeps the source's. A label holds for all four FX.",
+          "entries": [
+            {
+              "definition_ref": "effect:COMPRESSOR:TYPE",
+              "label": "COMPRESSOR TYPE",
+              "values": {
+                "1": "D-COMP",
+                "5": "X-BASS"
+              }
+            },
+            {
+              "definition_ref": "effect:LIMITER:TYPE",
+              "label": "LIMITER TYPE",
+              "values": {
+                "1": "RACK 160D",
+                "2": "VTG RACK U"
+              }
+            },
+            {
+              "definition_ref": "effect:GUITAR SYNTH:TYPE",
+              "label": "GUITAR SYNTH TYPE",
+              "values": {
+                "0": "SAW",
+                "1": "SQUARE"
+              }
+            },
+            {
+              "definition_ref": "effect:BASS SYNTH:TYPE",
+              "label": "BASS SYNTH TYPE",
+              "values": {
+                "0": "SAW",
+                "1": "SQUARE"
+              }
+            },
+            {
+              "definition_ref": "effect:OD/DS:TYPE",
+              "label": "OD/DS TYPE",
+              "values": {
+                "1": "CLEAN BST",
+                "34": "BASS FUZZ"
+              }
+            },
+            {
+              "definition_ref": "effect:WAH:WAH TYPE",
+              "label": "WAH WAH TYPE",
+              "values": {
+                "1": "VO WAH",
+                "6": "BASS WAH"
+              }
+            },
+            {
+              "definition_ref": "effect:CHORUS:TYPE",
+              "label": "CHORUS TYPE",
+              "values": {
+                "1": "DIR/EFX",
+                "2": "STEREO"
+              }
+            },
+            {
+              "definition_ref": "effect:DELAY:TYPE",
+              "label": "DELAY TYPE",
+              "values": {
+                "1": "PAN",
+                "12": "GLITCH"
+              }
+            },
+            {
+              "definition_ref": "effect:REVERB:TYPE",
+              "label": "REVERB TYPE",
+              "values": {
+                "1": "HALL M",
+                "7": "SHIMMER"
+              }
+            },
+            {
+              "definition_ref": "effect:PITCH SHIFT:1: PRE-DELAY",
+              "label": "PITCH SHIFT 1:PRE-DELAY",
+              "values": {
+                "150": "150",
+                "310": "1/4"
+              }
+            },
+            {
+              "definition_ref": "effect:PITCH SHIFT:2: MODE",
+              "label": "PITCH SHIFT 2:MODE",
+              "values": {
+                "1": "MEDIUM",
+                "3": "MONO"
+              }
+            },
+            {
+              "definition_ref": "effect:PITCH SHIFT:2: PRE-DELAY",
+              "label": "PITCH SHIFT 2:PRE-DELAY",
+              "values": {
+                "150": "150",
+                "310": "1/4"
+              }
+            },
+            {
+              "definition_ref": "effect:HARMONIST:1: PRE-DELAY",
+              "label": "HARMONIST 1:PRE-DELAY",
+              "values": {
+                "150": "150",
+                "310": "1/4"
+              }
+            },
+            {
+              "definition_ref": "effect:HARMONIST:2: PRE-DELAY",
+              "label": "HARMONIST 2:PRE-DELAY",
+              "values": {
+                "150": "150",
+                "310": "1/4"
+              }
+            },
+            {
+              "definition_ref": "effect:S-BEND:PITCH",
+              "label": "SBEND PITCH",
+              "values": {
+                "1": "-2oct",
+                "6": "+4oct"
+              }
+            },
+            {
+              "definition_ref": "effect:PARA EQ:H MID FREQ",
+              "label": "PARA EQ HIGH-MID FREQ",
+              "values": {
+                "1": "25.0Hz",
+                "28": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:PARA EQ:LOW CUT",
+              "label": "PARA EQ LOW CUT",
+              "values": {
+                "0": "FLAT",
+                "1": "20.0Hz",
+                "10": "160Hz",
+                "29": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:PARA EQ:HIGH CUT",
+              "label": "PARA EQ HIGH CUT",
+              "values": {
+                "1": "25.0Hz",
+                "29": "FLAT"
+              }
+            },
+            {
+              "definition_ref": "effect:TOUCH WAH:POLARITY",
+              "label": "THOUCH WAH POLARITY",
+              "values": {
+                "0": "DOWN",
+                "1": "UP"
+              }
+            },
+            {
+              "definition_ref": "effect:AUTO WAH:RATE",
+              "label": "AUTO WAH RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:HUMANIZER:SENS",
+              "label": "HUMANIZR SENS",
+              "values": {
+                "1": "1",
+                "100": "100"
+              }
+            },
+            {
+              "definition_ref": "effect:HUMANIZER:RATE",
+              "label": "HUMANIZR RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:HUMANIZER:MANUAL",
+              "label": "HUMANIZR MANUAL",
+              "values": {
+                "1": "1",
+                "100": "100"
+              }
+            },
+            {
+              "definition_ref": "effect:CHORUS:WAVEFORM",
+              "label": "CHORUS WAVEFORM",
+              "values": {
+                "0": "TRI",
+                "1": "SINE"
+              }
+            },
+            {
+              "definition_ref": "effect:CHORUS:LOW CUT",
+              "label": "CHORUS LOW CUT",
+              "values": {
+                "1": "20.0Hz",
+                "29": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:CHORUS:HIGH CUT",
+              "label": "CHORUS HIGH CUT",
+              "values": {
+                "1": "25.0Hz",
+                "29": "FLAT"
+              }
+            },
+            {
+              "definition_ref": "effect:FLANGER:LOW CUT",
+              "label": "FLANGER LOW CUT",
+              "values": {
+                "1": "20.0Hz",
+                "29": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:BASS FLANGER:LOW CUT",
+              "label": "B.FLANGER LOW CUT",
+              "values": {
+                "1": "20.0Hz",
+                "29": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:BASS PHASER:RATE",
+              "label": "B.PHASER RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:SCRIPT PH:RATE",
+              "label": "SCRIPT PH RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:CLASSIC-VIBE:RATE",
+              "label": "CLASSIC VB RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:ROTARY:SLOW RATE",
+              "label": "ROTARY SLOW RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:ROTARY:FAST RATE",
+              "label": "ROTARY FAST RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:VIBRATO:RATE",
+              "label": "VIBRATO RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:TREMOLO:RATE",
+              "label": "TREMOLO RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:PAN:RATE",
+              "label": "PAN RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:RING MOD:MOD RATE",
+              "label": "RING MOD MOD RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:SLICER:RATE",
+              "label": "SLICER RATE",
+              "values": {
+                "110": "1/8D",
+                "50": "50"
+              }
+            },
+            {
+              "definition_ref": "effect:DELAY:HIGH CUT",
+              "label": "DLY STD HIGH CUT",
+              "values": {
+                "1": "25.0Hz",
+                "29": "FLAT"
+              }
+            },
+            {
+              "definition_ref": "effect:DELAY:ANALOG TIME",
+              "label": "DLY ANALOG TIME",
+              "values": {
+                "1210": "1/4",
+                "600": "600"
+              }
+            },
+            {
+              "definition_ref": "effect:REVERB:LOW CUT",
+              "label": "REVERB LOW CUT",
+              "values": {
+                "1": "20.0Hz",
+                "29": "12.5kHz"
+              }
+            },
+            {
+              "definition_ref": "effect:REVERB:HIGH CUT",
+              "label": "REVERB HIGH CUT",
+              "values": {
+                "1": "25.0Hz",
+                "29": "FLAT"
+              }
+            },
+            {
+              "definition_ref": "memory:MASTER KEY",
+              "differs": [
+                "1"
+              ],
+              "label": "MASTER KEY",
+              "values": {
+                "0": "C (Am)",
+                "1": "Db (Bbm)",
+                "10": "Bb (Gm)",
+                "11": "B (G#m)",
+                "2": "D (Bm)",
+                "3": "Eb (Cm)",
+                "4": "E (C#m)",
+                "5": "F (Dm)",
+                "6": "F# (D#m)",
+                "7": "G (Em)",
+                "8": "Ab (Fm)",
+                "9": "A (F#m)"
+              }
+            }
+          ],
+          "interpretation_status": "observed",
+          "uncertainty": "F-0060: seen in FX1 only, two values of each target, inside an assignment and not on the parameter's own screen. For the frequency lists only the digits were established, not Hz against kHz. MASTER KEY: 1 and 11 were read beside the panel; the other ten were written down in order while MIN was turned, without a read. AC RESO TYPE was tried but its names were not written down."
+        },
         "set_ranges": {
           "_doc": "MIN and MAX the pedal sets when TARGET changes (F-0055). It sets the ends of the plain range of the entry's own field: raw_range, the first and last item of a list, or 0 and 1 for a switch. special_values such as note divisions are left out but are valid in MIN and MAX. The entries here are the exceptions. A label holds for all four FX.",
           "exceptions": [
@@ -2454,6 +2820,11 @@
           "field": "assignment.MAX.ends",
           "finding": "F-0058",
           "scope": "turned to its highest on the panel for four targets and read; restored by the host; one pedal"
+        },
+        {
+          "field": "assignment.MAX.names",
+          "finding": "F-0060",
+          "scope": "43 targets whose value names or scale were not confirmed, one value each, written to A8 and read on the panel; one name differs, MASTER KEY 1; restored; one pedal"
         }
       ],
       "family": "",
@@ -2506,6 +2877,11 @@
           "field": "assignment.MIN.ends",
           "finding": "F-0058",
           "scope": "turned to its lowest on the panel for four targets and read; restored by the host; one pedal"
+        },
+        {
+          "field": "assignment.MIN.names",
+          "finding": "F-0060",
+          "scope": "43 targets whose value names or scale were not confirmed, one value each, written to A8 and read on the panel; one name differs, MASTER KEY 1; restored; one pedal"
         }
       ],
       "family": "",
@@ -30644,6 +31020,36 @@
         "scope": "panel showed OFF and ON for 0 and 1, ten readings, switched through an assignment; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MIN",
+        "field": "assignment.MIN.names",
+        "finding": "F-0060",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "43 targets whose value names or scale were not confirmed, one value each, written to A8 and read on the panel; one name differs, MASTER KEY 1; restored; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MAX",
+        "field": "assignment.MAX.names",
+        "finding": "F-0060",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "43 targets whose value names or scale were not confirmed, one value each, written to A8 and read on the panel; one name differs, MASTER KEY 1; restored; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -32402,6 +32808,36 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0060",
+        "limitations": "Two values of each target, in FX1, inside an assignment. The operator said afterwards that Hz, kHz and MHz may have been mixed up while typing, so only the digits of the frequencies are established. The answer for the 44th, AC RESO TYPE, names neither value. The ten other names of MASTER KEY were written down in order, without a read beside them",
+        "method": "TARGET, MIN and MAX were written for 44 targets, with the second and last entry of a list, or a number and a note division. The operator opened the assignment screen again and typed what it showed before the expected text was given. The record was put back and the whole temporary sound compared",
+        "related": [
+          "F-0055",
+          "F-0056"
+        ],
+        "remaining_unknowns": [
+          "whether MASTER KEY's own screen uses the same names",
+          "the names of AC RESO TYPE on the panel",
+          "the units of the frequency lists"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. 42 targets agree with this specification at both values: nine lists of types (REVERB TYPE 1 and 7: HALL M and SHIMMER), ten frequency lists, 17 rates and times with a note division, and PITCH SHIFT 2:MODE, S-BEND PITCH, TOUCH WAH POLARITY, CHORUS WAVEFORM, HUMANIZER SENS and MANUAL. MASTER KEY 1 is shown as Db (Bbm), where the source has C# (A#m), and 11 as B (G#m). The operator then turned MIN through all twelve names: C (Am), Db (Bbm), D (Bm), Eb (Cm), E (C#m), F (Dm), F# (D#m), G (Em), Ab (Fm), A (F#m), Bb (Gm), B (G#m)",
+        "title": "The panel names of 43 assignment targets at two values each, for lists and scales the source only assumes; MASTER KEY 1 is shown as Db (Bbm)",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
       }
     ],
     "intake": {
@@ -32983,6 +33419,28 @@
           "submission_id": "2026-12-26-first-press-a7",
           "unknowns": [
             "U-REL-003"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.3",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:TARGET",
+            "assignment:MIN",
+            "assignment:MAX",
+            "memory:MASTER KEY"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0060"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0060. assignments.target_list.panel_values lists the targets and names that were compared. Source status and the source's names are unchanged; the panel's name of MASTER KEY 1 is recorded beside them.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-panel-names-a8",
+          "unknowns": [
+            "U-ADDR-003",
+            "U-ENC-005"
           ]
         }
       ],
@@ -36083,6 +36541,372 @@
             "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
             "interpretation_status": "inferred",
             "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+          },
+          "panel_values": {
+            "_doc": "Targets whose MIN and MAX were compared with the panel although their source status, or that of their value table, is not confirmed, or because they are a list of types (F-0060; PARA EQ LOW CUT also F-0056). values maps the stored value to the name this specification uses for what the panel showed: a note symbol is written as in BPM_NOTES, and a number without its unit. differs lists the values the panel named differently from the source; there values has the panel's name and the definition keeps the source's. A label holds for all four FX.",
+            "entries": [
+              {
+                "definition_ref": "effect:COMPRESSOR:TYPE",
+                "label": "COMPRESSOR TYPE",
+                "values": {
+                  "1": "D-COMP",
+                  "5": "X-BASS"
+                }
+              },
+              {
+                "definition_ref": "effect:LIMITER:TYPE",
+                "label": "LIMITER TYPE",
+                "values": {
+                  "1": "RACK 160D",
+                  "2": "VTG RACK U"
+                }
+              },
+              {
+                "definition_ref": "effect:GUITAR SYNTH:TYPE",
+                "label": "GUITAR SYNTH TYPE",
+                "values": {
+                  "0": "SAW",
+                  "1": "SQUARE"
+                }
+              },
+              {
+                "definition_ref": "effect:BASS SYNTH:TYPE",
+                "label": "BASS SYNTH TYPE",
+                "values": {
+                  "0": "SAW",
+                  "1": "SQUARE"
+                }
+              },
+              {
+                "definition_ref": "effect:OD/DS:TYPE",
+                "label": "OD/DS TYPE",
+                "values": {
+                  "1": "CLEAN BST",
+                  "34": "BASS FUZZ"
+                }
+              },
+              {
+                "definition_ref": "effect:WAH:WAH TYPE",
+                "label": "WAH WAH TYPE",
+                "values": {
+                  "1": "VO WAH",
+                  "6": "BASS WAH"
+                }
+              },
+              {
+                "definition_ref": "effect:CHORUS:TYPE",
+                "label": "CHORUS TYPE",
+                "values": {
+                  "1": "DIR/EFX",
+                  "2": "STEREO"
+                }
+              },
+              {
+                "definition_ref": "effect:DELAY:TYPE",
+                "label": "DELAY TYPE",
+                "values": {
+                  "1": "PAN",
+                  "12": "GLITCH"
+                }
+              },
+              {
+                "definition_ref": "effect:REVERB:TYPE",
+                "label": "REVERB TYPE",
+                "values": {
+                  "1": "HALL M",
+                  "7": "SHIMMER"
+                }
+              },
+              {
+                "definition_ref": "effect:PITCH SHIFT:1: PRE-DELAY",
+                "label": "PITCH SHIFT 1:PRE-DELAY",
+                "values": {
+                  "150": "150",
+                  "310": "1/4"
+                }
+              },
+              {
+                "definition_ref": "effect:PITCH SHIFT:2: MODE",
+                "label": "PITCH SHIFT 2:MODE",
+                "values": {
+                  "1": "MEDIUM",
+                  "3": "MONO"
+                }
+              },
+              {
+                "definition_ref": "effect:PITCH SHIFT:2: PRE-DELAY",
+                "label": "PITCH SHIFT 2:PRE-DELAY",
+                "values": {
+                  "150": "150",
+                  "310": "1/4"
+                }
+              },
+              {
+                "definition_ref": "effect:HARMONIST:1: PRE-DELAY",
+                "label": "HARMONIST 1:PRE-DELAY",
+                "values": {
+                  "150": "150",
+                  "310": "1/4"
+                }
+              },
+              {
+                "definition_ref": "effect:HARMONIST:2: PRE-DELAY",
+                "label": "HARMONIST 2:PRE-DELAY",
+                "values": {
+                  "150": "150",
+                  "310": "1/4"
+                }
+              },
+              {
+                "definition_ref": "effect:S-BEND:PITCH",
+                "label": "SBEND PITCH",
+                "values": {
+                  "1": "-2oct",
+                  "6": "+4oct"
+                }
+              },
+              {
+                "definition_ref": "effect:PARA EQ:H MID FREQ",
+                "label": "PARA EQ HIGH-MID FREQ",
+                "values": {
+                  "1": "25.0Hz",
+                  "28": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:PARA EQ:LOW CUT",
+                "label": "PARA EQ LOW CUT",
+                "values": {
+                  "0": "FLAT",
+                  "1": "20.0Hz",
+                  "10": "160Hz",
+                  "29": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:PARA EQ:HIGH CUT",
+                "label": "PARA EQ HIGH CUT",
+                "values": {
+                  "1": "25.0Hz",
+                  "29": "FLAT"
+                }
+              },
+              {
+                "definition_ref": "effect:TOUCH WAH:POLARITY",
+                "label": "THOUCH WAH POLARITY",
+                "values": {
+                  "0": "DOWN",
+                  "1": "UP"
+                }
+              },
+              {
+                "definition_ref": "effect:AUTO WAH:RATE",
+                "label": "AUTO WAH RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:HUMANIZER:SENS",
+                "label": "HUMANIZR SENS",
+                "values": {
+                  "1": "1",
+                  "100": "100"
+                }
+              },
+              {
+                "definition_ref": "effect:HUMANIZER:RATE",
+                "label": "HUMANIZR RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:HUMANIZER:MANUAL",
+                "label": "HUMANIZR MANUAL",
+                "values": {
+                  "1": "1",
+                  "100": "100"
+                }
+              },
+              {
+                "definition_ref": "effect:CHORUS:WAVEFORM",
+                "label": "CHORUS WAVEFORM",
+                "values": {
+                  "0": "TRI",
+                  "1": "SINE"
+                }
+              },
+              {
+                "definition_ref": "effect:CHORUS:LOW CUT",
+                "label": "CHORUS LOW CUT",
+                "values": {
+                  "1": "20.0Hz",
+                  "29": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:CHORUS:HIGH CUT",
+                "label": "CHORUS HIGH CUT",
+                "values": {
+                  "1": "25.0Hz",
+                  "29": "FLAT"
+                }
+              },
+              {
+                "definition_ref": "effect:FLANGER:LOW CUT",
+                "label": "FLANGER LOW CUT",
+                "values": {
+                  "1": "20.0Hz",
+                  "29": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:BASS FLANGER:LOW CUT",
+                "label": "B.FLANGER LOW CUT",
+                "values": {
+                  "1": "20.0Hz",
+                  "29": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:BASS PHASER:RATE",
+                "label": "B.PHASER RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:SCRIPT PH:RATE",
+                "label": "SCRIPT PH RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:CLASSIC-VIBE:RATE",
+                "label": "CLASSIC VB RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:ROTARY:SLOW RATE",
+                "label": "ROTARY SLOW RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:ROTARY:FAST RATE",
+                "label": "ROTARY FAST RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:VIBRATO:RATE",
+                "label": "VIBRATO RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:TREMOLO:RATE",
+                "label": "TREMOLO RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:PAN:RATE",
+                "label": "PAN RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:RING MOD:MOD RATE",
+                "label": "RING MOD MOD RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:SLICER:RATE",
+                "label": "SLICER RATE",
+                "values": {
+                  "110": "1/8D",
+                  "50": "50"
+                }
+              },
+              {
+                "definition_ref": "effect:DELAY:HIGH CUT",
+                "label": "DLY STD HIGH CUT",
+                "values": {
+                  "1": "25.0Hz",
+                  "29": "FLAT"
+                }
+              },
+              {
+                "definition_ref": "effect:DELAY:ANALOG TIME",
+                "label": "DLY ANALOG TIME",
+                "values": {
+                  "1210": "1/4",
+                  "600": "600"
+                }
+              },
+              {
+                "definition_ref": "effect:REVERB:LOW CUT",
+                "label": "REVERB LOW CUT",
+                "values": {
+                  "1": "20.0Hz",
+                  "29": "12.5kHz"
+                }
+              },
+              {
+                "definition_ref": "effect:REVERB:HIGH CUT",
+                "label": "REVERB HIGH CUT",
+                "values": {
+                  "1": "25.0Hz",
+                  "29": "FLAT"
+                }
+              },
+              {
+                "definition_ref": "memory:MASTER KEY",
+                "differs": [
+                  "1"
+                ],
+                "label": "MASTER KEY",
+                "values": {
+                  "0": "C (Am)",
+                  "1": "Db (Bbm)",
+                  "10": "Bb (Gm)",
+                  "11": "B (G#m)",
+                  "2": "D (Bm)",
+                  "3": "Eb (Cm)",
+                  "4": "E (C#m)",
+                  "5": "F (Dm)",
+                  "6": "F# (D#m)",
+                  "7": "G (Em)",
+                  "8": "Ab (Fm)",
+                  "9": "A (F#m)"
+                }
+              }
+            ],
+            "interpretation_status": "observed",
+            "uncertainty": "F-0060: seen in FX1 only, two values of each target, inside an assignment and not on the parameter's own screen. For the frequency lists only the digits were established, not Hz against kHz. MASTER KEY: 1 and 11 were read beside the panel; the other ten were written down in order while MIN was turned, without a read. AC RESO TYPE was tried but its names were not written down."
           },
           "set_ranges": {
             "_doc": "MIN and MAX the pedal sets when TARGET changes (F-0055). It sets the ends of the plain range of the entry's own field: raw_range, the first and last item of a list, or 0 and 1 for a switch. special_values such as note divisions are left out but are valid in MIN and MAX. The entries here are the exceptions. A label holds for all four FX.",
@@ -43801,7 +44625,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-26.2",
+  "revision": "2026-12-26.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

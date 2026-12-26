@@ -381,6 +381,17 @@ def validate_target_list(modules: dict[str, Any], errors: list[str]) -> None:
     for entry in listed.get("set_ranges", {}).get("exceptions", []):
         if (entry["label"], entry["definition_ref"]) not in labels or entry["min"] > entry["max"]:
             fail(errors, f"assignments.target_list.set_ranges: {entry['label']} is not an entry of the list")
+    names = {f"{row['domain']}:{row['family']}:{row['field']}" if row["family"] else f"{row['domain']}:{row['field']}": row for row in definition_rows(modules)}
+    tables = modules["enumerations"]["tables"]
+    for entry in listed.get("panel_values", {}).get("entries", []):
+        row = names.get(entry["definition_ref"])
+        if row is None or (entry["label"], entry["definition_ref"]) not in labels:
+            fail(errors, f"assignments.target_list.panel_values: {entry['label']} is not an entry of the list")
+            continue
+        listing = row.get("values") or tables.get((row.get("ui") or {}).get("table"), {}).get("values")
+        for value, name in entry["values"].items():
+            if listing and (int(value) >= len(listing) or (listing[int(value)] == name) == (value in entry.get("differs", []))):
+                fail(errors, f"assignments.target_list.panel_values: {entry['label']} {value} = {name!r} does not fit the source's name")
     for record in (*fixed, *varying):
         if not 0 <= record["target"] < total or record["min"] > record["max"]:
             fail(errors, f"assignments.preset_records: preset {record['preset']} is outside the TARGET list")
