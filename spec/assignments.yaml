@@ -1829,7 +1829,7 @@
       "fx_type_values": {
         "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
         "interpretation_status": "inferred",
-        "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+        "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. F-0061: used between COMPRESSOR (0) and REVERB (45) in FX1, it changed the effect code in the header and nothing else, and a setting of the effect that left was still there when it came back. Whether it switches on an FX that is off is not established."
       },
       "panel_values": {
         "_doc": "Targets whose MIN and MAX were compared with the panel although their source status, or that of their value table, is not confirmed, or because they are a list of types (F-0060; PARA EQ LOW CUT also F-0056). values maps the stored value to the name this specification uses for what the panel showed: a note symbol is written as in BPM_NOTES, and a number without its unit. differs lists the values the panel named differently from the source; there values has the panel's name and the definition keeps the source's. A label holds for all four FX.",

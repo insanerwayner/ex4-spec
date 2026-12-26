@@ -2252,7 +2252,7 @@
         "fx_type_values": {
           "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
           "interpretation_status": "inferred",
-          "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+          "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. F-0061: used between COMPRESSOR (0) and REVERB (45) in FX1, it changed the effect code in the header and nothing else, and a setting of the effect that left was still there when it came back. Whether it switches on an FX that is off is not established."
         },
         "panel_values": {
           "_doc": "Targets whose MIN and MAX were compared with the panel although their source status, or that of their value table, is not confirmed, or because they are a list of types (F-0060; PARA EQ LOW CUT also F-0056). values maps the stored value to the name this specification uses for what the panel showed: a note symbol is written as in BPM_NOTES, and a number without its unit. differs lists the values the panel named differently from the source; there values has the panel's name and the definition keeps the source's. A label holds for all four FX.",
@@ -3275,6 +3275,11 @@
           "field": "assignment.TARGET.trigger",
           "finding": "F-0057",
           "scope": "followed PRESET 10 and the effect in FX1, eight effects; not written itself; one pedal"
+        },
+        {
+          "field": "assignment.TARGET.fx_type",
+          "finding": "F-0061",
+          "scope": "FX1 FX TYPE between COMPRESSOR and REVERB, five presses, effect code read beside the panel; one pedal"
         }
       ],
       "family": "",
@@ -31050,6 +31055,21 @@
         "scope": "43 targets whose value names or scale were not confirmed, one value each, written to A8 and read on the panel; one name differs, MASTER KEY 1; restored; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.TARGET.fx_type",
+        "finding": "F-0061",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "FX1 FX TYPE between COMPRESSOR and REVERB, five presses, effect code read beside the panel; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -32838,6 +32858,38 @@
           "restoration": "observed",
           "temporary_write": "observed"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0061",
+        "limitations": "One pair of effects in one FX. Before press 1 the operator had used other switches: they switched FX1 on themselves, and MASTER ALL BYPASS went from 0 to 1 by then. The assignment was not used with the FX off. That a TOGGLE sends MAX first, and so may change nothing at first when the value is at MAX, is inferred from the number of presses",
+        "method": "Read only. The operator set up an assignment between two effects and pressed its switch five times, typing the effect the panel showed; the whole temporary sound was read before the first press and after each. After the third press the operator changed one setting of the loaded effect",
+        "related": [
+          "F-0053",
+          "F-0055",
+          "F-0056",
+          "F-0059"
+        ],
+        "remaining_unknowns": [
+          "whether an FX that is off is switched on",
+          "assignments whose target belongs to the effect that left",
+          "other effects and FX2 to FX4"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26. A8 with PREF = MEMORY, SOURCE CC#3, TOGGLE, TARGET FX1 FX TYPE, MIN 0 and MAX 45. FX1 held COMPRESSOR, REVERB, COMPRESSOR, REVERB, COMPRESSOR after the presses, as shown and as expected. From press 2 to 5 the effect code was the only byte that changed. COMPRESSOR TYPE, changed from 0 to 3, read 3 with REVERB loaded and after COMPRESSOR came back. The operator heard no real gap; the reverb tail stopped",
+        "title": "An assignment to FX TYPE changes only the effect code of its FX; the settings of both effects stay",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "partial",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -33441,6 +33493,27 @@
           "unknowns": [
             "U-ADDR-003",
             "U-ENC-005"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.4",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:TARGET",
+            "effect:COMPRESSOR:TYPE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0061"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0061. assignments.target_list.fx_type_values states what such an assignment does. The source's note that a change of type leaves the parameter block alone is now supported by a reading for two effects.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-fx-type-a8",
+          "unknowns": [
+            "U-ADDR-003",
+            "U-ALG-001",
+            "U-REL-003"
           ]
         }
       ],
@@ -36540,7 +36613,7 @@
           "fx_type_values": {
             "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
             "interpretation_status": "inferred",
-            "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+            "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. F-0061: used between COMPRESSOR (0) and REVERB (45) in FX1, it changed the effect code in the header and nothing else, and a setting of the effect that left was still there when it came back. Whether it switches on an FX that is off is not established."
           },
           "panel_values": {
             "_doc": "Targets whose MIN and MAX were compared with the panel although their source status, or that of their value table, is not confirmed, or because they are a list of types (F-0060; PARA EQ LOW CUT also F-0056). values maps the stored value to the name this specification uses for what the panel showed: a note symbol is written as in BPM_NOTES, and a number without its unit. differs lists the values the panel named differently from the source; there values has the panel's name and the definition keeps the source's. A label holds for all four FX.",
@@ -44625,7 +44698,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-26.3",
+  "revision": "2026-12-26.4",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
