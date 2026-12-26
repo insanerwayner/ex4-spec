@@ -356,7 +356,32 @@ def validate_target_list(modules: dict[str, Any], errors: list[str]) -> None:
     for entry in (item for part in parts for item in part):
         if entry.get("definition_ref") is not None and entry["definition_ref"] not in known:
             fail(errors, f"assignments.target_list: unknown definition {entry['definition_ref']}")
-    for record in area.get("preset_records", {}).get("records", []):
+    presets = area.get("preset_records", {})
+    fixed, varying = presets.get("records", []), presets.get("by_effect", [])
+    if {r["preset"] for r in fixed} & {r["preset"] for r in varying}:
+        fail(errors, "assignments.preset_records: a preset is listed both as fixed and by effect")
+    effects = {entry["name"] for key, entry in modules.get("effects", {}).get("fx_types", {}).items() if key.startswith("0x")}
+    for record in varying:
+        if record["effect"] not in effects:
+            fail(errors, f"assignments.preset_records: unknown effect {record['effect']}")
+    rule = presets.get("trigger_rule")
+    if rule:
+        place = {entry["label"]: number for number, entry in enumerate(listed["fx"])}
+        cases = {case["effect"]: case for case in rule["effects"]}
+        for case in (*rule["effects"], rule["otherwise"]):
+            if case["target_label"] not in place or case.get("effect", "S-BEND") not in effects:
+                fail(errors, f"assignments.preset_records.trigger_rule: {case} names an unknown effect or target")
+                return
+        for record in varying:
+            case = cases.get(record["effect"], rule["otherwise"])
+            expected = listed["fx_first"] + (record["preset"] - 10) * listed["fx_stride"] + place[case["target_label"]]
+            if (record["target"], record["mode"]) != (expected, case["mode"]):
+                fail(errors, f"assignments.preset_records: preset {record['preset']} with {record['effect']} does not follow trigger_rule")
+    labels = {(entry["label"], entry.get("definition_ref")) for part in parts for entry in part}
+    for entry in listed.get("set_ranges", {}).get("exceptions", []):
+        if (entry["label"], entry["definition_ref"]) not in labels or entry["min"] > entry["max"]:
+            fail(errors, f"assignments.target_list.set_ranges: {entry['label']} is not an entry of the list")
+    for record in (*fixed, *varying):
         if not 0 <= record["target"] < total or record["min"] > record["max"]:
             fail(errors, f"assignments.preset_records: preset {record['preset']} is outside the TARGET list")
 

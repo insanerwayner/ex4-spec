@@ -8,6 +8,9 @@ These are questions already present in the AEX4 records. They are not a new rese
 - What do Bank Select without other messages and PC OFF do? All four MEMORY MIDI sets transmit (F-0042).
 - What are the boundaries and semantics of the 40-43 GEAR SUITE regions?
 - Does a SYSTEM ASSIGN record written over MIDI survive a power cycle (F-0046)? Stored-memory writes do (F-0038). Other SYSTEM bytes, partial blocks and bulk load are untested.
+- Does a stored or SYSTEM record of an FX TRIGGER preset follow the effect, as the temporary one does (F-0057, U-REL-002)?
+- How does an assignment start after loading when the stored value is neither MIN nor MAX, or its source is a CC (F-0059, U-REL-003)?
+- What does an assignment to FX TYPE do when it is used (F-0056), and do DRIVE, DELAY LEVEL and MASTER MEM LEVEL accept 0 on their own screens, as they do in an assignment (F-0058, U-ENC-004)?
 - Does the pedal answer a universal Identity Request (U-PROTO-003)?
 - Are there firmware-specific differences? Existing firmware identifiers are generally unrecorded.
 

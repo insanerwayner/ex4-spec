@@ -94,7 +94,9 @@
       "MASTER ALL BYPASS": {
         "offset": "02 00 0c",
         "encoding": "u8, 0 = OFF, 1 = ON",
-        "source_status": "assumed"
+        "source_status": "assumed",
+        "interpretation_status": "observed",
+        "uncertainty": "F-0059: read 0 while the panel showed OFF and 1 while it showed ON, ten times, switched through an assignment. It was not written by a host as a setting of its own."
       },
       "FV PLACE": {
         "offset": "02 00 03",

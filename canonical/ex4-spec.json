@@ -233,7 +233,7 @@
             "kind": "readonly",
             "nibbles": 4
           },
-          "uncertainty": "F-0039, F-0043: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+          "uncertainty": "F-0039, F-0043, F-0056: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
         },
         "MIN": {
           "encoding": "nib4",
@@ -245,7 +245,7 @@
             "kind": "readonly",
             "nibbles": 4
           },
-          "uncertainty": "F-0039, F-0043: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+          "uncertainty": "F-0039, F-0043, F-0056: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
         },
         "MODE": {
           "encoding": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
@@ -260,7 +260,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above.",
+          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
           "values": [
             "TOGGLE",
             "MOMENT"
@@ -283,7 +283,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
+          "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record. F-0054: written alone, every index from 0 to 25 set MODE, TARGET, MIN and MAX, listed in assignments.preset_records.",
           "values": [
             "ALL BYPASS",
             "MEMORY É",
@@ -422,7 +422,7 @@
             "kind": "readonly",
             "nibbles": 4
           },
-          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+          "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index. F-0055: a new TARGET also sets MIN and MAX; see target_list.set_ranges."
         },
         "WAVE FORM": {
           "encoding": "u8: SAW 0, TRI 1, SINE 2",
@@ -463,7 +463,106 @@
         }
       },
       "preset_records": {
-        "_doc": "MODE, TARGET, MIN and MAX as stored or loaded with each PRESET index while ASSIGN MODE = PRESET (F-0044). Only the indices listed were seen.",
+        "_doc": "MODE, TARGET, MIN and MAX that go with each PRESET index while ASSIGN MODE = PRESET (F-0044, F-0054). records holds the 22 indices with one combination. FX1 to FX4 TRIGGER (10 to 13) were seen with different targets, listed in by_effect with the effect that FX held.",
+        "by_effect": [
+          {
+            "effect": "S-BEND",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 57
+          },
+          {
+            "effect": "OD/DS",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 185
+          },
+          {
+            "effect": "VIBRATO",
+            "max": 1,
+            "min": 0,
+            "mode": 0,
+            "preset": 10,
+            "target": 263
+          },
+          {
+            "effect": "TREMOLO",
+            "max": 1,
+            "min": 0,
+            "mode": 0,
+            "preset": 10,
+            "target": 269
+          },
+          {
+            "effect": "SLICER",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 285
+          },
+          {
+            "effect": "DELAY",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 318
+          },
+          {
+            "effect": "CHORUS",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 185
+          },
+          {
+            "effect": "FEEDBACKER",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 10,
+            "target": 185
+          },
+          {
+            "effect": "S-BEND",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 11,
+            "target": 394
+          },
+          {
+            "effect": "OD/DS",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 11,
+            "target": 522
+          },
+          {
+            "effect": "OD/DS",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 12,
+            "target": 859
+          },
+          {
+            "effect": "REVERB",
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 13,
+            "target": 1196
+          }
+        ],
+        "by_effect_uncertainty": "F-0054, F-0057: the pairs seen on the pedal. trigger_rule states the rule they follow.",
         "interpretation_status": "observed",
         "records": [
           {
@@ -472,6 +571,34 @@
             "mode": 0,
             "preset": 0,
             "target": 1379
+          },
+          {
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 1,
+            "target": 0
+          },
+          {
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 2,
+            "target": 1
+          },
+          {
+            "max": 1,
+            "min": 0,
+            "mode": 0,
+            "preset": 3,
+            "target": 2
+          },
+          {
+            "max": 1,
+            "min": 0,
+            "mode": 1,
+            "preset": 4,
+            "target": 3
           },
           {
             "max": 1,
@@ -504,16 +631,30 @@
           {
             "max": 1,
             "min": 0,
-            "mode": 1,
-            "preset": 10,
-            "target": 57
+            "mode": 0,
+            "preset": 9,
+            "target": 1352
           },
           {
             "max": 1,
             "min": 0,
-            "mode": 1,
-            "preset": 11,
-            "target": 394
+            "mode": 0,
+            "preset": 14,
+            "target": 1362
+          },
+          {
+            "max": 1,
+            "min": 0,
+            "mode": 0,
+            "preset": 15,
+            "target": 1366
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 0,
+            "preset": 16,
+            "target": 1360
           },
           {
             "max": 100,
@@ -521,9 +662,106 @@
             "mode": 1,
             "preset": 17,
             "target": 1370
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 18,
+            "target": 176
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 19,
+            "target": 513
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 20,
+            "target": 850
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 21,
+            "target": 1187
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 22,
+            "target": 63
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 23,
+            "target": 400
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 24,
+            "target": 737
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "mode": 1,
+            "preset": 25,
+            "target": 1074
           }
         ],
-        "source_status": "unknown"
+        "source_status": "unknown",
+        "trigger_rule": {
+          "_doc": "The target and MODE of FX1 to FX4 TRIGGER (presets 10 to 13) for the effect that FX holds. target_label is an entry of target_list.fx, in the part of that FX. The pedal changes TARGET and MODE by itself when the effect changes. MIN is 0 and MAX 1.",
+          "effects": [
+            {
+              "effect": "S-BEND",
+              "mode": 1,
+              "target_label": "SBEND TRIGGER"
+            },
+            {
+              "effect": "FEEDBACKER",
+              "mode": 1,
+              "target_label": "FEEDBACKER TRIGGER"
+            },
+            {
+              "effect": "VIBRATO",
+              "mode": 0,
+              "target_label": "VIBRATO TRIGGER"
+            },
+            {
+              "effect": "TREMOLO",
+              "mode": 0,
+              "target_label": "TREMOLO TRIGGER"
+            },
+            {
+              "effect": "SLICER",
+              "mode": 1,
+              "target_label": "SLICER TRIGGER"
+            },
+            {
+              "effect": "DELAY",
+              "mode": 1,
+              "target_label": "DLY TWIST TRIGGER"
+            }
+          ],
+          "interpretation_status": "inferred",
+          "otherwise": {
+            "mode": 1,
+            "target_label": "FEEDBACKER TRIGGER"
+          },
+          "uncertainty": "F-0057: seen in FX1 with eight effects, and in FX2 to FX4 only with S-BEND, OD/DS and REVERB; the rest follows from the four equal parts of the list. DELAY was tried with TYPE REVERSE and TWIST. A SYSTEM record and a stored record were not tried."
+        }
       },
       "target_list": {
         "_doc": "TARGET positions in order. 0-3 are FUNCTION, then each FX has fx_stride entries from fx_first, the same list for FX1 to FX4, then after_fx. Labels follow the source; definition_ref names the field the entry controls, and null marks an entry with no parameter definition.",
@@ -2011,9 +2249,79 @@
         ],
         "fx_first": 4,
         "fx_stride": 337,
+        "fx_type_values": {
+          "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
+          "interpretation_status": "inferred",
+          "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+        },
+        "set_ranges": {
+          "_doc": "MIN and MAX the pedal sets when TARGET changes (F-0055). It sets the ends of the plain range of the entry's own field: raw_range, the first and last item of a list, or 0 and 1 for a switch. special_values such as note divisions are left out but are valid in MIN and MAX. The entries here are the exceptions. A label holds for all four FX.",
+          "exceptions": [
+            {
+              "definition_ref": null,
+              "label": "FX TYPE",
+              "max": 45,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:OD/DS:DRIVE",
+              "label": "OD/DS DRIVE",
+              "max": 120,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:FLANGER:STEP RATE",
+              "label": "FLANGER STEP RATE",
+              "max": 119,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:BASS FLANGER:STEP RATE",
+              "label": "B.FLANGER STEP RATE",
+              "max": 119,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:PHASER:STEP RATE",
+              "label": "PHASER STEP RATE",
+              "max": 119,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:BASS PHASER:STEP RATE",
+              "label": "B.PHASER STEP RATE",
+              "max": 119,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:DELAY:LEVEL",
+              "label": "DLY STD EFFECT LEVEL",
+              "max": 120,
+              "min": 0
+            },
+            {
+              "definition_ref": "effect:DELAY:ANALOG TIME",
+              "label": "DLY ANALOG TIME",
+              "max": 1200,
+              "min": 12
+            },
+            {
+              "definition_ref": "memory:MASTER MEM LEVEL",
+              "label": "MASTER MEM LEVEL",
+              "max": 100,
+              "min": 0
+            }
+          ],
+          "functions": {
+            "max": 1,
+            "min": 0
+          },
+          "interpretation_status": "observed",
+          "uncertainty": "Written from a host to one temporary record; MASTER OUT LEVEL and most positions of FX2 to FX4 were not tried. Whether the fields themselves reach these ends is unknown. The range set is a starting point, not a limit. Turned to their ends on the panel (F-0058), MIN and MAX went from 0 to 200 for MASTER MEM LEVEL, 0 to 120 for OD/DS DRIVE and DELAY LEVEL, and 12 to the last note division (1218) for DELAY ANALOG TIME."
+        },
         "source": "hungryjos/ex4-editor e609c63 targets.json (MIT), the Parameter Guide's TARGET list",
         "source_status": "confirmed",
-        "uncertainty": "F-0027, F-0039, F-0043: 20 positions were paired with the panel or a guide preset, including the last entry of FX1 and FX4. Positions between CHORUS and the last entry of an FX block rest on the source's list. Stored targets 57, 394, 1135 and 1138 agree with it."
+        "uncertainty": "F-0027, F-0039, F-0043, F-0055, F-0056: 20 positions were paired with the panel or a guide preset, including the last entry of FX1 and FX4, and eight were compared later, DELAY TIME after the CHORUS entries among them. For 398 positions, all of FX1 among them, the range the pedal sets fits the entry. Neighbours with the same range could still be exchanged. Stored targets 57, 394, 1135 and 1138 agree with the list."
       }
     },
     "kind": "assignments",
@@ -2136,6 +2444,16 @@
           "field": "assignment.MAX.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed 75, 60; one pedal"
+        },
+        {
+          "field": "assignment.MAX.kinds",
+          "finding": "F-0056",
+          "scope": "eight targets of different kinds, note divisions included, written to A8 and read on the panel; restored; the swapped ends also read back at 398 targets (F-0055); one pedal"
+        },
+        {
+          "field": "assignment.MAX.ends",
+          "finding": "F-0058",
+          "scope": "turned to its highest on the panel for four targets and read; restored by the host; one pedal"
         }
       ],
       "family": "",
@@ -2145,7 +2463,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0039, F-0043: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+        "uncertainty": "F-0039, F-0043, F-0056: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -2178,6 +2496,16 @@
           "field": "assignment.MIN.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed 25, 20; one pedal"
+        },
+        {
+          "field": "assignment.MIN.kinds",
+          "finding": "F-0056",
+          "scope": "eight targets of different kinds, note divisions included, written to A8 and read on the panel; restored; the swapped ends also read back at 398 targets (F-0055); one pedal"
+        },
+        {
+          "field": "assignment.MIN.ends",
+          "finding": "F-0058",
+          "scope": "turned to its lowest on the panel for four targets and read; restored by the host; one pedal"
         }
       ],
       "family": "",
@@ -2187,7 +2515,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0039, F-0043: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+        "uncertainty": "F-0039, F-0043, F-0056: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -2228,6 +2556,11 @@
           "field": "assignment.MODE.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed MOMENT, MOMENT; one pedal"
+        },
+        {
+          "field": "assignment.MODE.preset",
+          "finding": "F-0054",
+          "scope": "followed all 26 PRESET writes as the guide prints; not written itself; one pedal"
         }
       ],
       "family": "",
@@ -2237,7 +2570,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above."
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -2339,6 +2672,11 @@
           "field": "assignment.preset_index",
           "finding": "F-0034",
           "scope": "PRESET 00 to 01 written four times on A7, read back, returned to 00; the panel changed from ALL BYPASS to MEMORY(down), pairing index 1; MODE and TARGET followed the write (F-0033 first saw it)"
+        },
+        {
+          "field": "assignment.PRESET.all_indices",
+          "finding": "F-0054",
+          "scope": "all 26 indices written twice to A8 and read back; restored; panel not read; one pedal"
         }
       ],
       "family": "",
@@ -2348,7 +2686,7 @@
         "authoritative": true,
         "status": "source_only",
         "superseded_by": null,
-        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record."
+        "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record. F-0054: written alone, every index from 0 to 25 set MODE, TARGET, MIN and MAX, listed in assignments.preset_records."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -2551,6 +2889,16 @@
           "field": "assignment.TARGET.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed FX3 BASS SYNTH FREQ, FX1 AC BASS LEVEL; one pedal"
+        },
+        {
+          "field": "assignment.TARGET.positions",
+          "finding": "F-0055",
+          "scope": "398 positions written to A8 and read back; restored; the range the pedal sets fits the entry; one pedal"
+        },
+        {
+          "field": "assignment.TARGET.trigger",
+          "finding": "F-0057",
+          "scope": "followed PRESET 10 and the effect in FX1, eight effects; not written itself; one pedal"
         }
       ],
       "family": "",
@@ -2560,7 +2908,7 @@
         "authoritative": true,
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+        "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index. F-0055: a new TARGET also sets MIN and MAX; see target_list.set_ranges."
       },
       "source_claim": {
         "source": "AEX4 local mapping, catalog definitions, and assignment findings",
@@ -18879,15 +19227,21 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "memory.MASTER ALL BYPASS.pressed",
+          "finding": "F-0059",
+          "scope": "panel showed OFF and ON for 0 and 1, ten readings, switched through an assignment; one pedal"
+        }
+      ],
       "family": "",
       "field": "MASTER ALL BYPASS",
       "id": "memory:MASTER ALL BYPASS",
       "interpretation": {
         "authoritative": true,
-        "status": "source_only",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0059: read 0 while the panel showed OFF and 1 while it showed ON, ten times, switched through an assignment. It was not written by a host as a setting of its own."
       },
       "source_claim": {
         "source": "AEX4 local mapping and AEX4 sparse layout",
@@ -30155,6 +30509,141 @@
         "scope": "101, 77, 5 and 88 sent as stored, one value per set; not compared with the panel; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:PRESET",
+        "field": "assignment.PRESET.all_indices",
+        "finding": "F-0054",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "all 26 indices written twice to A8 and read back; restored; panel not read; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MODE",
+        "field": "assignment.MODE.preset",
+        "finding": "F-0054",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "followed all 26 PRESET writes as the guide prints; not written itself; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.TARGET.positions",
+        "finding": "F-0055",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "398 positions written to A8 and read back; restored; the range the pedal sets fits the entry; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MIN",
+        "field": "assignment.MIN.kinds",
+        "finding": "F-0056",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "eight targets of different kinds, note divisions included, written to A8 and read on the panel; restored; the swapped ends also read back at 398 targets (F-0055); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MAX",
+        "field": "assignment.MAX.kinds",
+        "finding": "F-0056",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "observed",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "eight targets of different kinds, note divisions included, written to A8 and read on the panel; restored; the swapped ends also read back at 398 targets (F-0055); one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:TARGET",
+        "field": "assignment.TARGET.trigger",
+        "finding": "F-0057",
+        "front_panel_observation": "not_tested",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "followed PRESET 10 and the effect in FX1, eight effects; not written itself; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MIN",
+        "field": "assignment.MIN.ends",
+        "finding": "F-0058",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "turned to its lowest on the panel for four targets and read; restored by the host; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MAX",
+        "field": "assignment.MAX.ends",
+        "finding": "F-0058",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "turned to its highest on the panel for four targets and read; restored by the host; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER ALL BYPASS",
+        "field": "memory.MASTER ALL BYPASS.pressed",
+        "finding": "F-0059",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "panel showed OFF and ON for 0 and 1, ten readings, switched through an assignment; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
       }
     ],
     "kind": "evidence-overlay",
@@ -31405,7 +31894,7 @@
         "classification": "inferred",
         "firmware": "unrecorded",
         "id": "F-0043",
-        "limitations": "No position between CHORUS and the last entry of an FX block has been paired with the panel. A client that ordered the list by offset and counted effect:CHORUS:?154 was one place late after CHORUS LEVEL",
+        "limitations": "No position between CHORUS and the last entry of an FX block has been paired with the panel. A client that ordered the list by offset and counted effect:CHORUS:?154 was one place late after CHORUS LEVEL. FX TYPE targets are an exception to the rule for MIN and MAX: they count in display order (F-0056)",
         "method": "The TARGET list of hungryjos/ex4-editor e609c63 was aligned entry by entry with this specification's effect definitions, and compared with every position paired so far and with targets found in stored memories",
         "related": [
           "F-0027",
@@ -31736,6 +32225,182 @@
           "read_behavior": "observed",
           "restoration": "observed",
           "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0054",
+        "limitations": "That the loaded effect decides the target of FX TRIGGER was inferred from two occasions here; F-0057 varied it. The panel was not read. A SYSTEM record was not written. This grants no write authority",
+        "method": "PRESET alone was written with ASSIGN MODE = PRESET, from 0 to 25 and back to 0, and the whole record read after each write. Values already in this specification and the guide's MODE were fixed before the reads. The record was put back and the whole temporary sound compared",
+        "related": [
+          "F-0026",
+          "F-0034",
+          "F-0044"
+        ],
+        "remaining_unknowns": [
+          "whether a SYSTEM record is filled in the same way"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. Both passes gave the same four values for every index. Indices 0, 5 to 8 and 17 agree with F-0044 and sixteen more are new. FX1 to FX4 TRIGGER gave 185, 522, 859 and 1196, FEEDBACKER TRIGGER, with OD/DS in FX1 to FX3 and REVERB in FX4, where F-0044 has 57 and 394, S-BEND TRIGGER, for FX1 and FX2. In all five loaded presets behind those two values (P099 A1, P100 A1 and A2, P101 A2, P121 A2) that FX held S-BEND",
+        "title": "Writing PRESET sets MODE, TARGET, MIN and MAX for all 26 assignment presets; the target of FX TRIGGER is not fixed",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0055",
+        "limitations": "Most targets belonged to effects that were not loaded; whether that matters was not tested. A run of equal ranges cannot show that its entries are in the right order. SYSTEM records were not written. The ranges are starting points: F-0058 has the ends the panel allows. This grants no write authority",
+        "method": "In MANUAL, MIN and MAX were swapped, then TARGET alone was written and the whole record read, for each of 398 positions: all of FX1, ten in each of FX2 to FX4, the four FUNCTION entries and all but one of the entries after FX4. The record was put back and the whole temporary sound compared",
+        "related": [
+          "F-0027",
+          "F-0043",
+          "F-0046"
+        ],
+        "remaining_unknowns": [
+          "the other positions of FX2 to FX4 and MASTER OUT LEVEL"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. The swapped values read back 398 times, so MIN above MAX is accepted, and the new TARGET replaced both 398 times. MODE stayed 0. The range is the plain range of the field, without the note divisions above it. The exceptions are in assignments.target_list.set_ranges: STEP RATE includes OFF and the divisions, OD/DS DRIVE and DELAY LEVEL start at 0, DELAY ANALOG TIME at 12, and MASTER MEM LEVEL is 0 to 100. FX TYPE gave 0 to 45 and FUNCTION 0 to 1",
+        "title": "A new assignment TARGET sets MIN and MAX to a range of its own, usually the plain range of the target field",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0056",
+        "limitations": "One target of each kind. The operator described the note symbols in words. The display-order rule rests on two values and the range 0 to 45 (F-0055). The assignment was off, so nothing shows what it does when used",
+        "method": "TARGET, MIN and MAX were written for eight FX1 targets. The operator opened the assignment screen again and typed what it showed before the expected text was given. The record was put back and the whole temporary sound compared",
+        "related": [
+          "F-0039",
+          "F-0043",
+          "F-0055"
+        ],
+        "remaining_unknowns": [
+          "what an FX TYPE assignment does when it is used, and to the parameters of the new effect"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. CHORUS RATE 109 and 112: quarter and eighth note. DELAY TIME 2010 and 2005: quarter note and eighth triplet. COMPRESSOR TONE 30 and 70: -20 and +20. PITCH SHIFT 1:PITCH 12 and 36: -12 and +12. PARA EQ LOW CUT 0 and 10: FLAT and 160Hz. CHORUS PRE-DELAY 10 and 41: 5.0ms and 20.5ms. ON/OFF 0 and 1: OFF and ON. FX TYPE 33 and 22: BASS FLANGER and GEQ, places 33 and 22 of the display order, where the stored codes 33 and 22 are PAN and CHORUS",
+        "title": "The panel shows MIN and MAX as the target field shows its value, note divisions included; an FX TYPE target counts in display order",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0057",
+        "limitations": "FX1 only; that FX2 to FX4 follow the same rule is inferred from S-BEND, OD/DS and REVERB there (F-0044, F-0054). The assignment screen was not read, and the Parameter Guide prints MOMENT for this preset where MODE was 0. This grants no write authority",
+        "method": "The operator chose eight effects for FX1 on the panel, one after another, and each was read back. The record of A8 was read before any write, then PRESET was set to 0 and to 10 and the record read again. The record was put back and the rest of the temporary sound compared",
+        "related": [
+          "F-0044",
+          "F-0047",
+          "F-0054"
+        ],
+        "remaining_unknowns": [
+          "whether a stored or SYSTEM record follows the effect",
+          "the other DELAY types",
+          "FX2 to FX4 with these effects"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. TARGET and MODE: S-BEND 57 and 1, VIBRATO 263 and 0, TREMOLO 269 and 0, SLICER 285 and 1, FEEDBACKER 185 and 1, each the effect's own TRIGGER; DELAY 318 and 1, DLY TWIST TRIGGER, with TYPE REVERSE and TWIST; CHORUS, which has none, 185 and 1. MIN 0 and MAX 1. At the five changes between effects with different targets, TARGET and MODE had changed before the host wrote",
+        "title": "The FX TRIGGER preset takes the TRIGGER of the effect in its FX, and follows when the effect is changed",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0058",
+        "limitations": "Four targets. These are the ends inside an assignment; the parameters' own screens were not turned to their ends",
+        "method": "TARGET was written for four positions. The operator turned MIN all the way down and MAX all the way up on the panel and typed what it showed, and the record was read. The record was put back and the whole temporary sound compared",
+        "related": [
+          "F-0055",
+          "F-0056"
+        ],
+        "remaining_unknowns": [
+          "whether DRIVE, DELAY LEVEL and MEM LEVEL accept 0 and ANALOG TIME less than 12 ms outside an assignment"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. MASTER MEM LEVEL 0 to 200, OD/DS DRIVE 0 to 120, DELAY LEVEL 0 to 120, DELAY ANALOG TIME 12 ms to a double whole note, stored as 12 and 1218. The pedal sets 0 to 100, 0 to 120, 0 to 120 and 12 to 1200 (F-0055)",
+        "title": "MIN and MAX of an assignment can be turned beyond the range the pedal sets with a new TARGET",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "observed",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0059",
+        "limitations": "One memory, one switch, and a target that starts at MIN. In an earlier attempt that broke off after one press the byte had also become 1, but the operator had typed OFF. That a client then reads the moved value and not the saved one follows from this for other targets by inference",
+        "method": "Read only. The operator loaded a memory, pressed the switch four times and typed the panel's value each time; the whole temporary sound was read before the first press and after each. Then another memory and the first one were loaded and the presses repeated",
+        "related": [
+          "F-0033",
+          "F-0044"
+        ],
+        "remaining_unknowns": [
+          "parameters with MIN and MAX of their own",
+          "CC sources",
+          "a stored value between MIN and MAX"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-26. A7 with PREF = MEMORY, PRESET ALL BYPASS, SOURCE PDL2, TOGGLE, MIN 0, MAX 1. The panel showed ON, OFF, ON, OFF after both loads, and MASTER ALL BYPASS (02 00 0C) read 1, 0, 1, 0, from 0 before the first press. No other byte changed",
+        "title": "A TOGGLE assignment acts at the first press after a memory is loaded, and the value it moves can be read in the temporary sound",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
         }
       }
     ],
@@ -32197,6 +32862,128 @@
           "unknowns": [
             "U-ALG-001"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.1",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:PRESET",
+            "assignment:MODE",
+            "assignment:TARGET",
+            "assignment:MIN",
+            "assignment:MAX"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0054"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0054. Decision D1: conditional. assignments.preset_records keeps the 22 fixed indices in records and lists the FX TRIGGER targets seen in by_effect with the effect that was loaded, so a client that reads only records no longer gets one target for them.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-preset-records-a8",
+          "unknowns": [
+            "U-REL-002",
+            "U-RECALL-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.1",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:TARGET",
+            "assignment:MIN",
+            "assignment:MAX"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0055"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0055. assignments.target_list.set_ranges states the rule and its exceptions. The ranges of the fields themselves are unchanged, because an assignment range does not show what the field accepts.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-target-ranges-a8",
+          "unknowns": [
+            "U-ADDR-002",
+            "U-ENC-004"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.1",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:TARGET",
+            "assignment:MIN",
+            "assignment:MAX"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0056"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0056. The uncertainty of MIN and MAX covers signed, listed, scaled, switch and note values, and assignments.target_list.fx_type_values states the display-order rule as inferred.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-panel-ranges-a8",
+          "unknowns": [
+            "U-ADDR-003"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.2",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:PRESET",
+            "assignment:TARGET",
+            "assignment:MODE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0057"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0057. The pairs seen are added to assignments.preset_records.by_effect, and trigger_rule states the rule for all four FX as inferred.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-fx-trigger-a8",
+          "unknowns": [
+            "U-REL-002"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.2",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "assignment:MIN",
+            "assignment:MAX"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0058"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0058. set_ranges keeps the ranges the pedal sets and now names the ends the panel allows. The ranges of the fields themselves are unchanged.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-range-ends-a8",
+          "unknowns": [
+            "U-ENC-004"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-26.2",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "memory:MASTER ALL BYPASS",
+            "assignment:MODE"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0059"
+          ],
+          "origin": "submission",
+          "reason": "Recorded as F-0059. MASTER ALL BYPASS, assumed by the source, is now observed with the panel.",
+          "received": "2026-12-26",
+          "submission_id": "2026-12-26-first-press-a7",
+          "unknowns": [
+            "U-REL-003"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -32353,8 +33140,10 @@
         },
         "MASTER ALL BYPASS": {
           "encoding": "u8, 0 = OFF, 1 = ON",
+          "interpretation_status": "observed",
           "offset": "02 00 0c",
-          "source_status": "assumed"
+          "source_status": "assumed",
+          "uncertainty": "F-0059: read 0 while the panel showed OFF and 1 while it showed ON, ten times, switched through an assignment. It was not written by a host as a setting of its own."
         },
         "MASTER BPM": {
           "encoding": "nib2",
@@ -33274,7 +34063,7 @@
               "kind": "readonly",
               "nibbles": 4
             },
-            "uncertainty": "F-0039, F-0043: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+            "uncertainty": "F-0039, F-0043, F-0056: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
           },
           "MIN": {
             "encoding": "nib4",
@@ -33286,7 +34075,7 @@
               "kind": "readonly",
               "nibbles": 4
             },
-            "uncertainty": "F-0039, F-0043: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value: two stored PARA EQ frequency targets hold 0 and 28, the ends of that 29-entry list. Signed and note values are untested. One pedal."
+            "uncertainty": "F-0039, F-0043, F-0056: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
           },
           "MODE": {
             "encoding": "u8: TOGGLE 0, MOMENT 1 (only with ASSIGN MODE = MANUAL)",
@@ -33301,7 +34090,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above.",
+            "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
             "values": [
               "TOGGLE",
               "MOMENT"
@@ -33324,7 +34113,7 @@
               "kind": "list",
               "values": "self"
             },
-            "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record.",
+            "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record. F-0054: written alone, every index from 0 to 25 set MODE, TARGET, MIN and MAX, listed in assignments.preset_records.",
             "values": [
               "ALL BYPASS",
               "MEMORY É",
@@ -33463,7 +34252,7 @@
               "kind": "readonly",
               "nibbles": 4
             },
-            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index."
+            "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index. F-0055: a new TARGET also sets MIN and MAX; see target_list.set_ranges."
           },
           "WAVE FORM": {
             "encoding": "u8: SAW 0, TRI 1, SINE 2",
@@ -33504,7 +34293,106 @@
           }
         },
         "preset_records": {
-          "_doc": "MODE, TARGET, MIN and MAX as stored or loaded with each PRESET index while ASSIGN MODE = PRESET (F-0044). Only the indices listed were seen.",
+          "_doc": "MODE, TARGET, MIN and MAX that go with each PRESET index while ASSIGN MODE = PRESET (F-0044, F-0054). records holds the 22 indices with one combination. FX1 to FX4 TRIGGER (10 to 13) were seen with different targets, listed in by_effect with the effect that FX held.",
+          "by_effect": [
+            {
+              "effect": "S-BEND",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 57
+            },
+            {
+              "effect": "OD/DS",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 185
+            },
+            {
+              "effect": "VIBRATO",
+              "max": 1,
+              "min": 0,
+              "mode": 0,
+              "preset": 10,
+              "target": 263
+            },
+            {
+              "effect": "TREMOLO",
+              "max": 1,
+              "min": 0,
+              "mode": 0,
+              "preset": 10,
+              "target": 269
+            },
+            {
+              "effect": "SLICER",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 285
+            },
+            {
+              "effect": "DELAY",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 318
+            },
+            {
+              "effect": "CHORUS",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 185
+            },
+            {
+              "effect": "FEEDBACKER",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 10,
+              "target": 185
+            },
+            {
+              "effect": "S-BEND",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 11,
+              "target": 394
+            },
+            {
+              "effect": "OD/DS",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 11,
+              "target": 522
+            },
+            {
+              "effect": "OD/DS",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 12,
+              "target": 859
+            },
+            {
+              "effect": "REVERB",
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 13,
+              "target": 1196
+            }
+          ],
+          "by_effect_uncertainty": "F-0054, F-0057: the pairs seen on the pedal. trigger_rule states the rule they follow.",
           "interpretation_status": "observed",
           "records": [
             {
@@ -33513,6 +34401,34 @@
               "mode": 0,
               "preset": 0,
               "target": 1379
+            },
+            {
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 1,
+              "target": 0
+            },
+            {
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 2,
+              "target": 1
+            },
+            {
+              "max": 1,
+              "min": 0,
+              "mode": 0,
+              "preset": 3,
+              "target": 2
+            },
+            {
+              "max": 1,
+              "min": 0,
+              "mode": 1,
+              "preset": 4,
+              "target": 3
             },
             {
               "max": 1,
@@ -33545,16 +34461,30 @@
             {
               "max": 1,
               "min": 0,
-              "mode": 1,
-              "preset": 10,
-              "target": 57
+              "mode": 0,
+              "preset": 9,
+              "target": 1352
             },
             {
               "max": 1,
               "min": 0,
-              "mode": 1,
-              "preset": 11,
-              "target": 394
+              "mode": 0,
+              "preset": 14,
+              "target": 1362
+            },
+            {
+              "max": 1,
+              "min": 0,
+              "mode": 0,
+              "preset": 15,
+              "target": 1366
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 0,
+              "preset": 16,
+              "target": 1360
             },
             {
               "max": 100,
@@ -33562,9 +34492,106 @@
               "mode": 1,
               "preset": 17,
               "target": 1370
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 18,
+              "target": 176
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 19,
+              "target": 513
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 20,
+              "target": 850
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 21,
+              "target": 1187
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 22,
+              "target": 63
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 23,
+              "target": 400
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 24,
+              "target": 737
+            },
+            {
+              "max": 100,
+              "min": 0,
+              "mode": 1,
+              "preset": 25,
+              "target": 1074
             }
           ],
-          "source_status": "unknown"
+          "source_status": "unknown",
+          "trigger_rule": {
+            "_doc": "The target and MODE of FX1 to FX4 TRIGGER (presets 10 to 13) for the effect that FX holds. target_label is an entry of target_list.fx, in the part of that FX. The pedal changes TARGET and MODE by itself when the effect changes. MIN is 0 and MAX 1.",
+            "effects": [
+              {
+                "effect": "S-BEND",
+                "mode": 1,
+                "target_label": "SBEND TRIGGER"
+              },
+              {
+                "effect": "FEEDBACKER",
+                "mode": 1,
+                "target_label": "FEEDBACKER TRIGGER"
+              },
+              {
+                "effect": "VIBRATO",
+                "mode": 0,
+                "target_label": "VIBRATO TRIGGER"
+              },
+              {
+                "effect": "TREMOLO",
+                "mode": 0,
+                "target_label": "TREMOLO TRIGGER"
+              },
+              {
+                "effect": "SLICER",
+                "mode": 1,
+                "target_label": "SLICER TRIGGER"
+              },
+              {
+                "effect": "DELAY",
+                "mode": 1,
+                "target_label": "DLY TWIST TRIGGER"
+              }
+            ],
+            "interpretation_status": "inferred",
+            "otherwise": {
+              "mode": 1,
+              "target_label": "FEEDBACKER TRIGGER"
+            },
+            "uncertainty": "F-0057: seen in FX1 with eight effects, and in FX2 to FX4 only with S-BEND, OD/DS and REVERB; the rest follows from the four equal parts of the list. DELAY was tried with TYPE REVERSE and TWIST. A SYSTEM record and a stored record were not tried."
+          }
         },
         "target_list": {
           "_doc": "TARGET positions in order. 0-3 are FUNCTION, then each FX has fx_stride entries from fx_first, the same list for FX1 to FX4, then after_fx. Labels follow the source; definition_ref names the field the entry controls, and null marks an entry with no parameter definition.",
@@ -35052,9 +36079,79 @@
           ],
           "fx_first": 4,
           "fx_stride": 337,
+          "fx_type_values": {
+            "_doc": "MIN and MAX of an FX TYPE target count positions in effects.fx_type_display_order, not the stored codes of effects.fx_types.",
+            "interpretation_status": "inferred",
+            "uncertainty": "F-0056: 33 and 22 showed BASS FLANGER and GEQ on the panel, and the range 0 to 45 fits the 46 names. What the assignment does when used is untested."
+          },
+          "set_ranges": {
+            "_doc": "MIN and MAX the pedal sets when TARGET changes (F-0055). It sets the ends of the plain range of the entry's own field: raw_range, the first and last item of a list, or 0 and 1 for a switch. special_values such as note divisions are left out but are valid in MIN and MAX. The entries here are the exceptions. A label holds for all four FX.",
+            "exceptions": [
+              {
+                "definition_ref": null,
+                "label": "FX TYPE",
+                "max": 45,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:OD/DS:DRIVE",
+                "label": "OD/DS DRIVE",
+                "max": 120,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:FLANGER:STEP RATE",
+                "label": "FLANGER STEP RATE",
+                "max": 119,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:BASS FLANGER:STEP RATE",
+                "label": "B.FLANGER STEP RATE",
+                "max": 119,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:PHASER:STEP RATE",
+                "label": "PHASER STEP RATE",
+                "max": 119,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:BASS PHASER:STEP RATE",
+                "label": "B.PHASER STEP RATE",
+                "max": 119,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:DELAY:LEVEL",
+                "label": "DLY STD EFFECT LEVEL",
+                "max": 120,
+                "min": 0
+              },
+              {
+                "definition_ref": "effect:DELAY:ANALOG TIME",
+                "label": "DLY ANALOG TIME",
+                "max": 1200,
+                "min": 12
+              },
+              {
+                "definition_ref": "memory:MASTER MEM LEVEL",
+                "label": "MASTER MEM LEVEL",
+                "max": 100,
+                "min": 0
+              }
+            ],
+            "functions": {
+              "max": 1,
+              "min": 0
+            },
+            "interpretation_status": "observed",
+            "uncertainty": "Written from a host to one temporary record; MASTER OUT LEVEL and most positions of FX2 to FX4 were not tried. Whether the fields themselves reach these ends is unknown. The range set is a starting point, not a limit. Turned to their ends on the panel (F-0058), MIN and MAX went from 0 to 200 for MASTER MEM LEVEL, 0 to 120 for OD/DS DRIVE and DELAY LEVEL, and 12 to the last note division (1218) for DELAY ANALOG TIME."
+          },
           "source": "hungryjos/ex4-editor e609c63 targets.json (MIT), the Parameter Guide's TARGET list",
           "source_status": "confirmed",
-          "uncertainty": "F-0027, F-0039, F-0043: 20 positions were paired with the panel or a guide preset, including the last entry of FX1 and FX4. Positions between CHORUS and the last entry of an FX block rest on the source's list. Stored targets 57, 394, 1135 and 1138 agree with it."
+          "uncertainty": "F-0027, F-0039, F-0043, F-0055, F-0056: 20 positions were paired with the panel or a guide preset, including the last entry of FX1 and FX4, and eight were compared later, DELAY TIME after the CHORUS entries among them. For 398 positions, all of FX1 among them, the range the pedal sets fits the entry. Neighbours with the same range could still be exchanged. Stored targets 57, 394, 1135 and 1138 agree with the list."
         }
       },
       "kind": "assignments",
@@ -41359,8 +42456,10 @@
           },
           "MASTER ALL BYPASS": {
             "encoding": "u8, 0 = OFF, 1 = ON",
+            "interpretation_status": "observed",
             "offset": "02 00 0c",
-            "source_status": "assumed"
+            "source_status": "assumed",
+            "uncertainty": "F-0059: read 0 while the panel showed OFF and 1 while it showed ON, ten times, switched through an assignment. It was not written by a host as a setting of its own."
           },
           "MASTER BPM": {
             "encoding": "nib2",
@@ -42702,7 +43801,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-23.3",
+  "revision": "2026-12-26.2",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

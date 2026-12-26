@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26
+
+- Added F-0057, F-0058 and F-0059 from three more workbench submissions, all accepted. `assignments.preset_records` gains the FX TRIGGER targets of six more effects and `trigger_rule`, which states how the effect decides TARGET and MODE. **With VIBRATO and TREMOLO that MODE is TOGGLE.** `set_ranges` names the ends the panel allows, which go beyond the range the pedal sets. `MASTER ALL BYPASS` is now observed. Added U-REL-003; narrowed U-REL-002 and U-ENC-004. Export revision `2026-12-26.2`.
+- Added F-0054, F-0055 and F-0056 from three workbench submissions, all accepted. `assignments.preset_records.records` now holds the 22 PRESET indices with one combination. **FX1 and FX2 TRIGGER (10, 11) left `records`**: their target was seen to differ, probably with the loaded effect, and the cases seen for 10 to 13 are in the new `by_effect`. New `assignments.target_list.set_ranges` states the MIN and MAX the pedal sets with a new TARGET, and `fx_type_values` that **an FX TYPE target counts in display order, not in stored effect codes**. MIN and MAX accept note divisions. Added U-REL-002 and U-ENC-004 and narrowed U-ADDR-002 and U-ADDR-003. Export revision `2026-12-26.1`.
+
 ## 2026-12-23
 
 - Added F-0053 from AEX4: an effect change with its complete parameter block, sent to the temporary sound, matched the panel and was heard, and was put back exactly. Ledger entry `2026-12-23-aex4-temporary-effect-change`. No definition changed. Export revision `2026-12-23.3`.
