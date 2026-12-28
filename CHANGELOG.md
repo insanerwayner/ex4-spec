@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27
+
+- Added F-0062 and F-0063 from a workbench handoff, accepted. **A memory can be loaded over SysEx so that the pedal sends its MEMORY MIDI**: with `7F 00 00 01` at 1, its number written to `7F 00 01 00`. New region `memory select command`; `attachment candidate` is now observed. A write to `00 00 00 00` changes only the number. An assignment with MEMORY up, moved by a CC, sends the MIDI too (operator statement). Narrowed U-ADDR-001, U-MIDI-002 and U-WRITE-001. No write authority follows. Export revision `2026-12-27.1`.
+
 ## 2026-12-26
 
 - Added F-0061 from a workbench submission, accepted. An assignment to FX TYPE changes only the effect code of its FX; the settings of both effects stay. `assignments.target_list.fx_type_values` states it. Narrowed U-ADDR-003 and U-ALG-001. Export revision `2026-12-26.4`.

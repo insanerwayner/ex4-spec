@@ -149,7 +149,7 @@
     "regions": [
       {
         "base": "00 00 00 00",
-        "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write is untested",
+        "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write changes the number and what the screen shows of it, and loads nothing (F-0062)",
         "name": "current memory",
         "status": "observed"
       },
@@ -186,9 +186,15 @@
       },
       {
         "base": "7F 00 00 01",
-        "description": "one existing one-byte read returned zero; attachment meaning and writes are unknown",
+        "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). What else it changes is unknown",
         "name": "attachment candidate",
-        "status": "unknown"
+        "status": "observed"
+      },
+      {
+        "base": "7F 00 01 00",
+        "description": "two bytes, the first 0 and the second the number of a user memory, 0-127 = U001-U128: loads it while 7F 00 00 01 is 1, sends its MEMORY MIDI and then the whole temporary sound as DT1 frames; the number at 00 00 00 00 stays and is written separately (F-0062)",
+        "name": "memory select command",
+        "status": "observed"
       }
     ],
     "schema_version": "1.0"
@@ -32890,6 +32896,70 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0062",
+        "limitations": "One pedal, firmware unrecorded; four commands, to three user memories. Loading U007 with the byte at 0 is the only negative case. The first byte was always 0, so numbers above 127 and the preset memories are untested. After the first command the stored memories were not compared, apart from U004 later. Unsaved changes in the temporary sound are lost, as with any load. An SY-1000 has commands that save, initialize, insert and exchange patches at 04, 06, 08 and 0C beside this address (VController project, source claim); they were not tried here. This grants no write authority",
+        "method": "The operator chose two user memories on the pedal, which gave the sound and the messages to compare with. The host then sent single DT1 writes, listened, and read the number, the whole temporary sound and the editor-mode byte; the operator typed what the screen showed. In the last run the stored contents of four memories were compared before and after each trial",
+        "related": [
+          "F-0019",
+          "F-0037",
+          "F-0038",
+          "F-0042",
+          "F-0048"
+        ],
+        "remaining_unknowns": [
+          "preset memories and the first byte of the command",
+          "what else the pedal sends or does while 7F 00 00 01 is 1",
+          "whether 7F 00 00 01 returns to 0 after a disconnect or power cycle",
+          "whether the pedal ever ignores the command, as with a Program Change"
+        ],
+        "scope": "One pedal, through a USB MIDI router, four runs on 2026-12-27. (1) 00 04-style nibble pairs written to 00 00 00 00, with 7F 00 00 01 at 0 and at 1: the number read back and the screen showed it, but the name, the temporary sound and the MIDI output did not change. (2) 7F 00 00 01 took 1 and 0 and read back; the write alone was followed by no message. (3) With it at 1, the two bytes 00 nn at 7F 00 01 00, nn = memory number from 0, loaded U004 once and U005 twice: the temporary sound equalled the one loaded by hand in all 30 blocks. The number at 00 00 00 00 did not change with it (screen: U002 with the name of U004). (4) After a write of the number and then the command, number, name and sound agreed. (5) The command for the memory that was loaded already gave the same messages again. (6) After the command the pedal sent the same Program Change and CC messages as when that memory was chosen by hand, and then, unasked, one DT1 for each of the 30 preset blocks at 30 00 00 00, equal to the stored memory after both commands for U005, where it was compared. (7) With 7F 00 00 01 at 0 the command had no effect: no load, no message. The stored contents of U004 to U007 did not change",
+        "title": "With 7F 00 00 01 set to 1, a memory number written to 7F 00 01 00 loads that memory, and the pedal sends its MEMORY MIDI and the whole sound; a write to 00 00 00 00 changes only the number",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench, operator statement",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0063",
+        "limitations": "Nothing was recorded or read; one statement. The messages themselves were not seen",
+        "method": "The operator gave an assignment the preset MEMORY up with a CC from a MIDI controller as its source, pressed the controller once, and looked at the pedal and at a second pedal that follows its MIDI",
+        "related": [
+          "F-0034",
+          "F-0042",
+          "F-0062"
+        ],
+        "remaining_unknowns": [
+          "the messages sent",
+          "MEMORY down and MEMORY/MANUAL"
+        ],
+        "scope": "One pedal, 2026-12-27. The EX-4 went to the next memory, and the pedal behind it changed its own memory",
+        "title": "An assignment with the preset MEMORY up, moved by a CC from another device, loads the next memory and the pedal sends that memory's MIDI",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "unknown",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -33514,6 +33584,25 @@
             "U-ADDR-003",
             "U-ALG-001",
             "U-REL-003"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-27.1",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0062",
+            "F-0063"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0062 and F-0063. Prose, because the addresses are not fields with a definition. The region at 7F 00 00 01 is no longer of unknown meaning, and the region at 7F 00 01 00 is new. Neither is given write authority.",
+          "received": "2026-12-27",
+          "submission_id": "2026-12-27-memory-select",
+          "unknowns": [
+            "U-ADDR-001",
+            "U-MIDI-002",
+            "U-WRITE-001"
           ]
         }
       ],
@@ -34511,7 +34600,7 @@
       "regions": [
         {
           "base": "00 00 00 00",
-          "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write is untested",
+          "description": "two nibbles, most significant first: the number of the loaded memory, 0-127 = U001-U128 and 128-255 = P001-P128 (F-0037); a write changes the number and what the screen shows of it, and loads nothing (F-0062)",
           "name": "current memory",
           "status": "observed"
         },
@@ -34548,9 +34637,15 @@
         },
         {
           "base": "7F 00 00 01",
-          "description": "one existing one-byte read returned zero; attachment meaning and writes are unknown",
+          "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). What else it changes is unknown",
           "name": "attachment candidate",
-          "status": "unknown"
+          "status": "observed"
+        },
+        {
+          "base": "7F 00 01 00",
+          "description": "two bytes, the first 0 and the second the number of a user memory, 0-127 = U001-U128: loads it while 7F 00 00 01 is 1, sends its MEMORY MIDI and then the whole temporary sound as DT1 frames; the number at 00 00 00 00 stays and is written separately (F-0062)",
+          "name": "memory select command",
+          "status": "observed"
         }
       ],
       "schema_version": "1.0"
@@ -44076,7 +44171,7 @@
       "semantics": {
         "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
         "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
-        "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
+        "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes. A Program Change from the host sends no MEMORY MIDI (F-0042) and is sometimes ignored (F-0048). The memory select command at 7F 00 01 00 loads a user memory as well and does send its MEMORY MIDI, but only while 7F 00 00 01 is 1, and it leaves the number at 00 00 00 00 as it was; a client that uses it writes that number too, and judges the load by reading the sound (F-0062). This is evidence, not permission.",
         "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
       },
       "transport": {
@@ -44613,7 +44708,7 @@
     "semantics": {
       "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
       "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
-      "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes.",
+      "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes. A Program Change from the host sends no MEMORY MIDI (F-0042) and is sometimes ignored (F-0048). The memory select command at 7F 00 01 00 loads a user memory as well and does send its MEMORY MIDI, but only while 7F 00 00 01 is 1, and it leaves the number at 00 00 00 00 as it was; a client that uses it writes that number too, and judges the load by reading the sound (F-0062). This is evidence, not permission.",
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
     "transport": {
@@ -44698,7 +44793,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-26.4",
+  "revision": "2026-12-27.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
