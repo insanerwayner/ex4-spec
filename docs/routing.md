@@ -20,4 +20,4 @@ The second code byte is 1 where the inputs are separate and the third where the 
 
 ## Writes
 
-Complete copies of a memory's routing, and copies with the blocks in a new order, were accepted in stored memories (F-0041, F-0045, F-0050). Composed, partial or inconsistent routing is untested. Routing writes remain blocked by this specification. See `spec/routing.yaml`, `research/unknowns.yaml`, and [contradictions.md](../research/contradictions.md).
+Complete copies of a memory's routing, and copies with the blocks in a new order, were accepted in stored memories (F-0041, F-0045, F-0050). Composed, partial or inconsistent routing is untested. Routing writes remain blocked by this specification. See `spec/routing.yaml`, [open questions](../research/open-questions.md) and [corrected readings](../findings/contradictions.md).

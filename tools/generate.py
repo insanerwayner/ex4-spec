@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic JSON, CSV, Markdown, and coverage generation."""
+"""Deterministic generation of the export, the readable pages, CSV and coverage."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from common import ROOT, definition_rows, dump_data, evidence_data, finding_data, intake_data, load_data, load_revision, normalized_definitions, spec_files
+from reference import pages
 
 
 def load_modules():
@@ -90,17 +91,6 @@ def csv_text(modules):
     return output.getvalue()
 
 
-def markdown_text(modules):
-    lines = ["# Generated parameter reference", "", "Generated from the authoritative `spec/` modules with field-level evidence joins.", "", "| Domain | Family | Field | Address space | Offset | Width | Encoding | Source | Interpretation | Evidence |", "| --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- |"]
-    for row in rows(modules):
-        limits = ""
-        if row["minimum"] != "" or row["maximum"] != "":
-            limits = f"{row['minimum']}–{row['maximum']}"
-        cells = [str(row[key]).replace("|", "\\|") for key in ("domain", "family", "field", "address_space", "offset", "length", "encoding", "source_status", "interpretation_status", "evidence_findings")]
-        lines.append("| " + " | ".join(cells) + " |")
-    return "\n".join(lines) + "\n"
-
-
 def coverage_text(modules):
     fields = rows(modules)
     source = {}
@@ -158,7 +148,7 @@ def coverage_text(modules):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["json", "canonical", "csv", "markdown", "coverage", "check"])
+    parser.add_argument("command", choices=["json", "canonical", "csv", "coverage", "docs", "check"])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     modules = load_modules()
@@ -166,15 +156,18 @@ def main(argv=None):
         text = dump_data(export_mapping(modules))
     elif args.command == "csv":
         text = csv_text(modules)
-    elif args.command == "markdown":
-        text = markdown_text(modules)
     elif args.command == "coverage":
         text = coverage_text(modules)
+    elif args.command == "docs":
+        for name, page in pages(modules).items():
+            write(ROOT / name, page)
+            print(ROOT / name)
+        return 0
     else:
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            expected = {"json": dump_data(export_mapping(modules)), "csv": csv_text(modules), "markdown": markdown_text(modules), "coverage": coverage_text(modules)}
+            expected = {"json": dump_data(export_mapping(modules)), "csv": csv_text(modules), "coverage": coverage_text(modules)}
             for name, content in expected.items():
                 first = base / f"{name}.out"
                 second = base / f"{name}.out2"
@@ -187,7 +180,11 @@ def main(argv=None):
         if committed.exists() and committed.read_text(encoding="utf-8") != expected["json"]:
             print("canonical/ex4-spec.json is not current; run: python tools/generate.py canonical --output canonical/ex4-spec.json", file=sys.stderr)
             return 1
-        print("deterministic generation checks passed; canonical export is current")
+        for name, page in pages(modules).items():
+            if not (ROOT / name).exists() or (ROOT / name).read_text(encoding="utf-8") != page:
+                print(f"{name} is not current; run: python tools/generate.py docs", file=sys.stderr)
+                return 1
+        print("deterministic generation checks passed; canonical export and generated pages are current")
         return 0
     if args.output is None:
         sys.stdout.write(text)

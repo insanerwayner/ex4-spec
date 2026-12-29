@@ -1,73 +1,63 @@
-# BOSS EX-4 MIDI and SysEx specification
+# BOSS EX-4 MIDI and SysEx reference
 
-This repository is an unofficial, developer-oriented reference for the BOSS EX-4. It consolidates only knowledge already recorded in the local AEX4 research project as of 2026-12-18. It is independent of BOSS and Roland, and does not claim vendor approval.
+How to talk to a BOSS EX-4 over MIDI: the messages, the address of every known setting, and what the pedal does with them. For people who write editors, controllers and tools.
 
-The reference currently documents:
+Unofficial, and not connected with BOSS or Roland.
 
-- Roland-style SysEx framing, RQ1 and DT1, checksums, seven-bit bytes, and four-byte base-128 addresses.
-- The sparse TEMP and stored-memory layout, source mapping labels, common encodings, value tables, effect families, algorithms, parameter banks, MEMORY MIDI, assignments, and SYSTEM fields.
-- Sanitized AEX4 findings F-0001 through F-0020, including the verified temporary-only write cases and the routing/STRUCTURE correction, and read-only verification-workbench findings F-0021 through F-0027 (memory extent width, A/B BALANCE display, nibble order, system assignment, assignment unit layout, assignment mode offsets, assignment TARGET position).
-- A separate evidence model for source provenance, independent observation, display correlation, temporary writes, restoration, persistence, and audio behavior.
-- Known unknowns, contradictions, blocked operations, and publication gaps.
-- A sanitized E4 qualification summary: 44 direct field/slot demonstrations, 44 temporary edits, 44 restorations, and byte-identical final comparisons.
+## Read your first setting
 
-The reference deliberately does not document personal captures, preset or song names, raw hardware journals, private qualification ledgers, credentials, serial numbers, proprietary manuals, or personal filesystem paths. It also does not grant permission to write a device. Routing, SYSTEM, stored-memory, GEAR SUITE, bulk-load, and persistent operations remain blocked or unverified where the research records say so.
-
-## Confidence and provenance
-
-Every structured module has a `provenance` object. Mapping entries retain `source_status` from the AEX4 source mapping (`confirmed`, `assumed`, or `unknown`). Findings use a separate classification vocabulary: `unknown`, `hypothesis`, `inferred`, `documented`, `observed`, `replicated`, and `disputed`.
-
-These axes are intentionally not merged. An upstream `confirmed` label is not independent hardware verification. A field can have a known address but unknown meaning, a documented encoding but no display correlation, or a temporary write verification without persistent-write evidence.
-
-The original imported mapping revision is recorded as `hungryjos/ex4-editor` `804ca6c`; the local AEX4 mapping digest and later audit interpretations are separate records. The generated developer mapping carries normalized addresses, widths, conditions, interpretation status, and joined evidence. Contradicted definitions are retained for provenance but cannot be consumed as authoritative.
-
-## Consume and generate
-
-The versioned consumer artifact is `canonical/ex4-spec.json`. It is implementation-independent and preserves source status, interpretation, evidence and uncertainty layers.
-
-The authoritative specification is modular YAML 1.2 in the JSON-compatible subset. The files use quoted strings for hexadecimal addresses and are parsed with duplicate-key rejection. No YAML package or network connection is required.
+Connect the pedal by USB and close every other program that uses it. On Linux with `alsa-utils`:
 
 ```sh
-python tools/validate.py
-python tools/generate.py canonical --output canonical/ex4-spec.json
-python tools/generate.py csv --output generated/parameters.csv
-python tools/generate.py markdown --output generated/parameters.md
-python tools/generate.py coverage --output generated/coverage.md
-python tools/intake.py check path/to/submission.finding.json   # review one client submission; applies no edit
-python -m unittest discover -s tests -v
+python examples/first_read.py          # lists the MIDI ports
+python examples/first_read.py PORT     # prints the name of the current sound
 ```
 
-`tools/validate.py` requires the declared `jsonschema` dependency and uses its genuine Draft 2020-12 validator for release and integration acceptance. A standard-library structural fallback is available only for explicit diagnostics with `--allow-fallback`; it never counts as full schema validation. See [docs/validation.md](docs/validation.md).
-
-Generated files are deterministic and ignored by Git. Other languages can consume the `.yaml` modules as JSON-compatible YAML or use the generated JSON export.
-
-## Repository map
+This only asks. What it sends is one message, 16 bytes from address `30 00 00 00`:
 
 ```text
-spec/          authoritative device, protocol, address, encoding, mapping, and evidence data
-schema/        JSON Schema Draft 2020-12 documents
-docs/          human-readable protocol and methodology reference; a hardware client starts at docs/interfacing.md
-findings/      sanitized, stable AEX4 finding records and contradictions
-research/      known unknowns, open questions, and coverage policy
-examples/      non-private structural examples
-tools/         offline validation and deterministic generation
-tests/         offline unittest coverage
+F0 41 10 01 06 14  11  30 00 00 00  00 00 00 10  40  F7
+Roland, EX-4       ask address      length       sum
 ```
 
-The relationship between claims is:
+The pedal answers with command `12`, the address, and the 16 letters. [first_read.py](examples/first_read.py) is one short page; `request()` and `answer()` are all another MIDI library needs.
 
-```mermaid
-flowchart LR
-  S[Source mapping labels] --> M[Structured modules]
-  H[Existing AEX4 findings] --> E[Evidence overlay]
-  M --> V[Offline validation]
-  E --> V
-  V --> G[Deterministic JSON CSV Markdown]
-  E --> U[Unknowns and contradictions]
+## Find your way
+
+| You want to | Read |
+| --- | --- |
+| Read a preset, change a sound, load a memory, save, set the memory extent | [Common tasks](docs/tasks.md) |
+| Look up a setting: address, values, how sure it is | [Parameters](docs/parameters.md) |
+| Understand the messages, addresses and checksums | [Protocol](docs/protocol.md), then [addressing](docs/addressing.md) |
+| Know where things are in a preset | [Memory layout](docs/memory-layout.md), [routing](docs/routing.md) |
+| Know how fast you can ask | [Timing](docs/timing.md) |
+| Write a program that uses this data | [`canonical/ex4-spec.json`](canonical/ex4-spec.json), and [interfacing](docs/interfacing.md) for the order to read it in |
+| See what is still unknown | [Open questions](research/open-questions.md) |
+
+## How sure is it?
+
+The list of settings came from the open-source [ex4-editor](https://github.com/hungryjos/ex4-editor). Since then many were compared with a pedal, and some were corrected. So each setting says two things: what the source claims, and what was seen since.
+
+- What was seen is a **finding**, numbered F-0001 and up, in [findings/index.yaml](findings/index.yaml): what was done, on what, and what it does not show.
+- What nobody knows yet is an **open question**, numbered like U-ENC-001.
+- What turned out wrong stays listed and marked, so that nobody finds it again: [corrected readings](findings/contradictions.md).
+
+Everything was seen on **one pedal, with firmware 1.02 0065**. Nothing here is a promise that a write is safe. [Common tasks](docs/tasks.md) says what worked and how to go back.
+
+## Work on this repository
+
+The data is in `spec/` and `findings/`, as YAML that is also valid JSON. The export, the parameter table and the open questions are made from it:
+
+```sh
+python tools/validate.py                                                  # needs the jsonschema package
+python tools/generate.py canonical --output canonical/ex4-spec.json
+python tools/generate.py docs
+python tools/generate.py check
+python -m unittest discover -s tests
 ```
 
-## Contributing later
+[CONTRIBUTING](CONTRIBUTING.md) has the rules, [methodology](docs/methodology.md) the words used for evidence, [CHANGELOG](CHANGELOG.md) the history.
 
-Contributions should add provenance and evidence rather than silently filling gaps. New protocol research, hardware access, experiments, write authorization, or publication of private material is outside this baseline. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/methodology.md](docs/methodology.md).
+## Rights
 
-This repository is a documentation baseline, not a device-control program. AEX4 remains unchanged and is not a dependency.
+The mapping it began with is under the MIT license; see [ATTRIBUTION](ATTRIBUTION.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No license is given yet for the rest ([LICENSES](LICENSES/README.md)).

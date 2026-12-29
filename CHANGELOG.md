@@ -9,6 +9,7 @@
 - Reviewed upstream `102a7e0` (was `e609c63`). Source status `assumed` to `confirmed` for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE; DELAY ANALOG TIME starts at 12 ms instead of 1. Upstream claims, not hardware evidence of ours. Its claim that the pedal rebuilds CHAIN when PLACE is written is recorded in U-REL-001.
 - **The firmware of all findings is known: 1.02 0065.** The operator had read it from the pedal and stated that it had not changed. New `device.firmware`; every finding carries the version.
 - Dutch source text is translated. **`system:FOOTSW-instelling (aan/uit)` is now `system:FOOTSW setting (on/off)`**, and `ids_vermoed` of CHAIN is `ids_presumed`. Export revision `2026-12-29.1`.
+- Documents only, the export is unchanged: a new README, [common tasks](docs/tasks.md) with the messages for each, and `examples/first_read.py`. [Parameters](docs/parameters.md), [memory layout](docs/memory-layout.md) and [open questions](research/open-questions.md) are made from the data with `tools/generate.py docs`, which replaces `markdown`, and `check` refuses them when they are out of date. `research/contradictions.md` is merged into [findings/contradictions.md](findings/contradictions.md); `docs/overview.md` is replaced by the README.
 
 ## 2026-12-28
 

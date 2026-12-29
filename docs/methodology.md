@@ -1,6 +1,6 @@
 # Methodology and evidence model
 
-This repository is a consolidation, not a research campaign. The source set was limited to local AEX4 documentation, implementation records, tests, existing mapping files, sanitized findings, and provenance notes. Existing captures were not reanalyzed for new discoveries and no device operation was performed.
+The repository began on 2026-12-18 from existing records of the AEX4 project. Since then it takes findings from programs that read and write a pedal, AEX4 and a verification workbench. It never touches a device itself.
 
 For each field, keep these questions separate:
 
@@ -13,8 +13,8 @@ For each field, keep these questions separate:
 | Numeric boundaries | unknown, documented, observed |
 | Temporary write | unknown, observed, replicated |
 | Restoration | unknown, observed, replicated |
-| Persistent write | unknown |
-| Audio behavior | unknown |
+| Persistent write | unknown, observed |
+| Audio behavior | unknown, observed |
 
 The evidence overlay additionally separates source status, semantic confidence, front-panel observation, host-issued read verification, host-issued temporary-write verification, restoration verification, persistent-write verification, audio verification, and independent replication. A front-panel observation is never represented as a host-issued write.
 

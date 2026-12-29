@@ -235,6 +235,42 @@ class OfflineSpecTests(unittest.TestCase):
             validate.validate_answers(errors)
         self.assertEqual(len(errors), 3)
 
+    def test_every_message_in_the_documents_is_valid(self):
+        found = {}
+        for path in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
+            for text in re.findall(r"F0 41 10 01 06 14(?:[ \t]+[0-9A-F]{2}\b)+", path.read_text(encoding="utf-8")):
+                data = bytes.fromhex(text)
+                self.assertEqual((data[-1], data[6] in (0x11, 0x12)), (0xF7, True), f"{path.name}: {text}")
+                body = data[7:-2]
+                self.assertEqual(checksum(list(body)), data[-2], f"{path.name}: {text}")
+                self.assertTrue(len(body) == 8 if data[6] == 0x11 else len(body) > 4, f"{path.name}: {text}")
+                found.setdefault(path.name, []).append(data)
+        self.assertGreater(len(found["tasks.md"]), 10)
+        # A two-byte setting is always asked for and written whole.
+        widths = {item["address"]["offset"].get("numeric"): item["address"]["width_bytes"] for item in normalized_definitions(self.modules) if item["domain"] == "memory"}
+        tempo = [d for d in found["tasks.md"] if d[7:11] == bytes.fromhex("30 02 00 06")]
+        self.assertEqual({d[14] if d[6] == 0x11 else len(d) - 13 for d in tempo}, {widths[address_value("02 00 06")]})
+
+    def test_the_first_read_example(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        self.addCleanup(sys.path.remove, str(ROOT / "examples"))
+        import first_read
+        asked = first_read.request("30 00 00 00", 16)
+        self.assertEqual(asked.hex(" ").upper(), "F0 41 10 01 06 14 11 30 00 00 00 00 00 00 10 40 F7")
+        name = b"FIRST SOUND     "
+        good = first_read.frame(0x12, bytes.fromhex("30 00 00 00") + name)
+        self.assertEqual(first_read.answer(asked + good, "30 00 00 00", 16), name)
+        for bad in (b"", asked, good[:-3] + bytes([good[-3] ^ 1]) + good[-2:], good[:-6] + good[-1:], first_read.frame(0x12, bytes.fromhex("30 04 00 00") + name)):
+            with self.subTest(bad=bad.hex()), self.assertRaises(ValueError):
+                first_read.answer(bad, "30 00 00 00", 16)
+
+    def test_the_parameter_page_has_every_setting(self):
+        page = (ROOT / "docs" / "parameters.md").read_text(encoding="utf-8")
+        self.assertEqual(sum(bool(re.match(r"\| (?:[0-9]+|[0-9A-F]{2} [0-9A-F]{2} [^|]+) \| +[0-9]+ \|", line)) for line in page.splitlines()), len(definition_rows(self.modules)))
+        self.assertIn("| 30 02 00 06 | 2 | MASTER BPM | 40 to 250 | as shown | compared (F-0010, F-0023, F-0039) |", page)
+        titles = {re.sub(r"[^\w-]", "", line.lstrip("# ").lower().replace(" ", "-")) for line in page.splitlines() if line.startswith("#")}
+        self.assertEqual({target for target in re.findall(r"\]\(#([^)]+)\)", page)} - titles, set())
+
     def test_validation_command(self):
         result = subprocess.run([sys.executable, str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

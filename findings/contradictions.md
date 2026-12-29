@@ -1,4 +1,6 @@
-# Contradictions and corrected interpretations
+# Corrected readings
+
+Where the pedal showed something else than the source says, or than an earlier finding. The source's own label stays in the data beside the correction. What is still disputed or open is in [open questions](../research/open-questions.md).
 
 ## STRUCTURE
 
@@ -29,3 +31,9 @@ The source one-byte read of `assignment:PREF?` (offset 5) and three-byte read of
 ## Assignment ASSIGN MODE and MODE offsets (F-0026)
 
 The source mapping places `assignment:ASSIGN MODE` at record offset 4 and `assignment:MODE` at offset 1. On slots A1, A4, A7 and A8, changing ASSIGN MODE from PRESET to MANUAL moved only offset 1, and changing MODE from TOGGLE to MOMENT moved only offset 4; each returned to baseline when the panel was restored, and the A7 predictions were fixed before the reads. The offsets are swapped, with the source offsets kept as `superseded_claim` and the source labels unchanged. The swap is observed on four of eight slots (A1, A4, A7 and A8) and applied to the shared record layout; slots A2, A3, A5 and A6 are untested. The SYSTEM-ASSIGN record shows the same alignment (byte 2 and byte 5), by inference. The MODE byte is populated in PRESET records too, so "only with ASSIGN MODE = MANUAL" describes what the panel exposes, not the stored byte.
+
+## Not settled by agreement alone
+
+- A CHAIN that reads well as a list of successors does not establish what every node is, or how the routing sounds.
+- Where NS and FV stand in stored presets fits a rule, which does not make it the rule of the firmware.
+- That RATE works the same on another BOSS model is not evidence for the EX-4.

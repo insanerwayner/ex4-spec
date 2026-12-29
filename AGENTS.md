@@ -23,6 +23,7 @@ From this repository, edit the modular YAML and evidence files, then run:
 cd ~/Projects/boss-ex4-spec
 python tools/validate.py
 python tools/generate.py canonical --output canonical/ex4-spec.json
+python tools/generate.py docs
 python tools/generate.py check
 python -m unittest discover -s tests -v
 ```

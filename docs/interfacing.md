@@ -9,7 +9,7 @@ This repository is the authority for how the EX-4 speaks. A client that talks to
 3. **Addresses.** Four base-128 digits, not hexadecimal arithmetic: [addressing.md](addressing.md). Where a field lives, how wide it is and how repeated records are laid out are in `definitions[].address` and [memory-layout.md](memory-layout.md).
 4. **A field.** For any field, `definitions[]` gives the source claim, the specification's interpretation and the evidence references as three separate things. Do not read the source label as verification.
 5. **How well it is known.** Look up the field's findings in `findings/index.yaml` (scope, limitations, verification axes) and its unknowns in `research/unknowns.yaml`. A known unknown is an answer; it means the specification cannot tell you yet.
-6. **What may be sent.** The specification authorizes no write. `protocol.semantics` states that stored-memory, SYSTEM, routing and bulk-load writes are blocked, and [bulk-dump.md](bulk-dump.md) and [bulk-load.md](bulk-load.md) say never to replay a dump. Whether a client may write a temporary field is that client's policy, bound to its own evidence.
+6. **What may be sent.** The specification authorizes no write. `protocol.semantics` states that stored-memory, SYSTEM, routing and bulk-load writes are blocked, and [bulk-dump.md](bulk-dump.md) and [bulk-load.md](bulk-load.md) say never to replay a dump. Whether a client may write a temporary field is that client's policy, bound to its own evidence. [tasks.md](tasks.md) shows the writes that were seen to work.
 
 ## Which question goes where
 

@@ -1,3 +1,3 @@
-# Research records
+# Research
 
-This directory contains sanitized inventories of unknowns, contradictions, open questions, and coverage. It intentionally contains no raw capture, hardware journal, qualification ledger, or experiment output.
+[open-questions.md](open-questions.md) is what nobody knows yet, made from `unknowns.yaml`. `coverage.md` and `e4-qualification.yaml` are summaries of earlier work.
