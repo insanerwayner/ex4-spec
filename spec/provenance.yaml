@@ -16,10 +16,11 @@
     },
     "latest_reviewed": {
       "repository": "hungryjos/ex4-editor",
-      "revision": "e609c63",
-      "reviewed": "2026-12-21",
+      "revision": "102a7e0",
+      "reviewed": "2026-12-29",
+      "reviewed_before": [{"revision": "e609c63", "reviewed": "2026-12-21"}],
       "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
-      "scope": "Ingested: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
+      "scope": "Ingested from 102a7e0: assumed-to-confirmed source status for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE, and the 12 ms minimum of DELAY ANALOG TIME. Its application code was read for one claim about CHAIN and PLACE (U-REL-001), and not copied. Ingested from e609c63: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
       "status": "upstream source revision; not independent hardware evidence"
     },
     "local_aex4_mapping": {
@@ -36,7 +37,7 @@
   "workbench_findings": {
     "role": "F-0021 through F-0027: read-only verification findings from the EX-4 verification workbench, an independent client of this specification",
     "status": "independent hardware evidence on one pedal; not an upstream source revision and not AEX4 evidence",
-    "scope": "observed against exports labelled s3, the label used until 2026-12-20 and shared by several different exports (identified by SHA-256; F-0021 to F-0025 on 2026-12-19, F-0026, F-0027 and the extensions of F-0022, F-0024 and F-0025 on 2026-12-20); the operator changed panel settings, the host sent reads only, no write, firmware unrecorded; raw captures and journals stay private"
+    "scope": "observed against exports labelled s3, the label used until 2026-12-20 and shared by several different exports (identified by SHA-256; F-0021 to F-0025 on 2026-12-19, F-0026, F-0027 and the extensions of F-0022, F-0024 and F-0025 on 2026-12-20); the operator changed panel settings, the host sent reads only, no write, firmware 1.02 0065; raw captures and journals stay private"
   },
   "claim_layers": [
     "source_claim",

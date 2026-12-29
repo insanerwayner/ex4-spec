@@ -189,6 +189,20 @@ def special_values(ui: dict[str, Any], tables: dict[str, Any]) -> dict[str, str]
     return result or None
 
 
+def interpretation_of(row: dict[str, Any], evidence: list[dict[str, Any]]) -> tuple[str, str]:
+    """(status, basis) of the specification's reading of a field.
+
+    A status written in the module is a decision and wins. Otherwise a field is `correlated` when it was read on a pedal and
+    its value matched what the panel showed or the pedal sent, which is what the evidence overlay records as semantic
+    confidence. Deriving this keeps the label from falling behind the evidence. All else rests on the source alone.
+    """
+    if "interpretation_status" in row:
+        return row["interpretation_status"], "decision"
+    if any(e.get("semantic_confidence") == "correlated" and e.get("host_read") in {"verified", "observed", "replicated"} for e in evidence):
+        return "correlated", "evidence"
+    return "source_only", "source"
+
+
 def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
     """Return stable field-level records for clients and coverage, with evidence joined by reference."""
     joined = evidence_index()
@@ -203,8 +217,8 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
         else:
             offset = {"representation": "relative-bytes", "numeric": raw_offset, "width_bytes": 1}
             space = {"memory-midi": "memory-midi-record", "assignment": "assignment-record", "effect": "effect-parameter-block"}.get(row["domain"], row["domain"])
-        width = row.get("length", 1)
         ui = row.get("ui") if isinstance(row.get("ui"), dict) else {}
+        width = row.get("length") or ui.get("nibbles") or 1      # one nibble per byte on the wire
         display_range = ui.get("min"), ui.get("max")
         if display_range == (None, None) and isinstance(row.get("range"), list) and len(row["range"]) == 2:
             display_range = tuple(row["range"])
@@ -223,7 +237,7 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
             "enumeration": row.get("values"),
             "special_values": special_values(ui, tables),
         }
-        interpretation_status = row.get("interpretation_status", "source_only")
+        interpretation_status, basis = interpretation_of(row, joined.get(source_id, []))
         module_kind = {"memory": "memory", "memory-midi": "memory-midi", "assignment": "assignments", "effect": "effects", "system": "system"}.get(row["domain"], row["domain"])
         item = {
             "id": source_id,
@@ -234,7 +248,7 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
             "encoding": encoding,
             "condition": row.get("condition") or ({"only_for": row["only_for"]} if "only_for" in row else None),
             "source_claim": {"status": row.get("source_status"), "source": modules.get(module_kind, {}).get("provenance", {}).get("source")},
-            "interpretation": {"status": interpretation_status, "authoritative": row.get("authoritative", interpretation_status != "contradicted"), "superseded_by": row.get("superseded_by"), "uncertainty": row.get("uncertainty")},
+            "interpretation": {"status": interpretation_status, "basis": basis, "authoritative": row.get("authoritative", interpretation_status != "contradicted"), "superseded_by": row.get("superseded_by"), "uncertainty": row.get("uncertainty")},
             "evidence_refs": [{"finding": e.get("finding"), "field": e.get("field"), "scope": e.get("scope")} for e in joined.get(source_id, [])],
         }
         result.append(item)

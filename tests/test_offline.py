@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -212,6 +213,27 @@ class OfflineSpecTests(unittest.TestCase):
         validate_evidence(self.modules, errors)
         self.assertEqual(errors, [])
         self.assertEqual(load_data(ROOT / "research" / "unknowns.yaml")["items"][-1]["id"], "U-PERSIST-001")
+
+    def test_width_follows_the_nibbles_and_the_label_the_evidence(self):
+        by_id = {item["id"]: item for item in normalized_definitions(self.modules)}
+        self.assertEqual({key: by_id[key]["address"]["width_bytes"] for key in ("memory:MASTER BPM", "memory-midi:PC#", "system:OUT LEVEL", "memory:CHAIN", "assignment:TARGET")},
+                         {"memory:MASTER BPM": 2, "memory-midi:PC#": 2, "system:OUT LEVEL": 2, "memory:CHAIN": 16, "assignment:TARGET": 4})
+        self.assertEqual({key: (by_id[key]["interpretation"]["status"], by_id[key]["interpretation"]["basis"])
+                          for key in ("assignment:MODE", "effect:AC BASS:LEVEL", "memory:MIXER A LEVEL", "effect:BASS FLANGER:RATE")},
+                         {"assignment:MODE": ("observed", "decision"), "effect:AC BASS:LEVEL": ("correlated", "evidence"),
+                          "memory:MIXER A LEVEL": ("source_only", "source"), "effect:BASS FLANGER:RATE": ("source_only", "source")})
+
+    def test_answered_questions_point_to_later_findings(self):
+        import validate
+        errors = []
+        validate.validate_answers(errors)
+        self.assertEqual(errors, [])
+        broken = {"findings": [{"id": "F-0005", "remaining_unknowns": ["a"], "answered_later": [
+            {"question": "a", "answered_by": ["F-0004"], "answer": "x"}]}, {"id": "F-0004"}]}
+        with unittest.mock.patch.object(validate, "finding_data", return_value=broken), \
+                unittest.mock.patch.object(validate, "load_data", return_value={"items": [{"id": "U-X-001", "settled": {"by": ["F-0009"], "answer": "x"}}]}):
+            validate.validate_answers(errors)
+        self.assertEqual(len(errors), 3)
 
     def test_validation_command(self):
         result = subprocess.run([sys.executable, str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)

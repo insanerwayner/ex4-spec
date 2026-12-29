@@ -12,6 +12,11 @@
     "scope": "Unofficial developer reference; independent of BOSS and Roland",
     "usb_id": "0582:034d",
     "device_id_default": "0x10",
-    "model_id": "01 06 14"
+    "model_id": "01 06 14",
+    "firmware": {
+      "seen": ["1.02 0065"],
+      "basis": "read from the pedal by the operator, who stated on 2026-12-29 that it had not changed; every finding until then was made on this pedal",
+      "readable_over_midi": "no message that returns it is known"
+    }
   }
 }

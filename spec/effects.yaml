@@ -211,7 +211,7 @@
           "X-BASS"
         ],
         "encoding": "u8, index in values (order of the parameter guide)",
-        "source_status": "assumed",
+        "source_status": "confirmed",
         "ui": {
           "kind": "list",
           "min_index": 0,
@@ -366,7 +366,7 @@
           "BASS FUZZ"
         ],
         "encoding": "u8, index in values (order of the parameter guide)",
-        "source_status": "assumed",
+        "source_status": "confirmed",
         "ui": {
           "kind": "list",
           "min_index": 0,
@@ -1153,7 +1153,7 @@
         "offset": 310,
         "length": 4,
         "range": [
-          1,
+          12,
           1200
         ],
         "unit": "ms",
@@ -1162,9 +1162,10 @@
         ],
         "encoding": "nib4",
         "source_status": "assumed",
+        "uncertainty": "The minimum is upstream's since 102a7e0 (it was 1). Inside an assignment the pedal gave 12 as the lowest value too (F-0055, F-0058); the parameter's own screen was not turned to its end here.",
         "ui": {
           "kind": "num",
-          "min": 1,
+          "min": 12,
           "max": 1200,
           "add": 0,
           "unit": "ms",

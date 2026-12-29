@@ -20,7 +20,7 @@ This repository is the authority for how the EX-4 speaks. A client that talks to
 | What does a field mean and how is it encoded? | `definitions[]` (check `encoding.special_values` before calling a raw value outside `raw_range` invalid), `enumerations`, `encodings` |
 | Is that verified, and how far? | `findings`, `evidence`, [methodology.md](methodology.md) |
 | What does the pedal do over time on the wire? | [timing.md](timing.md), `protocol.transport`, unknown `U-PROTO-001` |
-| Does the answer depend on firmware? | [firmware.md](firmware.md); most findings record it as unrecorded |
+| Does the answer depend on firmware? | [firmware.md](firmware.md); all findings are from 1.02 0065, and no other version was tested |
 | What can I publish about what I saw? | [privacy.md](privacy.md) |
 
 ## What the specification does not decide

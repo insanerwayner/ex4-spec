@@ -28,7 +28,7 @@
         },
         "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
       },
-      "FOOTSW-instelling (aan/uit)": {
+      "FOOTSW setting (on/off)": {
         "offset": "00 00 04",
         "encoding": "u8 0/1",
         "source_status": "confirmed"
@@ -80,6 +80,7 @@
       },
       "GLOBAL EQ SET1/2/3": {
         "offset": "00 30 00 / 00 40 00 / 00 50 00",
+        "length": 8,
         "encoding": "8 bytes: LOW GAIN (+20 dB), HIGH GAIN (+20), MID FREQ (FREQ_20_12k5), MID Q (EQ_Q), MID GAIN (+20), LOW CUT (FLAT_FREQ_20_12k5), HIGH CUT (FREQ_20_12k5_FLAT), LEVEL (+20)",
         "source_status": "confirmed"
       },

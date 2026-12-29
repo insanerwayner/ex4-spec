@@ -14,7 +14,7 @@
       "name": {
         "offset": "00 00 00",
         "length": 16,
-        "encoding": "ascii, rechts aangevuld met spaties",
+        "encoding": "ascii, padded with spaces on the right",
         "source_status": "confirmed"
       },
       "MASTER MEM LEVEL": {
@@ -43,7 +43,7 @@
       },
       "MASTER KEY": {
         "offset": "02 00 08",
-        "encoding": "u8, chromatisch",
+        "encoding": "u8, chromatic",
         "values": [
           "C (Am)",
           "C# (A#m)",
@@ -58,7 +58,7 @@
           "Bb (Gm)",
           "B (G#m)"
         ],
-        "source_status": "assumed",
+        "source_status": "confirmed",
         "ui": {
           "kind": "list",
           "values": "self"
@@ -215,12 +215,13 @@
       },
       "CHAIN": {
         "offset": "00 10 00",
+        "length": 16,
         "encoding": "16 bytes: observed successor list for the on-screen block arrangement; bytes 0C-0F point to themselves in the recorded corpus; branch markers are interpreted only within the recorded scope",
         "source_status": "assumed",
         "interpretation_status": "inferred",
         "authoritative": true,
         "uncertainty": "The successor-list reading and selected branch markers are supported by corpus and on-screen observations; general placement, all node identities, and audio routing are not established.",
-        "ids_vermoed": {
+        "ids_presumed": {
           "0": "INPUT/OUTPUT (start and end of the chain)",
           "1": "FX1",
           "2": "FX2",
@@ -558,11 +559,11 @@
       "MIXER A/B BALANCE": {
         "offset": "01 60 03",
         "encoding": "u8 0-100; panel shows A:B = min(100, 2*(100-value)) : min(100, 2*value)",
-        "source_status": "assumed",
+        "source_status": "confirmed",
         "interpretation_status": "correlated",
         "superseded_claim": {
           "encoding": "u8 0-100; shown as A:B = (100-value):value",
-          "status": "contradicted by F-0022"
+          "status": "contradicted by F-0022; upstream confirmed the field, with this text, in 102a7e0"
         },
         "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved.",
         "ui": {
@@ -574,8 +575,8 @@
       },
       "MIXER SPREAD": {
         "offset": "01 60 04",
-        "encoding": "nib2, 0-200; 100 = 0:0 (midden)",
-        "source_status": "assumed",
+        "encoding": "nib2, 0-200; 100 = 0:0 (center)",
+        "source_status": "confirmed",
         "interpretation_status": "correlated",
         "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved.",
         "ui": {
@@ -621,7 +622,7 @@
         },
         "type": {
           "index": 1,
-          "encoding": "typecode, zie fx_types",
+          "encoding": "type code, see fx_types",
           "source_status": "confirmed"
         }
       },

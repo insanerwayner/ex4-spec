@@ -43,6 +43,7 @@ def export_mapping(modules):
                 "observed": "seen in an observation record; scope remains limited to that record",
                 "supported": "supported by correlated evidence but not fully verified",
             },
+            "interpretation_basis": "decision: stated in the module; evidence: derived, the field was read and its value matched the panel or what the pedal sent; source: nothing independent",
             "claim_layers": "source_claim preserves upstream status; interpretation preserves the specification's authoritative reading; evidence_refs preserve independent hardware evidence",
         },
         "source_artifacts": provenance,

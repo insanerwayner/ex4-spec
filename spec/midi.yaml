@@ -77,7 +77,7 @@
       },
       "CC1#": {
         "offset": 7,
-        "encoding": "nib2, 0 = OFF, anders = CC + 1",
+        "encoding": "nib2, 0 = OFF, otherwise = CC + 1",
         "source_status": "confirmed",
         "ui": {
           "kind": "num",
@@ -101,7 +101,7 @@
       },
       "CC2#": {
         "offset": 10,
-        "encoding": "nib2, 0 = OFF, anders = CC + 1",
+        "encoding": "nib2, 0 = OFF, otherwise = CC + 1",
         "source_status": "confirmed",
         "ui": {
           "kind": "num",

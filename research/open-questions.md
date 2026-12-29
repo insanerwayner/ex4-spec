@@ -12,6 +12,6 @@ These are questions already present in the AEX4 records. They are not a new rese
 - How does an assignment start after loading when the stored value is neither MIN nor MAX, or its source is a CC (F-0059, U-REL-003)?
 - Does an assignment to FX TYPE switch on an FX that is off (F-0061), and do DRIVE, DELAY LEVEL and MASTER MEM LEVEL accept 0 on their own screens, as they do in an assignment (F-0058, U-ENC-004)?
 - Does the pedal answer a universal Identity Request (U-PROTO-003)?
-- Are there firmware-specific differences? Existing firmware identifiers are generally unrecorded.
+- Are there firmware-specific differences? All findings are from version 1.02 0065.
 
 The answers require separate approved research. This repository records them as unknown and does not infer values from raw captures.

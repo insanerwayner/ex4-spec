@@ -204,6 +204,10 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
             width = spec.get("length", 1)
             if not isinstance(width, int) or width < 1 or spec["offset"] + width > 355:
                 fail(errors, f"effects:{family}:{name}: field exceeds 355-byte parameter block")
+    for item in normalized_definitions(modules):
+        nibbles, width = item["encoding"]["nibbles"], item["address"]["width_bytes"]
+        if nibbles and nibbles != width:
+            fail(errors, f"{item['id']}: {nibbles} nibbles take {nibbles} bytes, not {width}")
     grouped: dict[tuple[str, str], list[tuple[int, int, dict[str, Any]]]] = {}
     for row in rows:
         if not isinstance(row.get("offset"), int):
@@ -226,6 +230,22 @@ def validate_definitions(modules: dict[str, Any], errors: list[str]) -> None:
                 if left_conditions and right_conditions and left_conditions.isdisjoint(right_conditions):
                     continue
                 fail(errors, f"{domain}:{family}: context-overlapping fields {left['field']} and {right['field']}")
+
+
+def validate_answers(errors: list[str]) -> None:
+    """Questions that were answered later name existing, later findings, and are not listed as open any more."""
+    findings = {item.get("id"): item for item in finding_data().get("findings", [])}
+    for key, item in findings.items():
+        for answer in item.get("answered_later", []):
+            by = answer.get("answered_by", [])
+            if not by or any(ref not in findings or ref <= key for ref in by):
+                fail(errors, f"{key}: answered_later needs findings that exist and are later, not {by}")
+            if answer.get("question") in item.get("remaining_unknowns", []):
+                fail(errors, f"{key}: {answer['question']!r} is both open and answered")
+    for item in load_data(ROOT / "research" / "unknowns.yaml").get("items", []):
+        settled = item.get("settled")
+        if settled is not None and (not settled.get("answer") or not settled.get("by") or any(ref not in findings for ref in settled["by"])):
+            fail(errors, f"{item.get('id')}: settled needs an answer and existing findings")
 
 
 def validate_evidence(modules: dict[str, Any], errors: list[str]) -> None:
@@ -469,6 +489,7 @@ def main(argv: list[str] | None = None) -> int:
     if not validate_draft_schema(generated, normalized_schema, "generated canonical export", errors):
         validate_against_schema(generated, normalized_schema, "generated canonical export", errors)
     validate_ids(errors)
+    validate_answers(errors)
     validate_evidence(modules, errors)
     validate_links(errors)
     validate_private_material(errors)

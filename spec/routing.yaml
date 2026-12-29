@@ -54,7 +54,7 @@
     },
     "interpretation": "The three-byte code fits divider/mixer properties described in the recorded BOSS Parameter Guide reading; it was not audibly or electrically verified",
     "interpretation_status": "supported",
-    "scope": "One temporary preset, one unrecorded firmware, with offline corpus correlations",
+    "scope": "One temporary preset, firmware 1.02 0065, with offline corpus correlations",
     "source_status": "supported",
     "related_findings": [
       "F-0001",

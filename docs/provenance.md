@@ -18,7 +18,7 @@ The consolidation uses these classes without silently resolving disagreements:
 | Original manufacturer documentation already recorded | `documented` source notes and the Parameter Guide reading cited by AEX4 | Summarized, not redistributed as a manual |
 | Upstream-derived mapping information | `spec/*.yaml` `provenance` and `source_status` | Preserved with attribution and not promoted to independent verification |
 | Independently discovered AEX4 findings | `findings/index.yaml` (F-0001–F-0020) | Stable finding IDs, scope, method, limitations, and verification axes |
-| Verification-workbench findings | `findings/index.yaml` (F-0021–F-0027) | Read-only hardware evidence from an independent client, one pedal, firmware unrecorded; attributed separately from AEX4 and not an upstream source revision |
+| Verification-workbench findings | `findings/index.yaml` (F-0021–F-0027) | Read-only hardware evidence from an independent client, one pedal, firmware 1.02 0065; attributed separately from AEX4 and not an upstream source revision |
 | Independently verified upstream information | Finding F-0015's local replication of the three-byte code | Marked as local evidence with its original scope |
 | Corrected interpretations | `findings/contradictions.md` and `research/contradictions.md` | Original source labels remain visible; correction is explicit |
 | Previously identified contradictions | F-0001/F-0015 and CHAIN/PLACE limits | Never silently merged |

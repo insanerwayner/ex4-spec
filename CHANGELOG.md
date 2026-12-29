@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29
+
+- **Fields of two nibbles are two bytes wide in the export.** Thirteen `nib2` definitions, MASTER BPM and MASTER MEM LEVEL among them, had `width_bytes` 1. `memory:CHAIN` is now 16 and `system:GLOBAL EQ SET1/2/3` 8 (each set). Clients that took the width from `nibbles` see no difference. U-ENC-002 is settled.
+- **The interpretation status of a field follows its evidence.** 115 fields that were read and compared with the panel or with sent MIDI were still `source_only` and are now `correlated`. The new `interpretation.basis` says whether a status is a decision, comes from the evidence, or rests on the source. Statuses written in the modules are unchanged, and the modules still do not carry the derived ones.
+- Findings have `answered_later`: which later finding answered a question they left open, for 27 findings. `remaining_unknowns` lists only what is still open. An unknown can be `settled`; U-CON-001 and U-ENC-002 are.
+- Added F-0065 from the workbench's record of 2026-12-27: the pedal once sent `7F 00 00 02` = `02` unasked. Extended U-ADDR-001.
+- Reviewed upstream `102a7e0` (was `e609c63`). Source status `assumed` to `confirmed` for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE; DELAY ANALOG TIME starts at 12 ms instead of 1. Upstream claims, not hardware evidence of ours. Its claim that the pedal rebuilds CHAIN when PLACE is written is recorded in U-REL-001.
+- **The firmware of all findings is known: 1.02 0065.** The operator had read it from the pedal and stated that it had not changed. New `device.firmware`; every finding carries the version.
+- Dutch source text is translated. **`system:FOOTSW-instelling (aan/uit)` is now `system:FOOTSW setting (on/off)`**, and `ids_vermoed` of CHAIN is `ids_presumed`. Export revision `2026-12-29.1`.
+
 ## 2026-12-28
 
 - Added F-0064 from a workbench handoff, accepted. **The host can set MEM EXTENT MIN and MAX**: the pedal takes the write at once, its switches step through the new range and wrap, and nothing else in the bytes read changed. 128 is P001. Narrowed U-ENC-001 and U-WRITE-001. No write authority follows. Export revision `2026-12-28.1`.

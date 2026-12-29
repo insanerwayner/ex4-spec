@@ -102,7 +102,7 @@
       "source_status": "confirmed"
     },
     "HARMONY": {
-      "_doc": "HARMONIST HARMONY: -2oct … +2oct in toonladderstappen (29 waarden)",
+      "_doc": "HARMONIST HARMONY: -2oct … +2oct in scale steps (29 values)",
       "values": [
         "-2oct",
         "-14th",
@@ -137,7 +137,7 @@
       "source_status": "confirmed"
     },
     "RATIO": {
-      "_doc": "COMP/LIMITER RATIO (18 waarden)",
+      "_doc": "COMP/LIMITER RATIO (18 values)",
       "values": [
         "1:1",
         "1.2:1",
@@ -200,7 +200,7 @@
       "source_status": "confirmed"
     },
     "FREQ_20_12k5": {
-      "_doc": "zoals FREQ_20_12k5_FLAT zonder FLAT (PARA EQ MID FREQ)",
+      "_doc": "as FREQ_20_12k5_FLAT without FLAT (PARA EQ MID FREQ)",
       "values": [
         "20.0Hz",
         "25.0Hz",
