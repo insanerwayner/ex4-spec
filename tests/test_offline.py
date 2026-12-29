@@ -265,6 +265,27 @@ class OfflineSpecTests(unittest.TestCase):
             with self.subTest(bad=bad.hex()), self.assertRaises(ValueError):
                 first_read.answer(bad, "30 00 00 00", 16)
 
+    def test_the_reading_example_shows_what_moved(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        self.addCleanup(sys.path.remove, str(ROOT / "examples"))
+        import read
+        self.assertEqual([read.add("30 00 31 73", n) for n in (0, 12, 13)], ["30 00 31 73", "30 00 31 7F", "30 00 32 00"])
+        self.assertEqual(read.changes("10 00 60 7F", bytes([0, 1, 2]), bytes([0, 1, 2])), [])
+        self.assertEqual(read.changes("10 00 60 7F", bytes([0, 1, 2]), bytes([0, 9, 2])), ["10 00 61 00  byte 1: 01 -> 09  (1 -> 9)"])
+
+    def test_the_readings_to_compare_are_settings_of_that_width(self):
+        page = (ROOT / "docs" / "research.md").read_text(encoding="utf-8")
+        rows = re.findall(r"\| `([0-9A-F ]+)`, (\d+) bytes? \| `([0-9A-F ]+)`", page)
+        self.assertEqual(len(rows), 5)
+        parameters = (ROOT / "docs" / "parameters.md").read_text(encoding="utf-8")
+        for address, width, expected in rows:
+            with self.subTest(address=address):
+                self.assertEqual(len(expected.split()), int(width))
+                if address.startswith("30 02 20"):
+                    self.assertIn(f"| {int(address[-2:], 16)} | {width} | ASSIGN MODE |", parameters)
+                elif address.startswith("30"):
+                    self.assertIn(f"| {address} | {width} |", parameters)
+
     def test_the_parameter_page_has_every_setting(self):
         page = (ROOT / "docs" / "parameters.md").read_text(encoding="utf-8")
         self.assertEqual(sum(bool(re.match(r"\| (?:[0-9]+|[0-9A-F]{2} [0-9A-F]{2} [^|]+) \| +[0-9]+ \|", line)) for line in page.splitlines()), len(definition_rows(self.modules)))

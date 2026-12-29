@@ -18,6 +18,4 @@ Asking sooner does not always bring the next reply sooner. In 12,774 reads on on
 
 This is close to 21 ms plus 0.32 ms per byte of the previous frame, directly connected. It appeared through a USB MIDI router too. The host was the same throughout, so a host-side cause is not excluded, and the request order was fixed.
 
-This reference is transport-independent. It does not recommend opening a port or performing a new timing experiment.
-
 Response fragmentation and interleaved realtime are stream concerns, not timing guarantees. A client should use a bounded receive deadline chosen by its transport policy, retain partial bytes for diagnostics, and never turn a timeout into a write retry. The existing records do not establish a device-wide response gap, maximum frame size, or acknowledgement size.

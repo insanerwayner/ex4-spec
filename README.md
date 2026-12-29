@@ -32,7 +32,7 @@ The pedal answers with command `12`, the address, and the 16 letters. [first_rea
 | Know where things are in a preset | [Memory layout](docs/memory-layout.md), [routing](docs/routing.md) |
 | Know how fast you can ask | [Timing](docs/timing.md) |
 | Write a program that uses this data | [`canonical/ex4-spec.json`](canonical/ex4-spec.json), and [interfacing](docs/interfacing.md) for the order to read it in |
-| See what is still unknown | [Open questions](research/open-questions.md) |
+| Find something out yourself | [Research](docs/research.md), then the [open questions](research/open-questions.md) |
 
 ## How sure is it?
 
@@ -46,6 +46,8 @@ Everything was seen on **one pedal, with firmware 1.02 0065**. Nothing here is a
 
 ## Work on this repository
 
+The most useful thing you can add is a reading from another pedal. [CONTRIBUTING](CONTRIBUTING.md) says how.
+
 The data is in `spec/` and `findings/`, as YAML that is also valid JSON. The export, the parameter table and the open questions are made from it:
 
 ```sh
@@ -56,7 +58,7 @@ python tools/generate.py check
 python -m unittest discover -s tests
 ```
 
-[CONTRIBUTING](CONTRIBUTING.md) has the rules, [methodology](docs/methodology.md) the words used for evidence, [CHANGELOG](CHANGELOG.md) the history, and [maintainers](maintainers/README.md) how it is run.
+[Methodology](docs/methodology.md) explains the words used for evidence, [CHANGELOG](CHANGELOG.md) the history, and [maintainers](maintainers/README.md) how it is run.
 
 ## Rights
 

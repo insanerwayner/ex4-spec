@@ -242,8 +242,12 @@ def validate_answers(errors: list[str]) -> None:
                 fail(errors, f"{key}: answered_later needs findings that exist and are later, not {by}")
             if answer.get("question") in item.get("remaining_unknowns", []):
                 fail(errors, f"{key}: {answer['question']!r} is both open and answered")
-    for item in load_data(ROOT / "research" / "unknowns.yaml").get("items", []):
+    unknowns = load_data(ROOT / "research" / "unknowns.yaml")
+    for item in unknowns.get("items", []):
         settled = item.get("settled")
+        if "needs_vocabulary" in unknowns and (not all(item.get(key) for key in ("question", "known")) or item.get("needs") not in unknowns["needs_vocabulary"]
+                                               or not settled and not item.get("next") or any(ref not in findings for ref in item.get("related_findings", []))):
+            fail(errors, f"{item.get('id')}: needs a question, what is known, what it takes, a next step, and existing findings")
         if settled is not None and (not settled.get("answer") or not settled.get("by") or any(ref not in findings for ref in settled["by"])):
             fail(errors, f"{item.get('id')}: settled needs an answer and existing findings")
 

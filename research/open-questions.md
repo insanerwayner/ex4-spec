@@ -1,121 +1,202 @@
 <!-- Made by tools/generate.py docs. Change the data, not this page. -->
 # Open questions
 
-What is not known about the EX-4, from [unknowns.yaml](unknowns.yaml). A finding settles a question; findings are in [index.yaml](../findings/index.yaml). An unknown byte is not a reserved byte.
+What nobody knows yet about the EX-4, sorted by what it takes to find out. [Research](../docs/research.md) shows how to do it and what to write down. The data is in [unknowns.yaml](unknowns.yaml), and the findings in [index.yaml](../findings/index.yaml).
 
-## GEAR SUITE
+## Look and read
 
-**U-GEAR-001** Region 40-43 entry structure, identities, links, favorite state, browse/recall/save semantics.
-- Next: Existing A6 offline investigation proposal; no transmissions.
+You need the pedal, its screen and [read.py](../examples/read.py). The computer writes nothing, so this is where to begin.
 
-## MEMORY MIDI
+### What does the pedal report at 7F 00 00 02, and what else does 7F 00 00 01 change?
 
-**U-MIDI-001** When Bank Select is transmitted without PC/CC and what PC OFF means; several active sets in one memory; whether Bank 128 is accepted (the panel shows the stored number and the pedal sends one less, F-0042). *See F-0007, F-0042.*
-- Next: Existing U006 observation and U003 comparison; no new listening.
+`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked; on another BOSS model that address is the running mode, tuner included (F-0065). Whether the 1 goes back to 0 after unplugging or switching off is open too.
 
-## MIDI settings and recall
+- Read one byte at 7F 00 00 02 with the pedal on its play screen, in the tuner and in a menu. This only reads.
+- Read 7F 00 00 01 after a program that set it to 1 has ended, after unplugging, and after switching off and on.
 
-**U-MIDI-002** Whether the memory select command at 7F 00 01 00 reaches the preset memories (F-0062); whether a DT1 to region 20 changes the program map; receive channel values other than 01; SYNC, TX CH = RX CH and the controller numbers of the MIDI block against the panel (F-0049). *See F-0037, F-0049, F-0062.*
-- Next: Read 10 00 60 00 to 0A beside the panel at two or more settings of each item; writes need separate approval.
+### Which of the two bytes at 10 00 60 04 and 10 00 60 05 is MIDI IN THRU, and which is USB IN THRU?
 
-**U-RECALL-001** On which condition loading a memory replaces MODE and TARGET of a MANUAL assignment with the values of its PRESET index. It did so for U125 A5 and A6 (F-0047); SYSTEM PREF is a candidate. *See F-0034, F-0044, F-0047.*
-- Next: Load U125 with SYSTEM PREF of A5 or A6 set to MEMORY on the panel and compare; no host write.
+`U-BYTE-001` They follow the two THRU settings together (F-0049). Their order is taken from the order in the Parameter Guide.
 
-## Algorithm-specific uncertainties
+- Give the two settings different values on the pedal, and read both bytes.
+- Change one of them only, and read again.
 
-**U-ALG-001** General applicability of fields when a TYPE selector changes. The guide's conditions are recorded (F-0051) but not compared with the panel. Changing the effect of a slot that was off, with its whole parameter block, worked in the temporary sound (F-0053); of a slot that is on, a host write is untested; an assignment that changed it left all settings in place (F-0061). *See F-0009, F-0012, F-0051, F-0053, F-0061.*
-- Next: Existing R6 algorithm walk and disabled-slot replacement study.
+### Does each byte of the layout code have a meaning of its own?
 
-## Incomplete enumerations
+`U-BIT-001` The three bytes together give the structure (F-0015). The second seems to say that the inputs are separate, and the third that the outputs are (F-0052).
 
-**U-ENUM-001** Algorithm-dependent COMPRESSOR parameter lists and unverified parameter values. SUSTAIN and THRESHOLD exchange places for X-BASS according to the guide (F-0051). *See F-0012, F-0051.*
-- Next: Existing algorithm enumeration walk proposal.
+- Choose each of the five structures on the pedal and listen at each input and output, one at a time.
+- Compare what is shared and what is separate with the table in docs/routing.md.
 
-**U-ENUM-002** Assignment PRESET labels MEMORY É and MEMORY Ç (indices 1 and 2) look like text artefacts of the panel's ▲ and ▼ glyphs; the panel showed ▲ at index 2 (F-0026) and ▼, as MEMORY (down), at index 1 (F-0034), so both are paired and the printed labels are kept as the source prints them. *See F-0026, F-0034.*
-- Next: None open beyond deciding whether the definition should print the panel text.
+### Which settings does the pedal show for each type of the COMPRESSOR?
 
-## Persistence
+`U-ENUM-001` The guide has THRESHOLD instead of SUSTAIN for X-BASS (F-0051). Stored presets hold values for some types that look unused (F-0012).
 
-**U-PERSIST-001** Stored-memory writes of whole preset blocks persisted across a recall and a power cycle and were reversed (F-0038). U001-U008 were written, and routing only as complete copies (F-0041). Unknown: partial-block writes, writes past U008, composed routing, SYSTEM, writing the memory while a stored change is pending, and other firmware. A second client replaced and restored U005 (F-0050). *See F-0010, F-0011, F-0038, F-0050.*
-- Next: Existing deployment gates and recovery plan.
+- Load a COMPRESSOR and step through its types on the pedal. Write down the settings of each.
+- Turn one setting per type and read the block before and after.
 
-## Protocol research questions
+### Does the pedal hide the settings that the guide limits to one type, voice or mode?
 
-**U-PROTO-001** Late traffic, exact timing bounds, and bulk-load recovery semantics: one session shows no byte after a complete reply and millisecond replies (F-0028), and a reply requested soon after another is held back in step with the previous reply's size (F-0035), but the cause of that hold, the maximum reply gap, behaviour while the pedal is busy, and the effect of host, controller, firmware and request size are unknown, and USB outages (F-0029) are not explained. *See F-0019, F-0028, F-0029, F-0031, F-0035.*
-- Next: Existing timing and synchronization records; this baseline conducts no timing work.
+`U-ALG-001` The conditions of the guide are recorded (F-0051) and not compared with the pedal. An assignment that changes the effect leaves all settings in place (F-0061). A host write of the type of an effect that is on is untested (F-0053).
 
-**U-PROTO-002** Which pedal settings produce the RQ1 echo: with MIDI IN THRU and USB IN THRU off none was seen, and with USB IN THRU set to USB OUT it came before every reply (F-0030, setting values operator-stated); the effect of MIDI IN THRU, of the MIDI OUT and MIDI&USB options, and whether malformed input is also passed through are untested; a DT1 write was echoed exactly too with USB IN THRU on (F-0032); through a USB MIDI router several reads then ended on duplicate or trailing replies, with the echo present while USB IN THRU was on and absent once it was off, before the path ran clean, and the cause is not established (F-0034). *See F-0030, F-0032, F-0034.*
-- Next: None; a client must accept a reply with or without a preceding echo.
+- For PITCH SHIFT, HARMONIST, FEEDBACKER and HUMANIZER, change the voice or mode on the pedal and write down which settings appear and disappear.
 
-**U-PROTO-003** Whether the EX-4 answers a universal Identity Request (F0 7E 7F 06 01 F7). No record shows one being sent; AEX4 identifies a pedal behind a router by a validated RQ1 reply instead. *See F-0031.*
+### What do the numbers in CHAIN stand for in every structure?
 
-## Suspected parameter relationships
+`U-ROUTE-001` Byte n names the block after block n. 1 to 7 are FX1 to FX4, NS1, NS2 and FV; 9 to 11 are where the path splits and joins, seen in one structure (F-0016). 8 is S/R by inference (F-0052).
 
-**U-REL-001** Utility PLACE and CHAIN ordering rule, including shared placement and initialization, and whether PLACE is after the named block in the sound (F-0045). Upstream states since 102a7e0 that the pedal rebuilds CHAIN in an order of its own when a PLACE byte is written, so that CHAIN has to be written last, and that OUTPUT is the very end of the chain; a source claim, not tested here. *See F-0005, F-0016, F-0018, F-0045.*
-- Next: Existing R3 candidate; use captured links and do not generalize.
+- Set S/R MODE to SEND/RETURN, move S/R on the CHAIN screen, and read CHAIN after each step.
+- Do the same with one effect in each of the four structures with two paths.
 
-**U-REL-002** The effect in an FX decides the TARGET and MODE of its TRIGGER preset, and the temporary record follows a change of effect (F-0057). Open: whether a stored or SYSTEM record does, and what the pedal does on loading a record that does not fit the effect. *See F-0044, F-0047, F-0054, F-0057.*
-- Next: Read the record after loading a memory saved with another effect's TRIGGER target; needs separate approval.
+### Which settings make the pedal send a request back?
 
-**U-REL-003** How an assignment that is switched on starts after a memory is loaded: a TOGGLE that starts at MIN acts at the first press (F-0059). One that started at MAX probably did not (F-0061, inferred). Open: a stored value that is neither MIN nor MAX, CC sources, and continuous sources. *See F-0059, F-0061.*
-- Next: The same presses with a parameter target and a CC source in a saved memory; read only.
+`U-PROTO-002` With both THRU settings off nothing came back; with USB IN THRU at USB OUT every request did (F-0030), and writes too (F-0032). Through a USB MIDI router some readings then ended in double answers, for a reason that was not found (F-0034).
 
-## Unexplained bytes
+- Go through the choices of MIDI IN THRU and USB IN THRU one at a time, and note whether the request comes back.
 
-**U-BYTE-001** SYSTEM bytes 10 00 60 04 and 05 hold the two THRU settings (F-0049); which is MIDI IN THRU and which is USB IN THRU rests on the order in the Parameter Guide. *See F-0008, F-0049.*
-- Next: Set the two THRU settings to different values on the panel and read both bytes; no write.
+### Does the pedal answer a universal Identity Request?
 
-**U-BYTE-002** Assignment mode offsets are observed on slots A1, A4, A7 and A8; A2, A3, A5 and A6 and an isolating panel change in a SYSTEM record are untested, and the MODE byte is populated in PRESET records by inference. *See F-0026.*
-- Next: Repeat the ASSIGN MODE and MODE transitions on A2, A3, A5 and A6 with PREF=MEMORY and SW=OFF; no write.
+`U-PROTO-003` Nobody has sent one: F0 7E 7F 06 01 F7. It is a standard question that should change nothing. The answer usually has the firmware version, which would help with U-FW-001.
 
-**U-BYTE-003** Assignment record bytes 17-19 are unmapped and were constant across 1,024 recorded records (F-0006). Bytes 20 and 21 are WAVE FORM and WAVE RATE, seen on the panel at two values each with SOURCE = WAVE PEDAL (F-0039). Untested: the other note values, whether 20 and 21 matter with another SOURCE, and the matching bytes of a SYSTEM-ASSIGN record. *See F-0006, F-0039.*
-- Next: Proposed, not performed or authorized: read-only; change each remaining assignment setting on the panel and read record offsets 17-19 after each step.
+- Send it and write down what comes back, also if that is nothing.
 
-## Unknown addresses
+### How are the MIDI settings stored, and does the select command reach the preset memories?
 
-**U-ADDR-001** Meaning of unidentified regions 40-43; what 7F 00 00 01 changes besides the memory select command, and whether it returns to 0 after a disconnect or power cycle (F-0062). What the pedal reports at 7F 00 00 02 (F-0065). *See F-0019, F-0062, F-0065.*
-- Next: Attachment review in AEX4; no new procedure here.
+`U-MIDI-002` The eleven bytes from 10 00 60 00 fit the eleven items in the guide (F-0049). A Program Change on the receive channel works (F-0037). The select command was tried with user memories only (F-0062). A write to the program map is untried.
 
-**U-ADDR-002** Assignment TARGET: offsets 05-08 are now defined as one four-nibble unit equal to the position in the Parameter Guide's TARGET list (F-0027), with the width a specification choice because the leading byte cannot be set by any of the 1380 entries; neighbouring entries with equal ranges (the ranges the pedal sets fit the whole of FX1, F-0055), any dependence on firmware, and SYSTEM-ASSIGN panel labels for parts 2-4, 7 and 8 are unobserved. *See F-0024, F-0025, F-0027, F-0055.*
-- Next: Further operator-paired targets inside effect parameter runs; no write.
+- Read the eleven bytes from 10 00 60 00, change one MIDI setting on the pedal, and read again. Two values of each are enough.
 
-**U-ADDR-003** Assignment MIN and MAX: paired with the panel for each kind of value, note divisions included (F-0056). An FX TYPE target changes only the effect code (F-0061). Open: whether it switches on an FX that is off, and what an assignment does whose target belongs to the effect that left. *See F-0027, F-0039, F-0043, F-0055, F-0056, F-0061.*
-- Next: Repeat the presses with the FX off and no other switch touched; read only.
+### What is in the area from 40 to 43, GEAR SUITE?
 
-## Unknown bit fields
+`U-GEAR-001` A dump of the pedal has 100 entries there, in pieces of 240 bytes.
 
-**U-BIT-001** The semantic decomposition of the three routing-code bytes beyond the supported layout fit. *See F-0015.*
-- Next: Existing routing-layout walk only; routing writes remain blocked.
+- Receive a dump, change one thing in GEAR SUITE on the pedal, receive another and compare. Do not write there.
 
-## Unknown firmware differences
+### What does the screen show for A/B BALANCE and SPREAD between the values that were compared?
 
-**U-FW-001** Differences between firmware versions. All findings are from one pedal with 1.02 0065. No message that returns the version is known. *See F-0014, F-0015, F-0020.*
+`U-ENC-003` BALANCE was compared at 0, 25, 26, 49, 50, 51, 76 and 100 and fits A = min(100, 2 × (100 - value)), B = min(100, 2 × value) (F-0022). SPREAD was compared at 0, 100, 189 and 200 (F-0023). Upstream marks both confirmed and still describes BALANCE as (100 - value):value.
 
-## Unresolved routing behavior
+- Set BALANCE to a few other values on the pedal, and read the byte for each.
+- Do the same with SPREAD below the middle.
 
-**U-ROUTE-001** General CHAIN order, node 8 on the panel (inferred to be S/R, F-0052), utility identity in all positions, and audio behavior. One new order per structure was accepted and shown (F-0045). *See F-0003, F-0016, F-0018, F-0045, F-0052.*
-- Next: Existing R3 and routing-layout-walk records; no new experiment.
+### Does every place in the TARGET list control what the list says?
 
-## Unverified encodings
+`U-ADDR-002` TARGET is the place of a setting in the list of the guide (F-0027). The ranges that the pedal sets fit the whole of FX1 (F-0055), but settings with equal ranges side by side could still be swapped. In the SYSTEM records only assignments 1, 5 and 6 were compared by name (F-0024).
 
-**U-ENC-001** Memory extent: MIN above MAX, a memory outside the extent, and whether a written extent survives a power cycle (writes, wrapping and 128 = P001 settled by F-0064; 129-254 inferred from both ends). *See F-0013, F-0014, F-0021, F-0064.*
-- Next: Existing A1 extent experiment record; changed extent would require separate approval.
+- Choose a target on the pedal whose neighbour has the same range, read the four bytes, and look the number up.
 
-**U-ENC-003** MIXER A/B BALANCE display between the sampled stored values (the knee at 50 is now paired at 49 and 51, F-0022) and MIXER SPREAD display between 0 and 100. Upstream marks both fields confirmed on the pedal since 102a7e0, and still describes the balance as (100-value):value, which F-0022 contradicts. *See F-0022, F-0023.*
-- Next: Additional operator panel/read pairs; no write.
+### What does an assignment do when its effect is off or gone?
 
-**U-ENC-004** Inside an assignment OD/DS DRIVE, DELAY LEVEL and MASTER MEM LEVEL go down to 0 and DELAY ANALOG TIME to 12 (F-0058), where the fields are given as starting at 1. Whether the parameters themselves reach these ends is not known. Upstream gives ANALOG TIME a minimum of 12 ms since 102a7e0, after a test on the pedal; the source range follows it. *See F-0055, F-0058.*
-- Next: Turn each parameter to its lowest value on its own screen and read it; no write.
+`U-ADDR-003` MIN and MAX are stored as the target stores its value (F-0056). An assignment to FX TYPE changes only the effect (F-0061).
 
-**U-ENC-005** The panel names MASTER KEY 1 Db (Bbm), where the source has C# (A#m) (F-0060). The other eleven names agree. Whether KEY's own screen uses the panel's name too, and the units of the frequency lists, are not established. Upstream marks its own names, C# (A#m) included, confirmed on the pedal since 102a7e0. *See F-0060.*
-- Next: Read KEY's own screen while it holds 1, and one frequency below and one above 1 kHz; no write.
+- Give a switch the target FX TYPE, turn that FX off, press the switch, and see whether the FX comes on.
+- Assign a setting, change the effect, press the switch, and see whether anything moves.
 
-## Unverified write behavior
+### When does loading a memory replace the target of an assignment?
 
-**U-WRITE-001** Stored-memory, SYSTEM, routing, GEAR SUITE, attachment, and bulk-load writes. Bounded cases were accepted since: stored memories (F-0038, F-0050), routing copies (F-0041, F-0045), one SYSTEM ASSIGN record (F-0046), the number of the loaded memory, 7F 00 00 01 and the memory select command (F-0062), MEM EXTENT MIN and MAX (F-0064). *See F-0008, F-0015, F-0019, F-0038, F-0041, F-0045, F-0046, F-0050, F-0062, F-0064.*
-- Next: AEX4 maintains separate gates; none are authorized by this repository.
+`U-RECALL-001` Two assignments in MANUAL were loaded with the target of their old PRESET instead of their own (F-0047). Both had PREF at SYSTEM; two with MEMORY were loaded as stored.
+
+- Save a memory with an assignment in MANUAL. Load it with PREF at MEMORY and again at SYSTEM, and read the record in the current sound each time.
+
+### Are ASSIGN MODE and MODE in the same place in all eight assignments?
+
+`U-BYTE-002` Seen for assignments 1, 4, 7 and 8 (F-0026).
+
+- With PREF at MEMORY and the assignment off, change ASSIGN MODE and then MODE of assignments 2, 3, 5 and 6 on the pedal. Read the record after each step.
+
+### What are bytes 17 to 19 of an assignment for?
+
+`U-BYTE-003` They had the same values in 1,024 stored records (F-0006). The two after them belong to WAVE PEDAL (F-0039).
+
+- Change every setting of one assignment on the pedal, one at a time, also with INT PEDAL and WAVE PEDAL as its source. Read the 22 bytes after each step.
+
+### Where does an assignment start after a memory is loaded?
+
+`U-REL-003` A TOGGLE that starts at MIN acts at the first press (F-0059). One that starts at MAX probably does not (F-0061).
+
+- Save a memory in which the setting is halfway between MIN and MAX. Load it, press once, and read the setting.
+- Do the same with a CC as the source.
+
+### How far down do DRIVE, DELAY LEVEL and MEM LEVEL go on their own screens?
+
+`U-ENC-004` Inside an assignment they go to 0, and ANALOG TIME to 12 ms (F-0058); the source has 1 for the first three. Upstream has 12 ms for ANALOG TIME since 102a7e0.
+
+- Turn each to its lowest value on its own screen, and read it.
+
+### Does the KEY screen say Db (Bbm) or C# (A#m)?
+
+`U-ENC-005` An assignment to KEY showed Db (Bbm) for the value 1 (F-0060). The source has C# (A#m), and upstream marks its list confirmed. The unit shown with frequencies is not recorded either.
+
+- Set KEY to the one above C on the pedal, write down the name, and read the byte.
+- Write down how the pedal shows one frequency below and one above 1 kHz.
+
+## Change the current sound
+
+The computer writes to the current sound. Loading a memory undoes it.
+
+### By which rule do NS1, NS2 and FV get their place, and does the pedal change the order itself?
+
+`U-REL-001` PLACE names the block before them in nearly all stored presets (F-0045), with exceptions (F-0005, F-0018). Upstream says since 102a7e0 that the pedal makes a new order of its own when a PLACE byte is written, and that OUTPUT is the very end; that is not tested here.
+
+- Without writing: move NS1 step by step on the pedal, and read CHAIN and the three PLACE bytes after each step.
+- To test what upstream says: write one PLACE byte in the current sound and read CHAIN again.
+
+## Save or write something the pedal keeps
+
+Back up first, and use a memory or setting you can put back. See [common tasks](../docs/tasks.md).
+
+### What does the pedal do with a memory extent it would not set itself, and does a written one survive switching off?
+
+`U-ENC-001` A written extent is used at once, and 128 is P001 (F-0064). 129 to 254 are inferred from both ends.
+
+- Write an extent, check it on the pedal, switch the pedal off and on, and read it again.
+- With an extent of U001 to U005, load U010 with a Program Change and see where the switches go from there.
+
+### Which writes does the pedal accept that nobody has tried?
+
+`U-WRITE-001` Tried: stored memories (F-0038, F-0050), complete routing (F-0041, F-0045), a SYSTEM ASSIGN record (F-0046), the memory number and the select command (F-0062), and the memory extent (F-0064).
+
+- Every other system setting, GEAR SUITE and the program map are untried. Begin with a system setting you can see on the screen and set back by hand, and read it first.
+
+### What does a memory send when only part of its Memory MIDI is set?
+
+`U-MIDI-001` Each of the four sets sends Bank, PC and CC in that order; stored numbers are one more than what is sent (F-0042).
+
+- On the pedal, make a memory with a Bank but PC OFF, one with only a CC, and one with two sets active. Choose each on the pedal while a computer listens.
+- Try Bank 128.
+
+### What happens to a TRIGGER assignment in a memory that is saved with another effect?
+
+`U-REL-002` In the current sound its target follows the effect (F-0057).
+
+- Save a memory with an FX TRIGGER assignment, change the effect, save it again, and read the stored record.
+
+### Which writes to stored memories are still untried?
+
+`U-PERSIST-001` Whole blocks in U001 to U008 were kept through switching off and on, and put back (F-0038, F-0041, F-0050).
+
+- Write to a memory above U008.
+- Write part of a block and read the whole block. Take a memory you can lose.
+
+## Another pedal, computer or firmware
+
+What one person with one pedal cannot answer.
+
+### Is anything different with another firmware?
+
+`U-FW-001` All findings are from one pedal with 1.02 0065. No message that returns the version is known.
+
+- If your pedal shows another version, repeat a few readings from docs/research.md and tell us, also when they are the same.
+
+### What limits how fast the pedal answers?
+
+`U-PROTO-001` Answers are complete within milliseconds (F-0028, F-0031). One that is asked for soon after another is held back, longer after a longer one (F-0035). One computer lost the USB connection for seconds at a time (F-0029).
+
+- Time the same readings with another computer or operating system. If the hold is the same, it is the pedal's.
+- Time them while you turn knobs or play.
 
 ## Settled
 
-- **U-CON-001** Single-byte STRUCTURE selector versus three-byte divider/mixer code. The three-byte code. The single-byte reading stays recorded as contradicted (F-0015, F-0041, F-0052).
-- **U-ENC-002** Wire width of nib2 definitions: thirteen declared one byte, although every nib2 field that was read answered as two. The export takes the width from the number of nibbles. Where another field follows it starts two bytes later, also after the fields that were not read (F-0021, F-0023, F-0036).
+- **Does one byte choose the structure, or three?** The three-byte code. The single-byte reading stays recorded as contradicted (F-0015, F-0041, F-0052, `U-CON-001`).
+- **How many bytes does a setting of two half-bytes take?** The export takes the width from the number of nibbles. Where another field follows it starts two bytes later, also after the fields that were not read (F-0021, F-0023, F-0036, `U-ENC-002`).
+- **What are the assignment presets MEMORY É and MEMORY Ç?** MEMORY ▼ and MEMORY ▲. The arrows were garbled in the source, whose spelling the data keeps (F-0026, F-0034, `U-ENUM-002`).

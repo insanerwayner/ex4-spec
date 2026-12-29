@@ -183,22 +183,22 @@ def layout_text(modules: dict[str, Any]) -> str:
     return "\n".join(out + ["", "[parameters.md](parameters.md) has every setting in these blocks."]) + "\n"
 
 
+NEEDS = (("look", "Look and read", "You need the pedal, its screen and [read.py](../examples/read.py). The computer writes nothing, so this is where to begin."),
+         ("temporary", "Change the current sound", "The computer writes to the current sound. Loading a memory undoes it."),
+         ("stored", "Save or write something the pedal keeps", "Back up first, and use a memory or setting you can put back. See [common tasks](../docs/tasks.md)."),
+         ("more", "Another pedal, computer or firmware", "What one person with one pedal cannot answer."))
+
+
 def questions_text() -> str:
     items = load_data(ROOT / "research" / "unknowns.yaml")["items"]
-    groups: dict[str, list] = {}
-    for item in items:
-        if "settled" not in item:
-            groups.setdefault(item["category"], []).append(item)
-    out = [NOTE, "# Open questions", "", "What is not known about the EX-4, from [unknowns.yaml](unknowns.yaml). A finding settles a question; findings are in [index.yaml](../findings/index.yaml). An unknown byte is not a reserved byte."]
-    for category in sorted(groups):
-        out += ["", f"## {category[0].upper()}{category[1:]}"]
-        for item in groups[category]:
-            out += ["", f"**{item['id']}** {item['description'].rstrip('.')}." + (f" *See {', '.join(item['related_findings'])}.*" if item["related_findings"] else "")]
-            out += [f"- Next: {step.rstrip('.')}." for step in item.get("existing_proposals", [])]
+    out = [NOTE, "# Open questions", "", "What nobody knows yet about the EX-4, sorted by what it takes to find out. [Research](../docs/research.md) shows how to do it and what to write down. The data is in [unknowns.yaml](unknowns.yaml), and the findings in [index.yaml](../findings/index.yaml)."]
+    for key, title, text in NEEDS:
+        out += ["", f"## {title}", "", text]
+        for item in items:
+            if item["needs"] == key and "settled" not in item:
+                out += ["", f"### {item['question']}", "", f"`{item['id']}` {item['known']}", "", *(f"- {step}" for step in item["next"])]
     settled = [item for item in items if "settled" in item]
-    if settled:
-        out += ["", "## Settled", "", *(f"- **{item['id']}** {item['description'].rstrip('.')}. {item['settled']['answer'].rstrip('.')} ({', '.join(item['settled']['by'])})." for item in settled)]
-    return "\n".join(out) + "\n"
+    return "\n".join(out + ["", "## Settled", "", *(f"- **{item['question']}** {item['settled']['answer'].rstrip('.')} ({', '.join(item['settled']['by'])}, `{item['id']}`)." for item in settled)]) + "\n"
 
 
 def pages(modules: dict[str, Any]) -> dict[str, str]:
