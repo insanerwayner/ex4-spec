@@ -6,7 +6,9 @@ The local AEX4 provenance audit identifies the original imported mapping as `hun
 
 <https://github.com/hungryjos/ex4-editor/tree/804ca6c>
 
-Selected later mapping changes were reviewed against revision `e609c63` on 2026-12-21 (<https://github.com/hungryjos/ex4-editor/tree/e609c63>), under the same MIT notice. The editor's TARGET list file was not copied.
+Later changes to that mapping were taken over from revision `e609c63` (<https://github.com/hungryjos/ex4-editor/tree/e609c63>, reviewed 2026-12-21) and `102a7e0` (<https://github.com/hungryjos/ex4-editor/tree/102a7e0>, reviewed 2026-12-29), under the same MIT notice.
+
+The list of assignment targets, `assignments.target_list` in `spec/assignments.yaml`, comes from the editor's `targets.json` at revision `e609c63`, since 2026-12-22. Each entry was joined with the setting it controls here.
 
 Copyright (c) 2026 The EX-4 editor contributors.
 
