@@ -21556,7 +21556,7 @@
       "encoding": {
         "display_range": null,
         "enumeration": null,
-        "name": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+        "name": "nib2, 119 = U120; 128 = P001, 255 = P128; default 255",
         "nibbles": 2,
         "raw_range": null,
         "special_values": null,
@@ -21572,6 +21572,11 @@
           "field": "system.memory_extent_max.width",
           "finding": "F-0021",
           "scope": "two-byte read at the field start answers 0F 0F = 255 (one-byte read unanswered) with the display at U001 - P128; preset mapping rests on this one point"
+        },
+        {
+          "field": "system.memory_extent_max.write",
+          "finding": "F-0064",
+          "scope": "host writes of 2 and 4 and a panel setting of P001 = 128, panel and switches beside them; one pedal, one run"
         }
       ],
       "family": "",
@@ -21581,7 +21586,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -21620,6 +21625,11 @@
           "field": "system.memory_extent_min.width",
           "finding": "F-0021",
           "scope": "two-byte read at the field start answers 00 00 (one-byte read unanswered) with the display at U001 - P128; one pedal, repeat of F-0014"
+        },
+        {
+          "field": "system.memory_extent_min.write",
+          "finding": "F-0064",
+          "scope": "host writes of 1 and 0, panel and switches beside them; one pedal, one run"
         }
       ],
       "family": "",
@@ -21629,7 +21639,7 @@
         "authoritative": true,
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
+        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. F-0064: a host write of 1 was shown as U002, read back, and acted at once. MIN above MAX is untested."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -31076,6 +31086,36 @@
         "scope": "FX1 FX TYPE between COMPRESSOR and REVERB, five presses, effect code read beside the panel; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MEM EXTENT MIN",
+        "field": "system.memory_extent_min.write",
+        "finding": "F-0064",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "host writes of 1 and 0, panel and switches beside them; one pedal, one run",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MEM EXTENT MAX",
+        "field": "system.memory_extent_max.write",
+        "finding": "F-0064",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "observed",
+        "scope": "host writes of 2 and 4 and a panel setting of P001 = 128, panel and switches beside them; one pedal, one run",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -32960,6 +33000,37 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "EX-4 verification workbench (independent client of this specification)",
+        "classification": "observed",
+        "firmware": "unrecorded",
+        "id": "F-0064",
+        "limitations": "One run. The setting was not checked after a power cycle. MIN was never above MAX. 129 to 254 are inferred from the ends 128 = P001 and 255 = P128",
+        "method": "The operator set MAX to P001 on the panel. The host then wrote one end at a time as two half-bytes and read it back. After each step the 31 bytes from 10 00 00 00, the eight SYSTEM ASSIGN records and the number of the loaded memory were read, and the operator typed what the panel showed and which memories the switch went through",
+        "related": [
+          "F-0013",
+          "F-0014",
+          "F-0021"
+        ],
+        "remaining_unknowns": [
+          "whether a written extent survives a power cycle",
+          "MIN above MAX",
+          "what the switches, a Program Change and the memory select command do with a memory outside the extent"
+        ],
+        "scope": "One pedal, through a USB MIDI router, one run on 2026-12-28, four writes. Read 0 and 4 with U001 to U005 on the panel; 0 and 128 with U001 to P001, set by hand. MAX written as 2: panel U001 U003, switch U002 U003 U001 U002 U003. MIN written as 1: panel U002 U003, switch U002 U003 U002 U003 U002. MAX written as 4 and MIN as 0: panel U001 U005, as at the start. The other 27 bytes of the block, the assignments and the loaded memory did not change with a write",
+        "title": "The host can set MEM EXTENT MIN and MAX; the switches step through the new range at once, and 128 is P001",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "observed",
+          "persistent_write": "observed",
+          "read_behavior": "replicated",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -33602,6 +33673,26 @@
           "unknowns": [
             "U-ADDR-001",
             "U-MIDI-002",
+            "U-WRITE-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-28.1",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "system:MEM EXTENT MIN",
+            "system:MEM EXTENT MAX"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0064"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0064. Prose, because the submission format has no persistent write. The two fields state the preset values and the writes seen. No write authority is given.",
+          "received": "2026-12-28",
+          "submission_id": "2026-12-28-memory-extent",
+          "unknowns": [
+            "U-ENC-001",
             "U-WRITE-001"
           ]
         }
@@ -44481,14 +44572,14 @@
             "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
           },
           "MEM EXTENT MAX": {
-            "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+            "encoding": "nib2, 119 = U120; 128 = P001, 255 = P128; default 255",
             "interpretation_status": "observed",
             "offset": "00 00 02",
             "source_status": "confirmed",
             "ui": {
               "nibbles": 2
             },
-            "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
+            "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
           },
           "MEM EXTENT MIN": {
             "encoding": "nib2, 0 = U001",
@@ -44498,7 +44589,7 @@
             "ui": {
               "nibbles": 2
             },
-            "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
+            "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. F-0064: a host write of 1 was shown as U002, read back, and acted at once. MIN above MAX is untested."
           },
           "MIDI CLOCK OUT": {
             "encoding": "u8 0/1",
@@ -44793,7 +44884,7 @@
       "Persistent, stored-memory, SYSTEM, routing, bulk-load, and audio behavior"
     ]
   },
-  "revision": "2026-12-27.1",
+  "revision": "2026-12-28.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -45061,14 +45152,14 @@
           "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
         },
         "MEM EXTENT MAX": {
-          "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+          "encoding": "nib2, 119 = U120; 128 = P001, 255 = P128; default 255",
           "interpretation_status": "observed",
           "offset": "00 00 02",
           "source_status": "confirmed",
           "ui": {
             "nibbles": 2
           },
-          "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
+          "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
         },
         "MEM EXTENT MIN": {
           "encoding": "nib2, 0 = U001",
@@ -45078,7 +45169,7 @@
           "ui": {
             "nibbles": 2
           },
-          "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
+          "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. F-0064: a host write of 1 was shown as U002, read back, and acted at once. MIN above MAX is untested."
         },
         "MIDI CLOCK OUT": {
           "encoding": "u8 0/1",

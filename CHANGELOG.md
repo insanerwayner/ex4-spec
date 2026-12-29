@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- Added F-0064 from a workbench handoff, accepted. **The host can set MEM EXTENT MIN and MAX**: the pedal takes the write at once, its switches step through the new range and wrap, and nothing else in the bytes read changed. 128 is P001. Narrowed U-ENC-001 and U-WRITE-001. No write authority follows. Export revision `2026-12-28.1`.
+
 ## 2026-12-27
 
 - Added F-0062 and F-0063 from a workbench handoff, accepted. **A memory can be loaded over SysEx so that the pedal sends its MEMORY MIDI**: with `7F 00 00 01` at 1, its number written to `7F 00 01 00`. New region `memory select command`; `attachment candidate` is now observed. A write to `00 00 00 00` changes only the number. An assignment with MEMORY up, moved by a CC, sends the MIDI too (operator statement). Narrowed U-ADDR-001, U-MIDI-002 and U-WRITE-001. No write authority follows. Export revision `2026-12-27.1`.

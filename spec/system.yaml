@@ -16,17 +16,17 @@
         "ui": {
           "nibbles": 2
         },
-        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. Behaviour at other extent values is untested."
+        "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. F-0064: a host write of 1 was shown as U002, read back, and acted at once. MIN above MAX is untested."
       },
       "MEM EXTENT MAX": {
         "offset": "00 00 02",
-        "encoding": "nib2, 119 = U120; default 255 (assumed: 128-255 = presets)",
+        "encoding": "nib2, 119 = U120; 128 = P001, 255 = P128; default 255",
         "source_status": "confirmed",
         "interpretation_status": "observed",
         "ui": {
           "nibbles": 2
         },
-        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. The preset mapping is assumed and rests on this one point; other raw values (for example 128 = P001) are untested."
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
       },
       "FOOTSW-instelling (aan/uit)": {
         "offset": "00 00 04",
