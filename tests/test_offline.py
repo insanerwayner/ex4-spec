@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
+sys.path.insert(1, str(ROOT / "maintainers"))
 
 from common import (  # noqa: E402
     DuplicateKeyError,
@@ -118,10 +119,10 @@ class OfflineSpecTests(unittest.TestCase):
 
     @unittest.skipIf(Draft202012Validator is None, "jsonschema is required for full Draft 2020-12 validation")
     def test_intake_schema_accepts_the_example_and_rejects_spec_owned_or_private_content(self):
-        schema = load_data(ROOT / "schema" / "intake.schema.json")
+        schema = load_data(ROOT / "maintainers" / "schema" / "intake.schema.json")
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema)
-        example = load_data(ROOT / "examples" / "finding-submission.json")
+        example = load_data(ROOT / "maintainers" / "examples" / "finding-submission.json")
         self.assertEqual([error.message for error in validator.iter_errors(example)], [])
 
         def rejected(mutate):
@@ -291,7 +292,10 @@ class OfflineSpecTests(unittest.TestCase):
         self.assertEqual(data["kind"], "developer-mapping")
         self.assertEqual(len(data["definitions"]), len(definition_rows(self.modules)))
         self.assertIn("evidence", data)
-        self.assertIn("qualification_summary", data)
+        self.assertEqual((data["artifact_version"], {"modules", "qualification_summary"} & set(data)), (2, set()))
+        for module in self.modules:       # each file of spec/ once, under its kind
+            if module != "provenance":
+                self.assertEqual(data[module], self.modules[module])
         schema_errors = []
         validate_against_schema(data, load_data(ROOT / "schema" / "normalized.schema.json"), "generated", schema_errors)
         self.assertEqual(schema_errors, [])
@@ -333,11 +337,11 @@ class OfflineSpecTests(unittest.TestCase):
 
 
 class IntakeToolTests(unittest.TestCase):
-    """tools/intake.py reads one submission, applies no edit, and judges staleness per change."""
+    """maintainers/intake.py reads one submission, applies no edit, and judges staleness per change."""
 
     def _check(self, mutate=None):
         import intake
-        example = load_data(ROOT / "examples" / "finding-submission.json")
+        example = load_data(ROOT / "maintainers" / "examples" / "finding-submission.json")
         if mutate:
             mutate(example)
         with tempfile.TemporaryDirectory() as directory:
@@ -377,7 +381,7 @@ class IntakeToolTests(unittest.TestCase):
 
     def _transport(self, mutate=None):
         import intake
-        example = load_data(ROOT / "examples" / "transport-submission.json")
+        example = load_data(ROOT / "maintainers" / "examples" / "transport-submission.json")
         if mutate:
             mutate(example)
         with tempfile.TemporaryDirectory() as directory:
@@ -427,7 +431,7 @@ class IntakeToolTests(unittest.TestCase):
                 self.assertIn(expected, text)
 
     def test_both_contracts_share_their_privacy_rules(self):
-        field, transport = (load_data(ROOT / "schema" / name) for name in ("intake.schema.json", "transport-intake.schema.json"))
+        field, transport = (load_data(ROOT / "maintainers" / "schema" / name) for name in ("intake.schema.json", "transport-intake.schema.json"))
         self.assertEqual(field["$defs"]["safe_text"], transport["$defs"]["safe_text"])
         self.assertEqual(field["properties"]["privacy"]["properties"], transport["properties"]["privacy"]["properties"])
 
@@ -441,17 +445,17 @@ class IntakeToolTests(unittest.TestCase):
         import intake
         self.assertEqual(intake.ledger_errors(), [])
         export = json.loads((ROOT / "canonical" / "ex4-spec.json").read_text(encoding="utf-8"))
-        self.assertEqual(export["findings"]["intake"], load_data(ROOT / "findings" / "intake.yaml"))
+        self.assertEqual(export["findings"]["intake"], load_data(ROOT / "maintainers" / "ledger.yaml"))
         self.assertEqual(export["findings"]["intake"]["entries"][0]["answered_in_revision"], "2026-12-20.1")
 
     def test_ledger_rules_reject_an_unanswerable_entry(self):
         import intake
         original = intake.load_data
-        ledger = copy.deepcopy(load_data(ROOT / "findings" / "intake.yaml"))
+        ledger = copy.deepcopy(load_data(ROOT / "maintainers" / "ledger.yaml"))
         entry = ledger["entries"][0]
         entry.update(disposition="deferred", findings=["F-9999"], definition_refs=["system:NO SUCH FIELD"])
         entry.pop("needs", None)
-        intake.load_data = lambda path: ledger if path.name == "intake.yaml" else original(path)
+        intake.load_data = lambda path: ledger if path.name == "ledger.yaml" else original(path)
         try:
             errors = "\n".join(intake.ledger_errors())
         finally:

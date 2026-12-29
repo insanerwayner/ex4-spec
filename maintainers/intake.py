@@ -3,7 +3,7 @@
 
 ``intake.py check <file>`` reads the one submission it is given and the committed
 canonical export, prints a review summary and a scaffold, and applies no edit.
-``intake.py ledger`` checks ``findings/intake.yaml`` against the specification.
+``intake.py ledger`` checks ``maintainers/ledger.yaml`` against the specification.
 
 Exit status of ``check``: 0 valid and current, 1 invalid, 2 valid but at least one
 proposed change is stale against the current export.
@@ -18,7 +18,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from common import ROOT, load_data
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from common import ROOT, load_data  # noqa: E402
 
 try:
     from jsonschema import Draft202012Validator
@@ -120,7 +121,7 @@ def transport_errors(sub: dict[str, Any], export: dict[str, Any]) -> list[str]:
 
 
 def check_transport(path: Path, sub: dict[str, Any]) -> tuple[int, list[str]]:
-    errors = _schema_errors(sub, load_data(ROOT / "schema" / "transport-intake.schema.json"))
+    errors = _schema_errors(sub, load_data(ROOT / "maintainers" / "schema" / "transport-intake.schema.json"))
     export, digest = _load_export()
     if not errors and sub["status"] != "withdrawn":
         errors = transport_errors(sub, export)
@@ -143,7 +144,7 @@ def check_transport(path: Path, sub: dict[str, Any]) -> tuple[int, list[str]]:
 
 
 def check_submission(path: Path) -> tuple[int, list[str]]:
-    schema = load_data(ROOT / "schema" / "intake.schema.json")
+    schema = load_data(ROOT / "maintainers" / "schema" / "intake.schema.json")
     out: list[str] = []
     try:
         sub = load_data(path)
@@ -190,12 +191,12 @@ def check_submission(path: Path) -> tuple[int, list[str]]:
 
 
 def ledger_errors(*, schema_check: bool = True) -> list[str]:
-    """Check findings/intake.yaml against the schema and the rest of the specification."""
+    """Check maintainers/ledger.yaml against the schema and the rest of the specification."""
     from common import finding_data, definition_reference_set
     errors: list[str] = []
-    ledger = load_data(ROOT / "findings" / "intake.yaml")
+    ledger = load_data(ROOT / "maintainers" / "ledger.yaml")
     if schema_check:
-        errors += [f"findings/intake.yaml: {e}" for e in _schema_errors(ledger, load_data(ROOT / "schema" / "intake-ledger.schema.json"))]
+        errors += [f"maintainers/ledger.yaml: {e}" for e in _schema_errors(ledger, load_data(ROOT / "maintainers" / "schema" / "intake-ledger.schema.json"))]
         if errors:
             return errors
     modules = {}
@@ -208,7 +209,7 @@ def ledger_errors(*, schema_check: bool = True) -> list[str]:
     unknown_ids = {item["id"] for item in load_data(ROOT / "research" / "unknowns.yaml").get("items", [])}
     seen: set[str] = set()
     for entry in ledger["entries"]:
-        label = f"findings/intake.yaml: {entry['submission_id']}"
+        label = f"maintainers/ledger.yaml: {entry['submission_id']}"
         if entry["submission_id"] in seen:
             errors.append(f"{label}: duplicate submission id")
         seen.add(entry["submission_id"])
@@ -239,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check", help="check one submission file; applies no edit")
     check.add_argument("file", type=Path)
-    sub.add_parser("ledger", help="check findings/intake.yaml")
+    sub.add_parser("ledger", help="check maintainers/ledger.yaml")
     args = parser.parse_args(argv)
     if args.command == "check":
         status, lines = check_submission(args.file)

@@ -7,7 +7,7 @@
   "properties": {
     "schema_version": {"const": "2.0"},
     "kind": {"const": "developer-mapping"},
-    "artifact_version": {"const": 1},
+    "artifact_version": {"const": 2},
     "revision": {"type": "string", "minLength": 1},
     "metadata": {"$ref": "#/$defs/metadata"},
     "source_artifacts": {"type": "object"},

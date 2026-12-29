@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- **The export has lost two parts, and `artifact_version` is 2.** `modules` repeated what stands at the top level under the same names; read it there, which also works with version 1. Only its provenance notes stood nowhere else; they stay in `spec/provenance.yaml`. `qualification_summary` is now the finding F-0066: 44 effect settings changed in the temporary sound, read back and restored. No definition changed. Export revision `2026-12-29.2`.
+- What only concerns running this repository is in [maintainers](maintainers/README.md): intake, its ledger, tool, schemas and examples, provenance, privacy and validation. `docs/sysex.md` and `docs/checksums.md` are part of [protocol](docs/protocol.md), `docs/bulk-dump.md` and `docs/bulk-load.md` are [bulk](docs/bulk.md). Removed: `docs/remediation-report.md`, `research/coverage.md`, and the `coverage` command.
 - **Fields of two nibbles are two bytes wide in the export.** Thirteen `nib2` definitions, MASTER BPM and MASTER MEM LEVEL among them, had `width_bytes` 1. `memory:CHAIN` is now 16 and `system:GLOBAL EQ SET1/2/3` 8 (each set). Clients that took the width from `nibbles` see no difference. U-ENC-002 is settled.
 - **The interpretation status of a field follows its evidence.** 115 fields that were read and compared with the panel or with sent MIDI were still `source_only` and are now `correlated`. The new `interpretation.basis` says whether a status is a decision, comes from the evidence, or rests on the source. Statuses written in the modules are unchanged, and the modules still do not carry the derived ones.
 - Findings have `answered_later`: which later finding answered a question they left open, for 27 findings. `remaining_unknowns` lists only what is still open. An unknown can be `settled`; U-CON-001 and U-ENC-002 are.
@@ -73,7 +75,7 @@
 - `system:SYSTEM-ASSIGN 1-8` interpretation `correlated`; noted PRESET labels `MEMORY É` and `MEMORY Ç` as probable text artefacts, kept as printed.
 - `memory:MIXER A/B BALANCE` uncertainty updated: eight pairs, four predicted, including the knee at 49 and 51.
 - Added unknowns U-ADDR-003, U-BYTE-002 and U-ENUM-002; reworded U-ADDR-002 and U-ENC-003.
-- Added a draft intake agreement for verification-workbench findings ([docs/workbench-intake.md](docs/workbench-intake.md)) with `schema/intake.schema.json`, a sanitized example, and validation and tests. The intake ledger, check tool and workbench exporter are agreed but not built.
+- Added a draft intake agreement for verification-workbench findings (`docs/workbench-intake.md`, now [maintainers/intake.md](maintainers/intake.md)) with `schema/intake.schema.json`, a sanitized example, and validation and tests. The intake ledger, check tool and workbench exporter are agreed but not built.
 - This is a breaking change for consumers that read the assignment record by offset: re-export, re-pin and re-validate downstream. The export revision label changes from `s3` to `2026-12-20.1`.
 - The export `revision` is now `YYYY-MM-DD.N`, stored in the new `REVISION` file and bumped on every content change (previously the label `s3` was hard-coded and shared by several different exports). Added tests that refuse a changed export with an unchanged or lower revision, and `generate.py check` now also fails when `canonical/ex4-spec.json` is not current.
 

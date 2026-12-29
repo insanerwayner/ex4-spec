@@ -19,11 +19,11 @@ A submission is proposed evidence. The maintainer reviews it and edits `spec/`, 
 
 | Item | State |
 | --- | --- |
-| [`schema/intake.schema.json`](../schema/intake.schema.json) | Built, validated by `tools/validate.py` and tests |
-| [`examples/finding-submission.json`](../examples/finding-submission.json) | Built, checked against the schema |
-| [`schema/transport-intake.schema.json`](../schema/transport-intake.schema.json) and [`examples/transport-submission.json`](../examples/transport-submission.json) | Built, validated by `tools/validate.py` and tests; the workbench does not vendor it yet |
-| Intake ledger [`findings/intake.yaml`](../findings/intake.yaml) ([schema](../schema/intake-ledger.schema.json)), exported as `findings.intake` | Built, checked by `tools/validate.py` against findings, definitions and unknowns; seeded with the handoffs received before this format existed |
-| `tools/intake.py check <file>` and `tools/intake.py ledger` | Built, tested; `check` reads one file, applies no edit, and exits 0 (valid and current), 1 (invalid) or 2 (valid but stale) |
+| [`schema/intake.schema.json`](schema/intake.schema.json) | Built, validated by `tools/validate.py` and tests |
+| [`examples/finding-submission.json`](examples/finding-submission.json) | Built, checked against the schema |
+| [`schema/transport-intake.schema.json`](schema/transport-intake.schema.json) and [`examples/transport-submission.json`](examples/transport-submission.json) | Built, validated by `tools/validate.py` and tests; the workbench does not vendor it yet |
+| Intake ledger [`ledger.yaml`](ledger.yaml) ([schema](schema/intake-ledger.schema.json)), exported as `findings.intake` | Built, checked by `tools/validate.py` against findings, definitions and unknowns; seeded with the handoffs received before this format existed |
+| `maintainers/intake.py check <file>` and `maintainers/intake.py ledger` | Built, tested; `check` reads one file, applies no edit, and exits 0 (valid and current), 1 (invalid) or 2 (valid but stale) |
 | Workbench `export-finding` command | The workbench's step; see its `docs/intake-agreement.md` |
 
 ## The submission
@@ -87,7 +87,7 @@ The ledger is exported under `findings.intake` in the canonical artifact. The wo
 
 ## Intake tool
 
-`tools/intake.py check <file>` reads `kind` to choose the contract. For a field submission it validates the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It prints a review summary and a scaffold of the finding and evidence entries, and reports each change as `current`, `already_applied` or `stale`. For a transport submission it validates the schema, the id references, the order of the statistics and that the findings, unknowns and protocol entries named exist, and prints each inference with what was not excluded. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
+`maintainers/intake.py check <file>` reads `kind` to choose the contract. For a field submission it validates the schema, the pin, the `from` values, id cross-references (statement to observation, change to statement, recommendation to option) and the repository's privacy checks. It prints a review summary and a scaffold of the finding and evidence entries, and reports each change as `current`, `already_applied` or `stale`. For a transport submission it validates the schema, the id references, the order of the statistics and that the findings, unknowns and protocol entries named exist, and prints each inference with what was not excluded. It reads the file it is given and nothing else, takes the path as an argument, and applies no edit.
 
 ## Versioning
 

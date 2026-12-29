@@ -128,6 +128,6 @@ The pedal uses it at once. Never let the first be above the last, not even betwe
 
 ## What not to do
 
-- **Do not send a bulk dump back to the pedal.** Loading one is not understood ([bulk-load.md](bulk-load.md)).
+- **Do not send a bulk dump back to the pedal.** Loading one is not understood ([bulk.md](bulk.md)).
 - **Do not write to `40` to `43`** (GEAR SUITE), or to system settings other than the memory extent and the eight assignments. Nobody has tried it.
 - **Do not repeat a write because no answer came.** The pedal never confirms one.

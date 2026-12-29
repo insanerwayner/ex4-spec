@@ -94,7 +94,7 @@ def finding_data() -> dict[str, Any]:
 
 
 def intake_data() -> dict[str, Any]:
-    return load_data(ROOT / "findings" / "intake.yaml")
+    return load_data(ROOT / "maintainers" / "ledger.yaml")
 
 
 def evidence_data() -> dict[str, Any]:

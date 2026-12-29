@@ -56,7 +56,7 @@ python tools/generate.py check
 python -m unittest discover -s tests
 ```
 
-[CONTRIBUTING](CONTRIBUTING.md) has the rules, [methodology](docs/methodology.md) the words used for evidence, [CHANGELOG](CHANGELOG.md) the history.
+[CONTRIBUTING](CONTRIBUTING.md) has the rules, [methodology](docs/methodology.md) the words used for evidence, [CHANGELOG](CHANGELOG.md) the history, and [maintainers](maintainers/README.md) how it is run.
 
 ## Rights
 

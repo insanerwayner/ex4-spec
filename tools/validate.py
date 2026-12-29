@@ -437,23 +437,24 @@ def main(argv: list[str] | None = None) -> int:
         fail(errors, "schema/evidence.schema.json: not JSON Schema Draft 2020-12")
     if normalized_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         fail(errors, "schema/normalized.schema.json: not JSON Schema Draft 2020-12")
-    intake_schema = load_data(ROOT / "schema" / "intake.schema.json")
+    intake_schema = load_data(ROOT / "maintainers" / "schema" / "intake.schema.json")
     if intake_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
-        fail(errors, "schema/intake.schema.json: not JSON Schema Draft 2020-12")
-    intake_example = load_data(ROOT / "examples" / "finding-submission.json")
-    if not validate_draft_schema(intake_example, intake_schema, "examples/finding-submission.json", errors):
-        validate_against_schema(intake_example, intake_schema, "examples/finding-submission.json", errors)
-    transport_schema = load_data(ROOT / "schema" / "transport-intake.schema.json")
+        fail(errors, "maintainers/schema/intake.schema.json: not JSON Schema Draft 2020-12")
+    intake_example = load_data(ROOT / "maintainers" / "examples" / "finding-submission.json")
+    if not validate_draft_schema(intake_example, intake_schema, "maintainers/examples/finding-submission.json", errors):
+        validate_against_schema(intake_example, intake_schema, "maintainers/examples/finding-submission.json", errors)
+    transport_schema = load_data(ROOT / "maintainers" / "schema" / "transport-intake.schema.json")
     if transport_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
-        fail(errors, "schema/transport-intake.schema.json: not JSON Schema Draft 2020-12")
-    transport_example = load_data(ROOT / "examples" / "transport-submission.json")
-    if not validate_draft_schema(transport_example, transport_schema, "examples/transport-submission.json", errors):
-        validate_against_schema(transport_example, transport_schema, "examples/transport-submission.json", errors)
+        fail(errors, "maintainers/schema/transport-intake.schema.json: not JSON Schema Draft 2020-12")
+    transport_example = load_data(ROOT / "maintainers" / "examples" / "transport-submission.json")
+    if not validate_draft_schema(transport_example, transport_schema, "maintainers/examples/transport-submission.json", errors):
+        validate_against_schema(transport_example, transport_schema, "maintainers/examples/transport-submission.json", errors)
+    sys.path.insert(0, str(ROOT / "maintainers"))
     from intake import ledger_errors
-    ledger_schema = load_data(ROOT / "schema" / "intake-ledger.schema.json")
-    ledger_value = load_data(ROOT / "findings" / "intake.yaml")
-    if not validate_draft_schema(ledger_value, ledger_schema, "findings/intake.yaml", errors):
-        validate_against_schema(ledger_value, ledger_schema, "findings/intake.yaml", errors)
+    ledger_schema = load_data(ROOT / "maintainers" / "schema" / "intake-ledger.schema.json")
+    ledger_value = load_data(ROOT / "maintainers" / "ledger.yaml")
+    if not validate_draft_schema(ledger_value, ledger_schema, "maintainers/ledger.yaml", errors):
+        validate_against_schema(ledger_value, ledger_schema, "maintainers/ledger.yaml", errors)
     if not errors:
         errors.extend(ledger_errors(schema_check=False))
     for path in spec_files():

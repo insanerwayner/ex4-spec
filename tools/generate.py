@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic generation of the export, the readable pages, CSV and coverage."""
+"""Deterministic generation of the export, the readable pages, and CSV."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def export_mapping(modules):
     return {
         "schema_version": "2.0",
         "kind": "developer-mapping",
-        "artifact_version": 1,
+        "artifact_version": 2,
         "revision": load_revision(),
         "metadata": {
             "addressing_convention": {
@@ -48,13 +48,11 @@ def export_mapping(modules):
             "claim_layers": "source_claim preserves upstream status; interpretation preserves the specification's authoritative reading; evidence_refs preserve independent hardware evidence",
         },
         "source_artifacts": provenance,
-        "modules": {key: modules[key] for key in sorted(modules)},
-        # Preserve the historical top-level module names for simple clients.
+        # One key for each file in spec/, under its kind.
         **{key: modules[key] for key in sorted(modules) if key != "provenance"},
         "definitions": normalized_definitions(modules),
         "evidence": evidence_data(),
         "findings": {**finding_data(), "intake": intake_data()},
-        "qualification_summary": load_data(ROOT / "research" / "e4-qualification.yaml"),
     }
 
 
@@ -91,64 +89,9 @@ def csv_text(modules):
     return output.getvalue()
 
 
-def coverage_text(modules):
-    fields = rows(modules)
-    source = {}
-    for row in fields:
-        source[row["source_status"]] = source.get(row["source_status"], 0) + 1
-    evidence = evidence_data()["entries"]
-    findings = finding_data()["findings"]
-    effects = modules["effects"]
-    families = effects["fx_params"]
-    algorithm_values = sum(len(spec.get("TYPE", {}).get("values", [])) for spec in families.values() if isinstance(spec, dict) and isinstance(spec.get("TYPE"), dict))
-    by_space = {}
-    for row in fields:
-        by_space[row["address_space"]] = by_space.get(row["address_space"], 0) + 1
-    host_read = sum(entry.get("host_read") in {"verified", "replicated"} for entry in evidence)
-    temp_writes = sum(entry.get("host_temporary_write") == "verified" for entry in evidence)
-    persistent_writes = sum(entry.get("persistent_write") == "verified" for entry in evidence)
-    e4_summary = load_data(ROOT / "research" / "e4-qualification.yaml")
-    direct_e4 = e4_summary.get("direct_demonstrations", {}).get("encoding_class_slot_combinations", "see research/e4-qualification.yaml")
-    row_counts = {}
-    for row in definition_rows(modules):
-        row_counts[row["domain"]] = row_counts.get(row["domain"], 0) + 1
-    resolved_instances = row_counts.get("memory", 0) + row_counts.get("memory-midi", 0) * 4 + row_counts.get("assignment", 0) * 8 + row_counts.get("system", 0) + row_counts.get("effect", 0) * 4
-    generalized = e4_summary.get("generalized_qualification", {})
-    disputed = sum(item["classification"] == "disputed" for item in findings)
-    lines = [
-        "# Generated coverage report", "", "Counts are over definitions and resolved contexts. No cross-address-space normalized-offset denominator is used.", "",
-        "| Address-space-specific templates | Count |", "| --- | ---: |",
-        *[f"| {space} | {count} |" for space, count in sorted(by_space.items())],
-        "",
-        "| Measure | Count |", "| --- | ---: |",
-        f"| Definition templates | {len(fields)} |",
-        f"| Resolved field instances (4 MIDI sets, 8 assignments, 4 FX slots) | {resolved_instances} |",
-        f"| Mapped bytes in one sparse preset | {modules['addresses']['memory']['preset_size_bytes']} |",
-        f"| Effect families | {len(families)} |",
-        f"| Effect parameter templates | {row_counts.get('effect', 0)} |",
-        f"| Algorithm selector families | {sum(isinstance(spec, dict) and 'TYPE' in spec for spec in families.values())} |",
-        f"| Listed algorithm selector values | {algorithm_values} |",
-        f"| Enumeration tables | {len(modules['enumerations']['tables'])} |",
-        f"| Enumeration values | {sum(len(table.get('values', [])) for table in modules['enumerations']['tables'].values())} |",
-        f"| Evidence entries with host read verification | {host_read} |",
-        f"| Direct E4 demonstrated field/slot combinations | {direct_e4} |",
-        f"| Generalized qualification templates (private existing record) | {generalized.get('private_table_templates', 0)} |",
-        f"| Existing generalized qualification exclusions | {generalized.get('existing_exclusions', 0)} |",
-        f"| Definitions without a field-level evidence join | {sum(not row['evidence_findings'] for row in fields)} |",
-        f"| Disputed finding interpretations | {disputed} |",
-        f"| Temporary-write verified overlay fields | {temp_writes} |",
-        f"| Persistent-write verified overlay fields | {persistent_writes} |",
-        "", "## Source status", "", "| Source status | Count |", "| --- | ---: |",
-    ]
-    for status in ("confirmed", "assumed", "unknown"):
-        lines.append(f"| {status} | {source.get(status, 0)} |")
-    lines += ["", "Direct E4 demonstrations and generalized qualification are separate. Evidence joins do not upgrade unlisted fields or grant write authority.", ""]
-    return "\n".join(lines)
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["json", "canonical", "csv", "coverage", "docs", "check"])
+    parser.add_argument("command", choices=["json", "canonical", "csv", "docs", "check"])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     modules = load_modules()
@@ -156,8 +99,6 @@ def main(argv=None):
         text = dump_data(export_mapping(modules))
     elif args.command == "csv":
         text = csv_text(modules)
-    elif args.command == "coverage":
-        text = coverage_text(modules)
     elif args.command == "docs":
         for name, page in pages(modules).items():
             write(ROOT / name, page)
@@ -167,7 +108,7 @@ def main(argv=None):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            expected = {"json": dump_data(export_mapping(modules)), "csv": csv_text(modules), "coverage": coverage_text(modules)}
+            expected = {"json": dump_data(export_mapping(modules)), "csv": csv_text(modules)}
             for name, content in expected.items():
                 first = base / f"{name}.out"
                 second = base / f"{name}.out2"
