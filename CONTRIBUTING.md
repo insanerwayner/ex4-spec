@@ -1,6 +1,8 @@
 # Contributing
 
-The repository is not public yet, and its license is not chosen. This is how it is meant to work once it is.
+The repository is not public yet. This is how it is meant to work once it is.
+
+What you send in is under the same [MIT license](LICENSE) as the rest. Send only what you may give away like that.
 
 ## What helps most
 

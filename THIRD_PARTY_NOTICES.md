@@ -14,6 +14,6 @@ Copyright (c) 2026 The EX-4 editor contributors.
 
 The applicable MIT permission notice is reproduced in [LICENSES/MIT.txt](LICENSES/MIT.txt). This repository uses adapted and normalized mapping information, including addresses, field names, ranges, encodings, effect families, algorithms, and value tables. The original upstream revision, the local AEX4 mapping digest, and later AEX4 audit interpretations are separate provenance layers.
 
-This notice restores attribution. It does not settle whether manufacturer-derived names, tables, or manual-derived value content may be redistributed. That remains a publication blocker and requires owner review before any public release.
+The MIT license of the editor covers what its contributors made. It gives no rights in names or documents of the manufacturer.
 
 The project is unofficial and is not affiliated with or endorsed by BOSS or Roland. No proprietary manual, raw capture, private qualification ledger, or private development history is included.

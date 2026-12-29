@@ -27,8 +27,12 @@ The consolidation uses these classes without silently resolving disagreements:
 
 Interpretation status is a separate axis from source status and evidence. The normalized export uses `supported`, `observed`, `correlated`, `inferred`, `contradicted`, `disputed`, and `unknown`; a contradicted definition is retained for provenance but marked non-authoritative.
 
-## Redistribution blocker
+## Names and lists of the manufacturer
 
-The upstream MIT notice is restored locally, but MIT does not resolve whether upstream or this consolidation has rights to redistribute manufacturer-derived names, tables, or manual-derived value content. That question remains open and blocks publication. This repository records the issue; it does not declare it settled.
+The repository is MIT since 2026-12-29, and so is the upstream data in it. Neither license can give rights in what the manufacturer owns.
+
+- **The list of assignment targets** stays. The owner judged on 2026-12-29 that it lists facts about the device: its order is the number that the pedal stores.
+- **Names of effects and settings, and the value lists,** are used to say which setting is meant. Look over them once more before a public release; `redistribution` in `spec/provenance.yaml` still marks this as open.
+- **Never add** manuals, pages or tables copied from them, software, sounds, logos or artwork.
 
 This classification describes the existing record. It is not a new confidence judgment and does not authorize hardware access or writes.

@@ -62,4 +62,6 @@ python -m unittest discover -s tests
 
 ## Rights
 
-The mapping it began with is under the MIT license; see [ATTRIBUTION](ATTRIBUTION.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No license is given yet for the rest ([LICENSES](LICENSES/README.md)).
+Data, documents and code are under the [MIT license](LICENSE): use them for anything, and keep the notice. Part of the data comes from [ex4-editor](https://github.com/hungryjos/ex4-editor), also MIT; keep [its notice](LICENSES/MIT.txt) too ([third-party notices](THIRD_PARTY_NOTICES.md), [attribution](ATTRIBUTION.md)).
+
+BOSS and Roland are trademarks of Roland Corporation. They and the names of effects and settings are used here only to say which device and which setting is meant; the license gives no rights in them.

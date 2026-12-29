@@ -1,5 +1,7 @@
-# Licensing status
+# Licenses
 
-No final public redistribution license is asserted by this baseline. The local AEX4 records identify original AEX4 work as GPL-3.0-or-later and the imported upstream mapping as MIT. The applicable upstream notice has been restored in [MIT.txt](MIT.txt), with its recorded copyright line.
+This repository is under the MIT license in [LICENSE](../LICENSE), copyright the boss-ex4-spec contributors (decided by the owner on 2026-12-29).
 
-This file is a publication blocker record, not a license grant. The mapping revision and notice are established from local AEX4 records; the right to redistribute manufacturer-derived names, tables, or other material remains unresolved. Before public release, review that question, the license for independent summaries, and the repository history. Do not add proprietary BOSS/Roland manuals or private AEX4 artifacts.
+[MIT.txt](MIT.txt) is the notice of `hungryjos/ex4-editor`, from which part of the data comes. It has to stay with every copy of that data; [third-party notices](../THIRD_PARTY_NOTICES.md) says which part that is.
+
+A license covers only what its authors have rights in. It says nothing about the names and documents of BOSS and Roland. Do not add their manuals, software or artwork.
