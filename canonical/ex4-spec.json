@@ -7026,14 +7026,20 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "effect.COMPRESSOR.RATIO.stored_panel",
+          "finding": "F-0068",
+          "scope": "1.2:1 saved by a host in an X-COMP and shown so; one pedal"
+        }
+      ],
       "family": "COMPRESSOR",
       "field": "RATIO",
       "id": "effect:COMPRESSOR:RATIO",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
         "uncertainty": null
       },
@@ -20645,6 +20651,11 @@
           "field": "memory.ns1_place",
           "finding": "F-0018",
           "scope": "U005 SERIAL2 placement walk"
+        },
+        {
+          "field": "memory.NS1_PLACE.stored_write",
+          "finding": "F-0070",
+          "scope": "01 to 02 in a stored memory, shown after FX2; CHAIN written before it stayed; one pedal"
         }
       ],
       "family": "",
@@ -21981,6 +21992,11 @@
           "field": "system.memory_extent_max.write",
           "finding": "F-0064",
           "scope": "host writes of 2 and 4 and a panel setting of P001 = 128, panel and switches beside them; one pedal, one run"
+        },
+        {
+          "field": "system.memory_extent_max.power_cycle",
+          "finding": "F-0069",
+          "scope": "0E written by a host, U015, still shown after a power cycle; one pedal"
         }
       ],
       "family": "",
@@ -21991,7 +22007,7 @@
         "basis": "decision",
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. F-0069: a written value survives a power cycle."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -22117,16 +22133,22 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.midi_in_thru.panel",
+          "finding": "F-0067",
+          "scope": "OFF read 00 and MIDI OUT 01, changed alone and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "MIDI IN THRU",
       "id": "system:MIDI IN THRU",
       "interpretation": {
         "authoritative": true,
         "basis": "decision",
-        "status": "inferred",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+        "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -22537,16 +22559,22 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.usb_in_thru.panel",
+          "finding": "F-0067",
+          "scope": "OFF read 00 and MIDI OUT 01, changed alone and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "USB IN THRU",
       "id": "system:USB IN THRU",
       "interpretation": {
         "authoritative": true,
         "basis": "decision",
-        "status": "inferred",
+        "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+        "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "source_claim": {
         "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
@@ -31541,6 +31569,81 @@
         "scope": "host writes of 2 and 4 and a panel setting of P001 = 128, panel and switches beside them; one pedal, one run",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MIDI IN THRU",
+        "field": "system.midi_in_thru.panel",
+        "finding": "F-0067",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and MIDI OUT 01, changed alone and back; one pedal",
+        "semantic_confidence": "observed",
+        "source_status": "unknown"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:USB IN THRU",
+        "field": "system.usb_in_thru.panel",
+        "finding": "F-0067",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and MIDI OUT 01, changed alone and back; one pedal",
+        "semantic_confidence": "observed",
+        "source_status": "unknown"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "effect:COMPRESSOR:RATIO",
+        "field": "effect.COMPRESSOR.RATIO.stored_panel",
+        "finding": "F-0068",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "not_tested",
+        "scope": "1.2:1 saved by a host in an X-COMP and shown so; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:MEM EXTENT MAX",
+        "field": "system.memory_extent_max.power_cycle",
+        "finding": "F-0069",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "not_tested",
+        "scope": "0E written by a host, U015, still shown after a power cycle; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:NS1 PLACE",
+        "field": "memory.NS1_PLACE.stored_write",
+        "finding": "F-0070",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "observed",
+        "restoration": "not_tested",
+        "scope": "01 to 02 in a stored memory, shown after FX2; CHAIN written before it stayed; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -31820,6 +31923,13 @@
               "F-0049"
             ],
             "question": "meaning and safe read/write behavior"
+          },
+          {
+            "answer": "10 00 60 04",
+            "answered_by": [
+              "F-0067"
+            ],
+            "question": "which byte is MIDI IN THRU, and what a write does"
           }
         ],
         "attribution": "AEX4 independent",
@@ -31830,7 +31940,7 @@
         "method": "Comparison of two existing bulk dumps",
         "related": [],
         "remaining_unknowns": [
-          "which byte is MIDI IN THRU, and what a write does"
+          "what a write does"
         ],
         "scope": "SYSTEM offsets 10 00 60 04 and 05",
         "title": "Two SYSTEM bytes changed between dumps",
@@ -31964,6 +32074,13 @@
               "F-0051"
             ],
             "question": "algorithm-specific applicability and displayed lists"
+          },
+          {
+            "answer": "It does: THRESHOLD takes the place of SUSTAIN for X-BASS, and all else is shown for every type",
+            "answered_by": [
+              "F-0068"
+            ],
+            "question": "whether the panel follows the guide, and the displayed lists"
           }
         ],
         "attribution": "AEX4 independent offline analysis",
@@ -31973,9 +32090,7 @@
         "limitations": "No algorithm enumeration walk in this milestone",
         "method": "Offline corpus comparison across selector indices",
         "related": [],
-        "remaining_unknowns": [
-          "whether the panel follows the guide, and the displayed lists"
-        ],
+        "remaining_unknowns": [],
         "scope": "COMPRESSOR stored selector indices",
         "title": "COMPRESSOR parameters vary by algorithm in ways the mapping does not declare",
         "verification": {
@@ -33241,6 +33356,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "Byte 4; byte 5 is USB IN THRU",
+            "answered_by": [
+              "F-0067"
+            ],
+            "question": "which of bytes 4 and 5 is MIDI IN THRU"
+          }
+        ],
         "attribution": "AEX4 (offline comparison of existing records)",
         "classification": "inferred",
         "firmware": "1.02 0065",
@@ -33253,7 +33377,6 @@
           "F-0037"
         ],
         "remaining_unknowns": [
-          "which of bytes 4 and 5 is MIDI IN THRU",
           "SYNC values against the panel",
           "the stored value of TX CH = RX CH",
           "how CC#1-31 and CC#64-95 are stored"
@@ -33303,6 +33426,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "It does for the COMPRESSOR",
+            "answered_by": [
+              "F-0068"
+            ],
+            "question": "whether the panel hides these parameters as the guide says"
+          }
+        ],
         "attribution": "AEX4 (offline comparison of the Parameter Guide with stored presets)",
         "classification": "inferred",
         "firmware": "1.02 0065",
@@ -33315,7 +33447,7 @@
           "F-0043"
         ],
         "remaining_unknowns": [
-          "whether the panel hides these parameters as the guide says",
+          "the same for PITCH SHIFT, HARMONIST, FEEDBACKER and HUMANIZER",
           "HUMANIZER MANUAL against the panel"
         ],
         "scope": "COMPRESSOR SUSTAIN: every TYPE but X-BASS; all nine X-BASS slots hold 50 while their THRESHOLD varies. PITCH SHIFT and HARMONIST second voice: VOICE 2 MONO or 2 STEREO; ten PITCH SHIFT slots with 1 VOICE hold one set of second-voice values and the four with 2 MONO vary. FEEDBACKER DEPTH: MODE NORMAL, its other timing, level and vibrato parameters: OSC. HUMANIZER SENS: MODE PICKING, MANUAL: AUTO. The TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where offset 242 lies, and all 512 slots hold 50 there, which the guide calls the setting with equal times",
@@ -33721,6 +33853,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "It does",
+            "answered_by": [
+              "F-0069"
+            ],
+            "question": "whether a written extent survives a power cycle"
+          }
+        ],
         "attribution": "EX-4 verification workbench (independent client of this specification)",
         "classification": "observed",
         "firmware": "1.02 0065",
@@ -33733,7 +33874,6 @@
           "F-0021"
         ],
         "remaining_unknowns": [
-          "whether a written extent survives a power cycle",
           "MIN above MAX",
           "what the switches, a Program Change and the memory select command do with a memory outside the extent"
         ],
@@ -33809,6 +33949,117 @@
           "read_behavior": "replicated",
           "restoration": "replicated",
           "temporary_write": "replicated"
+        }
+      },
+      {
+        "attribution": "The operator, with examples/read.py of this repository",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0067",
+        "limitations": "One value for each. That 02 is USB OUT and 03 MIDI&USB still rests on F-0049",
+        "method": "The two bytes were read before and after each change on the panel, one setting at a time, each set to MIDI OUT and back to OFF",
+        "related": [
+          "F-0008",
+          "F-0030",
+          "F-0049"
+        ],
+        "remaining_unknowns": [
+          "a host write to these bytes"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-29, reads only. Both started at 00. MIDI IN THRU at MIDI OUT gave 01 00, and OFF gave 00 00 again. USB IN THRU at MIDI OUT gave 00 01, and OFF gave 00 00. Five readings before the first change gave 00 00",
+        "title": "10 00 60 04 is MIDI IN THRU and 10 00 60 05 is USB IN THRU; 01 is MIDI OUT",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "replicated",
+          "restoration": "observed",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "The operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0068",
+        "limitations": "Screen only; no type was compared by ear",
+        "method": "The operator stepped through the six types on the pedal and listed the settings on the screen",
+        "related": [
+          "F-0012",
+          "F-0051"
+        ],
+        "remaining_unknowns": [],
+        "scope": "One pedal, 2026-12-29: BOSS COMP, D-COMP, ORANGE, X-COMP, STEREO and X-BASS. This is what the Parameter Guide says (F-0051). That the pedal replaces one setting for X-BASS shows that it offers what applies to a type, so each setting shown is taken to apply. Separately, RATIO of an X-COMP, saved by a host as 1.2:1 in place of 3:1, was shown as that",
+        "title": "Every COMPRESSOR type shows ATTACK, SUSTAIN, LEVEL, TONE, RATIO and DIRECT; X-BASS has THRESHOLD in place of SUSTAIN",
+        "verification": {
+          "address": "documented",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "unknown",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0069",
+        "limitations": "Read from the screen after the power cycle, not over MIDI. MIN was not changed",
+        "method": "The host wrote MEM EXTENT MAX and read it back. The operator turned the pedal off and on and looked at the setting",
+        "related": [
+          "F-0021",
+          "F-0064"
+        ],
+        "remaining_unknowns": [],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-29. MAX was 00 04 and 00 0E was written, U001 to U015. No record has this value from before, so it is not taken for an earlier setting that came back. A day before, U001 to U005 written by the host was also there after the pedal had been off",
+        "title": "A memory extent written by a host survives a power cycle",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "replicated",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0070",
+        "limitations": "One move, in a stored memory. The current sound, which upstream writes to, was not tried, and neither was a structure with two paths",
+        "method": "NS1 was moved in a stored SERIAL1 memory. The host wrote the 16 bytes of CHAIN, read them back, then the 13-byte block with the PLACE bytes, read it back, and at the end compared all 30 blocks. The operator compared the pedal with the editor",
+        "related": [
+          "F-0018",
+          "F-0041",
+          "F-0045",
+          "F-0050"
+        ],
+        "remaining_unknowns": [
+          "whether PLACE written to the current sound changes CHAIN"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-29, one memory. NS1 went from after FX1 to after FX2, NS1 PLACE from 01 to 02; the order of the effects stayed. All blocks read back as written, and the pedal showed the order of the editor. Upstream (102a7e0) states that the pedal builds CHAIN again in an order of its own when PLACE is written, so that CHAIN has to be written last; here it was written first and stayed",
+        "title": "A stored memory keeps the CHAIN that was written before new PLACE bytes",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "observed",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
         }
       }
     ],
@@ -34503,6 +34754,22 @@
           "reason": "Recorded as F-0066. The summary of this session was a file of its own, research/e4-qualification.yaml, and no finding. What only described AEX4's own list of allowed settings was left out.",
           "received": "2026-12-29",
           "submission_id": "2026-12-29-aex4-temporary-edits"
+        },
+        {
+          "answered_in_revision": "2026-12-29.3",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0067",
+            "F-0068",
+            "F-0069",
+            "F-0070"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0067 to F-0070 from one evening at the pedal: two readings by the operator, and two saves made with AEX4 and compared with the pedal. Prose, because a field submission has no persistent write.",
+          "received": "2026-12-29",
+          "submission_id": "2026-12-29-pedal-session"
         }
       ],
       "kind": "intake-ledger",
@@ -35420,7 +35687,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-29.2",
+  "revision": "2026-12-29.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -35614,7 +35881,7 @@
       ],
       "revision": "102a7e0",
       "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
-      "scope": "Ingested from 102a7e0: assumed-to-confirmed source status for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE, and the 12 ms minimum of DELAY ANALOG TIME. Its application code was read for one claim about CHAIN and PLACE (U-REL-001), and not copied. Ingested from e609c63: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Not ingested: the editor's TARGET list file (manufacturer parameter guide content; redistribution unresolved), application code and UI. The imported revision stays 804ca6c.",
+      "scope": "Ingested from 102a7e0: assumed-to-confirmed source status for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE, and the 12 ms minimum of DELAY ANALOG TIME. Its application code was read for one claim about CHAIN and PLACE (U-REL-001), and not copied. Ingested from e609c63: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Also ingested from e609c63, on 2026-12-22: the editor's targets.json as assignments.target_list (F-0043). Not ingested: application code and UI. The imported revision stays 804ca6c.",
       "status": "upstream source revision; not independent hardware evidence"
     },
     "local_aex4_mapping": {
@@ -35702,7 +35969,7 @@
           "ui": {
             "nibbles": 2
           },
-          "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
+          "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. F-0069: a written value survives a power cycle."
         },
         "MEM EXTENT MIN": {
           "encoding": "nib2, 0 = U001",
@@ -35721,10 +35988,10 @@
         },
         "MIDI IN THRU": {
           "encoding": "u8, index",
-          "interpretation_status": "inferred",
+          "interpretation_status": "observed",
           "offset": "00 60 04",
           "source_status": "unknown",
-          "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+          "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value.",
           "values": [
             "OFF",
             "MIDI OUT",
@@ -35849,10 +36116,10 @@
         },
         "USB IN THRU": {
           "encoding": "u8, index",
-          "interpretation_status": "inferred",
+          "interpretation_status": "observed",
           "offset": "00 60 05",
           "source_status": "unknown",
-          "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide.",
+          "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value.",
           "values": [
             "OFF",
             "MIDI OUT",

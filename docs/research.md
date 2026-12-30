@@ -22,21 +22,32 @@ python read.py PORT "30 02 00 06" 2
 
 For the last one, the assignment must belong to the memory: PREF at MEMORY.
 
-## Your first experiment
+## An experiment, from start to end
 
-Which of the two bytes at `10 00 60 04` is MIDI IN THRU, and which is USB IN THRU? That is `U-BYTE-001`, it is still open, and it takes five minutes.
+Which of the two bytes at `10 00 60 04` is MIDI IN THRU, and which is USB IN THRU? The guide lists MIDI IN THRU first, but nobody had checked. On 2026-12-29 it took five minutes:
 
-1. **Write down what you expect,** before you read anything. "MIDI IN THRU is the first byte, because the guide lists it first."
-2. **Read the starting point,** and write down both settings from the screen and both bytes.
+1. **Write down what you expect,** before you read anything: "MIDI IN THRU is the first byte."
+2. **Read the starting point.** Both settings were OFF on the screen.
    ```sh
    python read.py PORT "10 00 60 04" 2 --watch
    ```
-3. **Change one thing.** Only MIDI IN THRU, on the pedal. Press Enter and see which byte moved.
+   ```text
+   10 00 60 04  00 00
+   ```
+3. **Change one thing.** MIDI IN THRU to MIDI OUT on the pedal, then Enter:
+   ```text
+   10 00 60 04  byte 0: 00 -> 01  (0 -> 1)
+   ```
 4. **Change it back** and read again. If the byte does not return, something else changed it.
-5. **Do the same with the other setting.**
+   ```text
+   10 00 60 04  byte 0: 01 -> 00  (1 -> 0)
+   ```
+5. **Do the same with the other setting.** Only byte 1 moved, and came back.
 6. **Ask what else could explain it.** Did you touch anything else? Was another program reading?
 
-That is the whole method: expect, read, change one thing, read, change back, read. If your expectation was wrong, that is a result too, and often the better one.
+That became [F-0067](../findings/index.yaml), and the question was settled. The whole method is: expect, read, change one thing, read, change back, read. If your expectation was wrong, that is a result too, and often the better one.
+
+**Now you.** These are as short, and still open: what the KEY screen calls the key above C (`U-ENC-005`), how far down DRIVE goes on its own screen (`U-ENC-004`), and whether ASSIGN MODE sits in the same place in assignments 2, 3, 5 and 6 (`U-BYTE-002`). The steps are in the [open questions](../research/open-questions.md).
 
 To find where an unknown setting lives, watch a whole block instead, such as the 13 bytes from `30 02 00 00` or the 11 from `10 00 60 00`. [memory-layout.md](memory-layout.md) lists the blocks. Do not read across a gap between two blocks.
 

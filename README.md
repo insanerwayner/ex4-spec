@@ -1,4 +1,4 @@
-# BOSS EX-4 MIDI and SysEx reference
+# ex4-spec: a MIDI and SysEx reference for the BOSS EX-4
 
 How to talk to a BOSS EX-4 over MIDI: the messages, the address of every known setting, and what the pedal does with them. For people who write editors, controllers and tools.
 

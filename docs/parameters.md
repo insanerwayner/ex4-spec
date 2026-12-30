@@ -43,7 +43,7 @@ The effect blocks are under [Effects](#effects).
 | 30 01 70 06 | 1 | S/R ADJUST | 102 names, see below | the number | source |
 | 30 01 70 07 | 1 | S/R INVERT | OFF, ON | 0, 1 | source |
 | 30 02 00 00 | 1 | STRUCTURE |  | first byte of the [layout code](routing.md), not a choice of five | **wrong** |
-| 30 02 00 01 | 1 | NS1 PLACE | 10 names, see below | the number | compared (F-0018) |
+| 30 02 00 01 | 1 | NS1 PLACE | 10 names, see below | the number | compared (F-0018, F-0070) |
 | 30 02 00 02 | 1 | NS2 PLACE | 10 names, see below | the number | compared (F-0018) |
 | 30 02 00 03 | 1 | FV PLACE | 10 names, see below | the number | compared (F-0018) |
 | 30 02 00 04 | 2 | MASTER MEM LEVEL | 1 to 200 | as shown | compared (F-0033, F-0039) |
@@ -111,7 +111,7 @@ For all memories. The pedal keeps a change at once.
 | Address | Bytes | Setting | On the screen | Stored | Known |
 | --- | ---: | --- | --- | --- | --- |
 | 10 00 00 00 | 2 | MEM EXTENT MIN | U001 to P128 | 0 = U001, 127 = U128, 128 = P001 | compared (F-0014, F-0021, F-0064) |
-| 10 00 00 02 | 2 | MEM EXTENT MAX | U001 to P128 | 0 = U001, 127 = U128, 128 = P001, 255 = P128 | compared (F-0014, F-0021, F-0064) |
+| 10 00 00 02 | 2 | MEM EXTENT MAX | U001 to P128 | 0 = U001, 127 = U128, 128 = P001, 255 = P128 | compared (F-0014, F-0021, F-0064, F-0069) |
 | 10 00 00 04 | 1 | FOOTSW setting (on/off) | OFF, ON | 0, 1 | source |
 | 10 00 00 05 | 1 | S/R MODE | 0 = STEREO I/O; 1 = SEND/RETURN | the number | source |
 | 10 00 00 06 | 1 | EXP HOLD | OFF, ON | 0, 1 | source |
@@ -125,8 +125,8 @@ For all memories. The pedal keeps a change at once.
 | 10 00 60 01 | 1 | TX CH | 16 names, see below | the number | compared |
 | 10 00 60 02 | 1 | SYNC | 0 = AUTO; 1 = INTERNAL; 2 = MIDI (AUTO); 3 = USB (AUTO) | the number | inferred |
 | 10 00 60 03 | 1 | MIDI CLOCK OUT | OFF, ON | 0, 1 | source |
-| 10 00 60 04 | 1 | MIDI IN THRU | 0 = OFF; 1 = MIDI OUT; 2 = USB OUT; 3 = MIDI&USB | the number | inferred |
-| 10 00 60 05 | 1 | USB IN THRU | 0 = OFF; 1 = MIDI OUT; 2 = USB OUT; 3 = MIDI&USB | the number | inferred |
+| 10 00 60 04 | 1 | MIDI IN THRU | 0 = OFF; 1 = MIDI OUT; 2 = USB OUT; 3 = MIDI&USB | the number | compared (F-0067) |
+| 10 00 60 05 | 1 | USB IN THRU | 0 = OFF; 1 = MIDI OUT; 2 = USB OUT; 3 = MIDI&USB | the number | compared (F-0067) |
 | 10 00 60 06 | 1 | PDL1 CC |  | u8, value = CC# (assumed) | source |
 | 10 00 60 07 | 1 | PDL2 CC |  | u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown | inferred |
 | 10 00 60 08 | 1 | CTL1(3) CC |  | u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown | inferred |
@@ -306,7 +306,7 @@ Type codes: `00` [COMPRESSOR](#compressor), `01` [LIMITER](#limiter), `02` [ENHA
 | 3 | 1 | ATTACK | 0 to 100 | as shown |  | source |
 | 4 | 1 | LEVEL | 0 to 100 | as shown |  | source |
 | 5 | 1 | TONE | -50 to 50 | shown + 50 |  | source |
-| 6 | 1 | RATIO | [RATIO](#ratio) | the number |  | source |
+| 6 | 1 | RATIO | [RATIO](#ratio) | the number |  | compared (F-0068) |
 | 7 | 1 | DIRECT | 0 to 100 | as shown |  | source |
 
 ### DEFRETTER

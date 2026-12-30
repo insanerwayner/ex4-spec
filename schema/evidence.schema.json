@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/evidence.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/evidence.schema.json",
   "title": "EX-4 field evidence overlay",
   "type": "object",
   "required": ["schema_version", "kind", "provenance", "axes", "entries"],

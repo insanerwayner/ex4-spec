@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/normalized.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/normalized.schema.json",
   "title": "EX-4 normalized developer mapping",
   "type": "object",
   "required": ["schema_version", "kind", "artifact_version", "revision", "metadata", "source_artifacts", "definitions", "evidence", "protocol", "routing", "enumerations", "effects"],

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/spec.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/spec.schema.json",
   "title": "BOSS EX-4 specification module",
   "type": "object",
   "required": ["schema_version", "kind", "provenance"],

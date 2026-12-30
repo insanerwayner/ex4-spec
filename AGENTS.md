@@ -1,4 +1,4 @@
-# boss-ex4-spec responsibilities
+# ex4-spec responsibilities
 
 This repository is the authoritative source of EX-4 protocol knowledge. Its
 responsibilities are:
@@ -20,7 +20,7 @@ evidence.
 From this repository, edit the modular YAML and evidence files, then run:
 
 ```sh
-cd ~/Projects/boss-ex4-spec
+cd ~/Projects/ex4-spec
 python tools/validate.py
 python tools/generate.py canonical --output canonical/ex4-spec.json
 python tools/generate.py docs
@@ -41,7 +41,7 @@ PYTHONPATH=src python -m unittest discover -s tests
 
 The sibling checkout is discovered automatically for local development; no
 personal filesystem path is committed. AEX4 acceptance tools can select the
-artifact explicitly with `--spec ../boss-ex4-spec/canonical/ex4-spec.json`.
+artifact explicitly with `--spec ../ex4-spec/canonical/ex4-spec.json`.
 Before activation, validate the export and run the AEX4 compatibility and
 simulated acceptance suites. Keep a bundled validated snapshot for standalone
 operation. Do not execute code from a specification directory, access real

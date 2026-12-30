@@ -14,13 +14,6 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 - Read one byte at 7F 00 00 02 with the pedal on its play screen, in the tuner and in a menu. This only reads.
 - Read 7F 00 00 01 after a program that set it to 1 has ended, after unplugging, and after switching off and on.
 
-### Which of the two bytes at 10 00 60 04 and 10 00 60 05 is MIDI IN THRU, and which is USB IN THRU?
-
-`U-BYTE-001` They follow the two THRU settings together (F-0049). Their order is taken from the order in the Parameter Guide.
-
-- Give the two settings different values on the pedal, and read both bytes.
-- Change one of them only, and read again.
-
 ### Does each byte of the layout code have a meaning of its own?
 
 `U-BIT-001` The three bytes together give the structure (F-0015). The second seems to say that the inputs are separate, and the third that the outputs are (F-0052).
@@ -28,16 +21,9 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 - Choose each of the five structures on the pedal and listen at each input and output, one at a time.
 - Compare what is shared and what is separate with the table in docs/routing.md.
 
-### Which settings does the pedal show for each type of the COMPRESSOR?
-
-`U-ENUM-001` The guide has THRESHOLD instead of SUSTAIN for X-BASS (F-0051). Stored presets hold values for some types that look unused (F-0012).
-
-- Load a COMPRESSOR and step through its types on the pedal. Write down the settings of each.
-- Turn one setting per type and read the block before and after.
-
 ### Does the pedal hide the settings that the guide limits to one type, voice or mode?
 
-`U-ALG-001` The conditions of the guide are recorded (F-0051) and not compared with the pedal. An assignment that changes the effect leaves all settings in place (F-0061). A host write of the type of an effect that is on is untested (F-0053).
+`U-ALG-001` It does for the COMPRESSOR (F-0068). The other conditions of the guide are recorded (F-0051) and not compared with the pedal. An assignment that changes the effect leaves all settings in place (F-0061). A host write of the type of an effect that is on is untested (F-0053).
 
 - For PITCH SHIFT, HARMONIST, FEEDBACKER and HUMANIZER, change the voice or mode on the pedal and write down which settings appear and disappear.
 
@@ -134,23 +120,23 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 The computer writes to the current sound. Loading a memory undoes it.
 
-### By which rule do NS1, NS2 and FV get their place, and does the pedal change the order itself?
+### By which rule do NS1, NS2 and FV get their place, and does the current sound change its order when PLACE is written?
 
-`U-REL-001` PLACE names the block before them in nearly all stored presets (F-0045), with exceptions (F-0005, F-0018). Upstream says since 102a7e0 that the pedal makes a new order of its own when a PLACE byte is written, and that OUTPUT is the very end; that is not tested here.
+`U-REL-001` PLACE names the block before them in nearly all stored presets (F-0045), with exceptions (F-0005, F-0018). Upstream says since 102a7e0 that the pedal makes an order of its own when a PLACE byte is written, and that OUTPUT is the very end. In a stored memory it did not: CHAIN stayed as written (F-0070).
 
 - Without writing: move NS1 step by step on the pedal, and read CHAIN and the three PLACE bytes after each step.
-- To test what upstream says: write one PLACE byte in the current sound and read CHAIN again.
+- Write one PLACE byte in the current sound, and read CHAIN again.
 
 ## Save or write something the pedal keeps
 
 Back up first, and use a memory or setting you can put back. See [common tasks](../docs/tasks.md).
 
-### What does the pedal do with a memory extent it would not set itself, and does a written one survive switching off?
+### What does the pedal do with a memory extent it would not set itself?
 
-`U-ENC-001` A written extent is used at once, and 128 is P001 (F-0064). 129 to 254 are inferred from both ends.
+`U-ENC-001` A written extent is used at once and survives switching off, and 128 is P001 (F-0064, F-0069). 129 to 254 are inferred from both ends.
 
-- Write an extent, check it on the pedal, switch the pedal off and on, and read it again.
 - With an extent of U001 to U005, load U010 with a Program Change and see where the switches go from there.
+- Read the extent that the pedal has when its last memory is a preset memory other than P001 and P128.
 
 ### Which writes does the pedal accept that nobody has tried?
 
@@ -197,6 +183,8 @@ What one person with one pedal cannot answer.
 
 ## Settled
 
+- **Which of the two bytes at 10 00 60 04 and 10 00 60 05 is MIDI IN THRU, and which is USB IN THRU?** 10 00 60 04 is MIDI IN THRU, and 10 00 60 05 is USB IN THRU (F-0067, `U-BYTE-001`).
+- **Which settings does the pedal show for each type of the COMPRESSOR?** All types show ATTACK, SUSTAIN, LEVEL, TONE, RATIO and DIRECT; X-BASS has THRESHOLD in place of SUSTAIN (F-0068, `U-ENUM-001`).
 - **Does one byte choose the structure, or three?** The three-byte code. The single-byte reading stays recorded as contradicted (F-0015, F-0041, F-0052, `U-CON-001`).
 - **How many bytes does a setting of two half-bytes take?** The export takes the width from the number of nibbles. Where another field follows it starts two bytes later, also after the fields that were not read (F-0021, F-0023, F-0036, `U-ENC-002`).
 - **What are the assignment presets MEMORY É and MEMORY Ç?** MEMORY ▼ and MEMORY ▲. The arrows were garbled in the source, whose spelling the data keeps (F-0026, F-0034, `U-ENUM-002`).

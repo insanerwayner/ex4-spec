@@ -124,7 +124,7 @@ F0 41 10 01 06 14 12 10 00 00 00 00 00 70 F7
 F0 41 10 01 06 14 12 10 00 00 02 00 07 67 F7
 ```
 
-The pedal uses it at once. Never let the first be above the last, not even between the two writes; what happens then is unknown. Whether it survives switching off is open too (U-ENC-001).
+The pedal uses it at once. Never let the first be above the last, not even between the two writes; what happens then is unknown. It survives switching off (F-0069).
 
 ## What not to do
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/transport-intake.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/transport-intake.schema.json",
   "title": "EX-4 transport submission (client to specification intake)",
   "description": "Measured facts about the connection between a host and the pedal that name no definition: reply timing, echoes, unanswered reads, disconnects. It never carries finding ids, field evidence, frames or captures, and client policy is listed only so that it stays out of the specification. Facts about a field use intake.schema.json. Id cross-references are checked by tools/intake.py. See docs/workbench-intake.md.",
   "type": "object",

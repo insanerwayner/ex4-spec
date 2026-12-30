@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/intake.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/intake.schema.json",
   "title": "EX-4 finding submission (workbench to specification intake)",
   "description": "A sanitized, machine-readable finding sent by an independent verification client. It carries observations, scoped statements and proposed changes. It never carries spec-owned judgements: finding identifiers, source status, authoritative interpretation, persistent-write or audio evidence. Cross-references between ids (statement to observation, recommendation to option) are checked by the intake tool, not by this schema. See docs/workbench-intake.md.",
   "type": "object",

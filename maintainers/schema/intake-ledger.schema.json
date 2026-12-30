@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/intake-ledger.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/intake-ledger.schema.json",
   "title": "BOSS EX-4 specification intake ledger",
   "type": "object",
   "required": ["schema_version", "kind", "provenance", "disposition_vocabulary", "origin_vocabulary", "entries"],

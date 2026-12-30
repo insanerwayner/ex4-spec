@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/boss-ex4-spec/schema/findings.schema.json",
+  "$id": "https://example.invalid/ex4-spec/schema/findings.schema.json",
   "title": "BOSS EX-4 finding index",
   "type": "object",
   "required": [

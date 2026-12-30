@@ -26,7 +26,7 @@
         "ui": {
           "nibbles": 2
         },
-        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. Whether a written value survives a power cycle is untested."
+        "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. F-0069: a written value survives a power cycle."
       },
       "FOOTSW setting (on/off)": {
         "offset": "00 00 04",
@@ -123,16 +123,16 @@
         "encoding": "u8, index",
         "values": ["OFF", "MIDI OUT", "USB OUT", "MIDI&USB"],
         "source_status": "unknown",
-        "interpretation_status": "inferred",
-        "uncertainty": "F-0049: this byte and the next always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+        "interpretation_status": "observed",
+        "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "USB IN THRU": {
         "offset": "00 60 05",
         "encoding": "u8, index",
         "values": ["OFF", "MIDI OUT", "USB OUT", "MIDI&USB"],
         "source_status": "unknown",
-        "interpretation_status": "inferred",
-        "uncertainty": "F-0049: this byte and the one before always held the same value, so which is MIDI IN THRU and which is USB IN THRU follows only from the order in the Parameter Guide."
+        "interpretation_status": "observed",
+        "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "PDL2 CC": {
         "offset": "00 60 07",
