@@ -115,5 +115,48 @@
     "uncertainty": "Guide statements, not checked by ear or at the jacks. The guide does not say which of A and B is L and which is R.",
     "related_findings": ["F-0015", "F-0041", "F-0052"]
   },
-  "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"}
+  "utilities": {"interpretation_status": "correlated", "summary": "PLACE bytes correlate with several observed chain moves, and in SERIAL1 the panel follows them instead of the chain (F-0045); directly after the named block is the likely meaning, but counterexamples, initialization behavior and the sound remain unresolved", "authoritative_rule": false, "unknown_ref": "U-REL-001"},
+  "complete_sets": {
+    "interpretation_status": "correlated",
+    "summary": "One complete set of routing bytes for each structure, as stored in presets of the pedal. Within a structure only CHAIN and the last three bytes at 02 00 00 (NS1, NS2 and FV PLACE) differ from preset to preset, apart from the exceptions.",
+    "sets": {
+      "SERIAL1": {
+        "00 10 00": "01 02 03 04 09 0A 0B 00 06 05 08 07 0C 0D 0E 0F",
+        "01 50 00": "01 00 01 00",
+        "01 60 00": "00",
+        "02 00 00": "00 00 05 09"
+      },
+      "SERIAL2": {
+        "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+        "01 50 00": "01 00 01 01",
+        "01 60 00": "01",
+        "02 00 00": "01 06 05 09"
+      },
+      "PARALLEL1": {
+        "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+        "01 50 00": "01 00 01 00",
+        "01 60 00": "00",
+        "02 00 00": "01 06 05 09"
+      },
+      "PARALLEL2": {
+        "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+        "01 50 00": "01 00 01 00",
+        "01 60 00": "01",
+        "02 00 00": "01 06 05 09"
+      },
+      "PARALLEL3": {
+        "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+        "01 50 00": "01 00 01 01",
+        "01 60 00": "00",
+        "02 00 00": "01 06 05 09"
+      }
+    },
+    "exceptions": "01 50 00 to 02 are 00 00 01 in six SERIAL1 memories and 01 00 00 in one PARALLEL1 memory of each backup.",
+    "uncertainty": "What 01 50 00 and 01 50 02 mean is unknown. The sets are what was read, and no permission to write.",
+    "related_findings": [
+      "F-0041",
+      "F-0045",
+      "F-0071"
+    ]
+  }
 }

@@ -34061,6 +34061,40 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 (offline comparison of stored presets and of two choices on the panel)",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0071",
+        "limitations": "The two backups hold mostly the same presets, so the cases are not independent. The panel results are of one preset, whose PLACE bytes were 00 07 09 before as well, so they may have been kept and not set. What 01 50 00 and 01 50 02 mean is unknown. Nothing was written for this; that complete sets are accepted rests on F-0041 and F-0045. This grants no write authority",
+        "method": "In two full backups the 25 routing bytes of all 256 memories (00 10 00 in full, 01 50 00 to 03, 01 60 00 and 02 00 00 to 03) were grouped by the structure that the layout code gives. They were then compared with the temporary sound as read before and after the operator chose PARALLEL1 and then SERIAL2 on the panel (Stage 3F). No device access",
+        "related": [
+          "F-0002",
+          "F-0015",
+          "F-0016",
+          "F-0018",
+          "F-0041",
+          "F-0045",
+          "F-0052"
+        ],
+        "remaining_unknowns": [
+          "what 01 50 00 and 01 50 02 mean, and what changes them",
+          "which bytes the panel sets when PARALLEL2, PARALLEL3 or SERIAL1 is chosen"
+        ],
+        "scope": "One pedal, two backups of 2026-12-16 or before. 01 50 03, 01 60 00 and 02 00 00 are the layout code. 01 50 00 to 02 are 01 00 01 in 242 of 256 memories, in all five structures; 00 00 01 in 12 (six memories, all SERIAL1) and 01 00 00 in two (one memory, PARALLEL1). The usual complete sets are in spec/routing.yaml, each found in both backups. The two choices on the panel gave the same CHAIN as the usual set of the four structures with two paths, and PLACE 00 07 09 for NS1, NS2 and FV where the stored presets have 06 05 09",
+        "title": "Apart from CHAIN and the PLACE bytes, the routing bytes of a structure are nearly always the same, and each structure has a usual complete set",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "inferred",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -34770,6 +34804,22 @@
           "reason": "Recorded as F-0067 to F-0070 from one evening at the pedal: two readings by the operator, and two saves made with AEX4 and compared with the pedal. Prose, because a field submission has no persistent write.",
           "received": "2026-12-29",
           "submission_id": "2026-12-29-pedal-session"
+        },
+        {
+          "answered_in_revision": "2026-12-30.1",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0071"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0071. AEX4 had read a preset with the same structure before each save, because the complete bytes stood nowhere. Prose, because it compares stored presets and tries nothing on a pedal.",
+          "received": "2026-12-30",
+          "submission_id": "2026-12-30-structure-bytes",
+          "unknowns": [
+            "U-BIT-001"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -35687,7 +35737,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-29.3",
+  "revision": "2026-12-30.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -35739,6 +35789,49 @@
         "F-0052"
       ],
       "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
+    },
+    "complete_sets": {
+      "exceptions": "01 50 00 to 02 are 00 00 01 in six SERIAL1 memories and 01 00 00 in one PARALLEL1 memory of each backup.",
+      "interpretation_status": "correlated",
+      "related_findings": [
+        "F-0041",
+        "F-0045",
+        "F-0071"
+      ],
+      "sets": {
+        "PARALLEL1": {
+          "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+          "01 50 00": "01 00 01 00",
+          "01 60 00": "00",
+          "02 00 00": "01 06 05 09"
+        },
+        "PARALLEL2": {
+          "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+          "01 50 00": "01 00 01 00",
+          "01 60 00": "01",
+          "02 00 00": "01 06 05 09"
+        },
+        "PARALLEL3": {
+          "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+          "01 50 00": "01 00 01 01",
+          "01 60 00": "00",
+          "02 00 00": "01 06 05 09"
+        },
+        "SERIAL1": {
+          "00 10 00": "01 02 03 04 09 0A 0B 00 06 05 08 07 0C 0D 0E 0F",
+          "01 50 00": "01 00 01 00",
+          "01 60 00": "00",
+          "02 00 00": "00 00 05 09"
+        },
+        "SERIAL2": {
+          "00 10 00": "09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F",
+          "01 50 00": "01 00 01 01",
+          "01 60 00": "01",
+          "02 00 00": "01 06 05 09"
+        }
+      },
+      "summary": "One complete set of routing bytes for each structure, as stored in presets of the pedal. Within a structure only CHAIN and the last three bytes at 02 00 00 (NS1, NS2 and FV PLACE) differ from preset to preset, apart from the exceptions.",
+      "uncertainty": "What 01 50 00 and 01 50 02 mean is unknown. The sets are what was read, and no permission to write."
     },
     "kind": "routing",
     "layout_code": {

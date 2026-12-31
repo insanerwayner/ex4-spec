@@ -18,6 +18,20 @@ From the Parameter Guide; not checked by ear or at the jacks.
 
 The second code byte is 1 where the inputs are separate and the third where the outputs are (inferred, F-0052). The guide does not say which of paths A and B is L and which is R. With S/R MODE at SEND/RETURN the R jacks carry the send and return, so both paths share the L jacks.
 
+## The complete bytes
+
+One set for each structure, as presets of the pedal hold it (F-0071). All numbers are hexadecimal.
+
+| Structure | CHAIN, `00 10 00` | `01 50 00` | `01 60 00` | `02 00 00` |
+| --- | --- | --- | --- | --- |
+| SERIAL1 | 01 02 03 04 09 0A 0B 00 06 05 08 07 0C 0D 0E 0F | 01 00 01 00 | 00 | 00 00 05 09 |
+| SERIAL2 | 09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F | 01 00 01 01 | 01 | 01 06 05 09 |
+| PARALLEL1 | 09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F | 01 00 01 00 | 00 | 01 06 05 09 |
+| PARALLEL2 | 09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F | 01 00 01 00 | 01 | 01 06 05 09 |
+| PARALLEL3 | 09 02 0A 04 0B 01 03 00 06 05 08 07 0C 0D 0E 0F | 01 00 01 01 | 00 | 01 06 05 09 |
+
+From preset to preset, only CHAIN and the last three bytes at `02 00 00` differ: the places of NS1, NS2 and FV. Seven of 128 memories also have another value at `01 50 00` or `01 50 02`; what those two bytes mean is unknown.
+
 ## Writes
 
 Complete copies of a memory's routing, and copies with the blocks in a new order, were accepted in stored memories (F-0041, F-0045, F-0050). Composed, partial or inconsistent routing is untested. Routing writes remain blocked by this specification. See `spec/routing.yaml`, [open questions](../research/open-questions.md) and [corrected readings](../findings/contradictions.md).

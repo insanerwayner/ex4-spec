@@ -16,7 +16,7 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### Does each byte of the layout code have a meaning of its own?
 
-`U-BIT-001` The three bytes together give the structure (F-0015). The second seems to say that the inputs are separate, and the third that the outputs are (F-0052).
+`U-BIT-001` The three bytes together give the structure (F-0015). The second seems to say that the inputs are separate, and the third that the outputs are (F-0052). The byte at 01 50 00 and the one at 01 50 02 are 01 in nearly every preset and 00 in a few, and are not part of the code (F-0071).
 
 - Choose each of the five structures on the pedal and listen at each input and output, one at a time.
 - Compare what is shared and what is separate with the table in docs/routing.md.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30
+
+- **The complete routing bytes of each structure** are in [routing](docs/routing.md#the-complete-bytes) and in `routing.complete_sets` of the export. Until now only the three bytes of the layout code were listed, and a program had to read a preset with the same structure first. Added F-0071; extended U-BIT-001. Nothing new was written to a pedal, and routing writes stay blocked by this specification. Export revision `2026-12-30.1`.
+
 ## 2026-12-29
 
 - **The project is called `ex4-spec`.** It was `boss-ex4-spec`; earlier entries keep that name. Programs that look for the folder beside them need the new one. The exported file keeps its name.
