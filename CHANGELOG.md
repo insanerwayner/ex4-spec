@@ -10,6 +10,7 @@
 - The owner judged the names and value lists of the manufacturer to be facts about the device ([provenance](maintainers/provenance.md)).
 - [Intake](maintainers/intake.md) says that the workbench has built its half.
 - U-ADDR-001 no longer asks for a reading in the tuner: the EX-4 has none that is visible or advertised. It names the CHAIN screen and editing an effect instead. The export is unchanged.
+- The [open questions](research/open-questions.md) were compared with all findings; the export is unchanged. **Corrected: only writes to U001 to U005 are known to survive switching off,** not to U001 to U008 (U-PERSIST-001). U-ROUTE-001, U-MIDI-002, U-ADDR-002, U-WRITE-001 and others name the later findings. U-RECALL-001 and U-REL-003 need a saved memory and stand under that heading now. New, from what findings had left open: U-ENC-006, U-BYTE-004, U-MIDI-003 and U-MIDI-004.
 
 ## 2026-12-30
 
