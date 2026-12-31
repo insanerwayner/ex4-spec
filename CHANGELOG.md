@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31
+
+- Added F-0072 and F-0073 from AEX4's records. **While `7F 00 00 01` is 1, the pedal reports each new value of a setting that is moving,** without being asked; a program that waits for silence before it sets the byte back may wait forever ([tasks](docs/tasks.md#load-a-memory)). The cause, a WAVE PEDAL assignment, is inferred. **Stored memories above U008 take writes too:** 20 saves to eight of them. Extended U-ADDR-001, narrowed U-PERSIST-001. Export revision `2026-12-31.1`.
+- [Intake](maintainers/intake.md) says that the workbench has built its half.
+
 ## 2026-12-30
 
 - **The complete routing bytes of each structure** are in [routing](docs/routing.md#the-complete-bytes) and in `routing.complete_sets` of the export. Until now only the three bytes of the layout code were listed, and a program had to read a preset with the same structure first. Added F-0071; extended U-BIT-001. Nothing new was written to a pedal, and routing writes stay blocked by this specification. Export revision `2026-12-30.1`.

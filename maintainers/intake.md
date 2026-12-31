@@ -1,6 +1,6 @@
 # Intake agreement: verification workbench and specification
 
-Status: **draft agreement**. The specification side has adopted it. The workbench side has not yet reviewed it or built its exporter.
+Status: **in force**. Both sides have built their half; only the transport contract below has not been reviewed by the workbench.
 
 This document fixes how an independent verification client, today the EX-4 verification workbench, reports findings to this repository, and how this repository answers. It replaces the earlier practice of hand-written handoff notes. It does not change what counts as evidence, and it does not move authority between the projects.
 
@@ -24,7 +24,7 @@ A submission is proposed evidence. The maintainer reviews it and edits `spec/`, 
 | [`schema/transport-intake.schema.json`](schema/transport-intake.schema.json) and [`examples/transport-submission.json`](examples/transport-submission.json) | Built, validated by `tools/validate.py` and tests; the workbench does not vendor it yet |
 | Intake ledger [`ledger.yaml`](ledger.yaml) ([schema](schema/intake-ledger.schema.json)), exported as `findings.intake` | Built, checked by `tools/validate.py` against findings, definitions and unknowns; seeded with the handoffs received before this format existed |
 | `maintainers/intake.py check <file>` and `maintainers/intake.py ledger` | Built, tested; `check` reads one file, applies no edit, and exits 0 (valid and current), 1 (invalid) or 2 (valid but stale) |
-| Workbench `export-finding` command | The workbench's step; see its `docs/intake-agreement.md` |
+| Workbench `export-finding` command | Built on the workbench side; see its `docs/intake-agreement.md` |
 
 ## The submission
 
@@ -100,4 +100,3 @@ From 2026-12-20 the export's `revision` is `YYYY-MM-DD.N`: an ISO date and a cou
 ## Not settled
 
 - **Earlier transport handoffs.** F-0028 to F-0031 arrived as prose and are not replayed as transport submissions; reconstructing their measurements would add nothing. The new contract has been used by AEX4 once and has not been reviewed by the workbench.
-- **Build order (done on this side).** Suggested: ledger and `check` tool on the specification side, then the exporter on the workbench side, then replay the existing findings as submissions to test both.

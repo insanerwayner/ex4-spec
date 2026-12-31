@@ -9,7 +9,7 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### What does the pedal report at 7F 00 00 02, and what else does 7F 00 00 01 change?
 
-`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked; on another BOSS model that address is the running mode, tuner included (F-0065). Whether the 1 goes back to 0 after unplugging or switching off is open too.
+`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked; on another BOSS model that address is the running mode, tuner included (F-0065). It also reports each new value of a setting that is moving, most likely by a WAVE PEDAL assignment (F-0072); whether it does so for a knob is open. Whether the 1 goes back to 0 after unplugging or switching off is open too.
 
 - Read one byte at 7F 00 00 02 with the pedal on its play screen, in the tuner and in a menu. This only reads.
 - Read 7F 00 00 01 after a program that set it to 1 has ended, after unplugging, and after switching off and on.
@@ -159,9 +159,9 @@ Back up first, and use a memory or setting you can put back. See [common tasks](
 
 ### Which writes to stored memories are still untried?
 
-`U-PERSIST-001` Whole blocks in U001 to U008 were kept through switching off and on, and put back (F-0038, F-0041, F-0050).
+`U-PERSIST-001` Whole blocks in U001 to U008 were kept through switching off and on, and put back (F-0038, F-0041, F-0050). Eight memories from U009 to U128 read back as written (F-0073).
 
-- Write to a memory above U008.
+- Save to a memory above U008, switch the pedal off and on, and read it again.
 - Write part of a block and read the whole block. Take a memory you can lose.
 
 ## Another pedal, computer or firmware

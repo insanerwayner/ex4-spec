@@ -186,7 +186,7 @@
       },
       {
         "base": "7F 00 00 01",
-        "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). What else it changes is unknown",
+        "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). At 1 it also reports each new value of a setting that is moving, without being asked (F-0072). What else it changes is unknown",
         "name": "attachment candidate",
         "status": "observed"
       },
@@ -34095,6 +34095,67 @@
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
+      },
+      {
+        "attribution": "AEX4 (records of three connections that ended because of it)",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0072",
+        "limitations": "That the WAVE PEDAL assignment is the cause is inferred: the target and the range fit (the values are 60 to 66), but it was not switched off to compare. Only a few seconds and only rising values were recorded. The router was not taken out. What was done on the panel meanwhile was not recorded, so this does not show what the pedal sends for a knob",
+        "method": "The host read which memory was loaded, wrote 1 to 7F 00 00 01 and read that byte back. It recorded everything that arrived. The stored assignments of the loaded memory were looked up afterwards in the host's own record of its last save there",
+        "related": [
+          "F-0019",
+          "F-0039",
+          "F-0062",
+          "F-0065"
+        ],
+        "remaining_unknowns": [
+          "whether the reports stop when the assignment is off",
+          "whether a knob or a switch on the panel is reported in the same way",
+          "whether every step is reported, and how fast"
+        ],
+        "scope": "One pedal, through a USB MIDI router with other devices on it, 2026-12-30, three connections within seven minutes, U001 loaded each time. After the write, one-byte DT1 frames for 30 00 51 54 arrived between and after the replies: 3F 40 41 42, again 3F 40 41 42, and 3C 3D 3E 3F 40 41, each value once. The host had sent nothing to that address, and its read requests did not come back, so these are no echoes. In the reads recorded before each write there were none. The address is DEPTH of the TREMOLO in FX2. Four minutes before the first of these connections ended, a preset had been saved to U001 in which assignment 6, WAVE PEDAL with SINE, moves that setting between 35 and 68",
+        "title": "With 7F 00 00 01 set to 1, the pedal reports each new value of a setting that is moving, without being asked",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 (journals of its saves)",
+        "classification": "replicated",
+        "firmware": "1.02 0065",
+        "id": "F-0073",
+        "limitations": "Eight of the 120 memories. Whether the pedal was switched off and on after one of these saves was not recorded. Saves over another connection are not counted. This grants no write authority",
+        "method": "For each save the host read the whole memory, wrote only the blocks that differ, read each one back, and then read the whole memory again and compared it with what it meant to save",
+        "related": [
+          "F-0011",
+          "F-0038",
+          "F-0050"
+        ],
+        "remaining_unknowns": [
+          "a power cycle after a write to one of these memories"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-28 to 2026-12-30: 20 saves of 1 to 23 blocks, 185 blocks in all, to U009, U010, U011, U012, U014, U048, U101 and U128. Every block read back as written, and every final comparison matched",
+        "title": "Stored memories above U008 take writes from a host as U001 to U008 do",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "replicated",
+          "read_behavior": "replicated",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
       }
     ],
     "intake": {
@@ -34819,6 +34880,38 @@
           "submission_id": "2026-12-30-structure-bytes",
           "unknowns": [
             "U-BIT-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-31.1",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0072"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0072. AEX4 had changed its own code for it but had not handed it over. Prose, because the address of the switch is not a field with a definition.",
+          "received": "2026-12-31",
+          "submission_id": "2026-12-30-reports-while-attached",
+          "unknowns": [
+            "U-ADDR-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-31.1",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0073"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0073 from the journals of ordinary saves. Prose, because a field submission has no persistent write.",
+          "received": "2026-12-31",
+          "submission_id": "2026-12-30-memories-above-u008",
+          "unknowns": [
+            "U-PERSIST-001"
           ]
         }
       ],
@@ -35719,7 +35812,7 @@
     "schema_version": "1.0",
     "semantics": {
       "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone.",
-      "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
+      "persistent_write": "A DT1 to a stored memory's address replaces the saved bytes at once, without a panel WRITE, and survives a power cycle (F-0038). A second client saved and put back one memory the same way (F-0050), and later wrote to eight memories above U008 (F-0073). The loaded sound does not change until the memory is recalled. This is evidence, not permission: a client needs its own authorization, a complete backup and a readback. Complete and reordered routing copies (F-0041, F-0045) and a whole SYSTEM ASSIGN record (F-0046) were also accepted in bounded sessions. SYSTEM, routing, and bulk-load writes stay blocked by this specification; other SYSTEM bytes, composed routing and bulk load are untested.",
       "recall": "Existing records show stored-memory recall restoring the recorded temporary image for the tested configuration; recall and program-change behavior are not a generic persistence proof. A Program Change on the pedal's receive channel recalls the memory named by the program map; Bank Select MSB 1, LSB 0 selects the bank that held P001-P128 (F-0037). A recall replaces the temporary sound, including unsaved changes. A Program Change from the host sends no MEMORY MIDI (F-0042) and is sometimes ignored (F-0048). The memory select command at 7F 00 01 00 loads a user memory as well and does send its MEMORY MIDI, but only while 7F 00 00 01 is 1, and it leaves the number at 00 00 00 00 as it was; a client that uses it writes that number too, and judges the load by reading the sound (F-0062). This is evidence, not permission.",
       "temp": "30 00 00 00 is the current temporary sound; reads can reflect unsaved front-panel changes and do not identify a stored slot."
     },
@@ -35737,7 +35830,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-30.1",
+  "revision": "2026-12-31.1",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

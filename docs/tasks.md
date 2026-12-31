@@ -83,7 +83,7 @@ F0 41 10 01 06 14 12 7F 00 01 00 00 04 7C F7
 2. The number of the memory at `00 00 00 00`, from 0. On its own this only changes the number on the screen.
 3. The same number at `7F 00 01 00` loads the memory. The pedal sends its Memory MIDI, and then the whole new sound without being asked.
 
-When the pedal has gone quiet, set the byte back:
+When the pedal has gone quiet, set the byte back. If an assignment such as a WAVE PEDAL keeps moving a setting, the pedal may go on reporting it and never go quiet (F-0072); set the byte back all the same:
 
 ```text
 F0 41 10 01 06 14 12 7F 00 00 01 00 00 F7

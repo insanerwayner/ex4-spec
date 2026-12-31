@@ -20,7 +20,7 @@
     {"name": "stored memories", "base": "30 04 00 00", "description": "sparse stored preset slots using the recorded stride", "status": "documented"},
     {"name": "SYSTEM", "base": "10 00 00 00", "description": "system settings; some meanings and write behavior remain unknown", "status": "observed"},
     {"name": "GEAR SUITE candidate regions", "base": "40 00 00 00", "end": "43 7F 7F 7F", "description": "existing records identify regions 40-43 but not their identities or semantics", "status": "unknown"},
-    {"name": "attachment candidate", "base": "7F 00 00 01", "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). What else it changes is unknown", "status": "observed"},
+    {"name": "attachment candidate", "base": "7F 00 00 01", "description": "one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). At 1 it also reports each new value of a setting that is moving, without being asked (F-0072). What else it changes is unknown", "status": "observed"},
     {"name": "memory select command", "base": "7F 00 01 00", "description": "two bytes, the first 0 and the second the number of a user memory, 0-127 = U001-U128: loads it while 7F 00 00 01 is 1, sends its MEMORY MIDI and then the whole temporary sound as DT1 frames; the number at 00 00 00 00 stays and is written separately (F-0062)", "status": "observed"}
   ],
   "memory": {

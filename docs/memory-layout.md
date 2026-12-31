@@ -11,7 +11,7 @@
 | `30 00 00 00` | **TEMP**: current temporary sound; may contain unsaved changes | documented |
 | `30 04 00 00` | **stored memories**: sparse stored preset slots using the recorded stride | documented |
 | `40 00 00 00` to `43 7F 7F 7F` | **GEAR SUITE candidate regions**: existing records identify regions 40-43 but not their identities or semantics | unknown |
-| `7F 00 00 01` | **attachment candidate**: one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). What else it changes is unknown | observed |
+| `7F 00 00 01` | **attachment candidate**: one byte, 0 or 1; other BOSS editors call 1 editor mode. At 1 the pedal obeys the memory select command at 7F 00 01 00, and at 0 it did not (F-0062). At 1 it also reports each new value of a setting that is moving, without being asked (F-0072). What else it changes is unknown | observed |
 | `7F 00 01 00` | **memory select command**: two bytes, the first 0 and the second the number of a user memory, 0-127 = U001-U128: loads it while 7F 00 00 01 is 1, sends its MEMORY MIDI and then the whole temporary sound as DT1 frames; the number at 00 00 00 00 stays and is written separately (F-0062) | observed |
 
 ## A preset
