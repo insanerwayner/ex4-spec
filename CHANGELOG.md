@@ -4,6 +4,7 @@
 
 - Added F-0072 and F-0073 from AEX4's records. **While `7F 00 00 01` is 1, the pedal reports each new value of a setting that is moving,** without being asked; a program that waits for silence before it sets the byte back may wait forever ([tasks](docs/tasks.md#load-a-memory)). The cause, a WAVE PEDAL assignment, is inferred. **Stored memories above U008 take writes too:** 20 saves to eight of them. Extended U-ADDR-001, narrowed U-PERSIST-001. Export revision `2026-12-31.1`.
 - [Intake](maintainers/intake.md) says that the workbench has built its half.
+- U-ADDR-001 no longer asks for a reading in the tuner: the EX-4 has none that is visible or advertised. It names the CHAIN screen and editing an effect instead. The export is unchanged.
 
 ## 2026-12-30
 

@@ -9,9 +9,9 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### What does the pedal report at 7F 00 00 02, and what else does 7F 00 00 01 change?
 
-`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked; on another BOSS model that address is the running mode, tuner included (F-0065). It also reports each new value of a setting that is moving, most likely by a WAVE PEDAL assignment (F-0072); whether it does so for a knob is open. Whether the 1 goes back to 0 after unplugging or switching off is open too.
+`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked (F-0065). On another BOSS model that address is the running mode, and 02 a tuner; the EX-4 has no tuner that is visible or advertised (operator statement, 2026-12-31), so that meaning does not carry over. It also reports each new value of a setting that is moving, most likely by a WAVE PEDAL assignment (F-0072); whether it does so for a knob is open. Whether the 1 goes back to 0 after unplugging or switching off is open too.
 
-- Read one byte at 7F 00 00 02 with the pedal on its play screen, in the tuner and in a menu. This only reads.
+- Read one byte at 7F 00 00 02 with the pedal on its play screen, in a menu, while an effect is edited and on the CHAIN screen. This only reads.
 - Read 7F 00 00 01 after a program that set it to 1 has ended, after unplugging, and after switching off and on.
 
 ### Does each byte of the layout code have a meaning of its own?
