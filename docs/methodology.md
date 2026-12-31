@@ -4,7 +4,7 @@ The repository began on 2026-12-18 with the map of [ex4-editor](https://github.c
 
 ## Who tested
 
-Each finding names who made it. These are not different people:
+Each finding names who made it. Behind these names is one person:
 
 | Name | What it is |
 | --- | --- |
@@ -12,7 +12,9 @@ Each finding names who made it. These are not different people:
 | **Verification workbench** | A second program by the same maintainer, for trying one thing at a time |
 | **The operator** | The person at the pedal, who changed settings and typed what the screen showed |
 
-"Independent" in a finding means that a separate program did it, or that it did not rest on ex4-editor. **It was always the same pedal and the same person.** That is why a reading from another pedal is worth so much ([research](research.md#is-your-pedal-like-ours)).
+"Independent" in a finding means that a separate program did it, or that it did not rest on ex4-editor. **Every test so far was made on the same pedal, by the same person.** That is why a reading from another pedal is worth so much ([research](research.md#is-your-pedal-like-ours)).
+
+That says who tested, not whose idea it was. Some of what was tested was first found or claimed by ex4-editor or by a project for another BOSS model, and some was found here. [Attribution](../ATTRIBUTION.md) and `source_claim.origin` in the export tell them apart.
 
 ## How sure a finding is
 
