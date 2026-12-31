@@ -1,8 +1,11 @@
 # Routing and STRUCTURE
 
-The original single-byte interpretation of `02 00 00` as a five-value layout selector was contradicted by Stage 3F and is retained only as a superseded source claim. Existing AEX4 findings F-0015 through F-0018 support a three-byte code involving `02 00 00`, `01 50 03`, and `01 60 00`, correlated with five displayed layouts. The fit is supported by the recorded Parameter Guide reading but was not audibly or electrically verified.
+How the pedal stores the order of its blocks and which of the five structures they stand in.
 
-CHAIN is best represented as an observed successor list with branch markers in the tested scope. Utility PLACE values are correlated with chain changes but have counterexamples and initialization effects. Node 8 is S/R by inference: a utility that directly follows it stores PLACE = SEND/RETURN in 223 of 224 cases (F-0052). Nodes 9–B are scoped candidates rather than universal identities. In SERIAL1 the panel follows the PLACE bytes, not the chain (F-0045).
+- **The structure is three bytes in three places:** `02 00 00`, `01 50 03` and `01 60 00`, counted from the start of a preset. Together they matched the structure on the screen in all five cases (F-0015). ex4-editor first had `02 00 00` alone as the structure, which did not hold ([corrected readings](../findings/contradictions.md#structure)).
+- **CHAIN,** 16 bytes at `00 10 00`, is the order of the blocks. It works as a list in which each block names the next, with marks where the path divides and joins (F-0003, F-0016).
+- **NS1, NS2 and FV** also have a PLACE byte each. In nearly all stored presets it names the block just before them, with a few exceptions (F-0045, F-0018). In SERIAL1 the screen follows the PLACE bytes and not CHAIN (F-0045).
+- **Which number is which block:** 8 is send/return, inferred from 223 of 224 stored cases (F-0052). 9 to B are likely the divider and the mixer, seen in a few arrangements only.
 
 ## What each structure does
 
@@ -34,4 +37,4 @@ From preset to preset, only CHAIN and the last three bytes at `02 00 00` differ:
 
 ## Writes
 
-Complete copies of a memory's routing, and copies with the blocks in a new order, were accepted in stored memories (F-0041, F-0045, F-0050). Composed, partial or inconsistent routing is untested. Routing writes remain blocked by this specification. See `spec/routing.yaml`, [open questions](../research/open-questions.md) and [corrected readings](../findings/contradictions.md).
+A complete copy of another memory's routing worked, and so did such a copy with the blocks in a new order, both in stored memories (F-0041, F-0045, F-0050). Nobody has tried single bytes, or sets put together by hand. The export therefore marks routing writes as blocked. The data is in `spec/routing.yaml`, what is open in the [open questions](../research/open-questions.md).

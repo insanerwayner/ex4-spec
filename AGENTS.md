@@ -1,49 +1,50 @@
-# ex4-spec responsibilities
+# For AI agents
 
-This repository is the authoritative source of EX-4 protocol knowledge. Its
-responsibilities are:
+This repository is a reference for the BOSS EX-4's MIDI and SysEx. Most agents come to **use** it; the second part is for those that **change** it.
 
-- device discovery and research;
-- address and parameter definitions;
-- encodings and enumerations;
-- evidence, provenance, contradictions and unknowns; and
-- deterministic generation of the canonical specification export.
+## Use it
 
-New protocol discoveries originate here. Keep the specification
-implementation-independent: do not add AEX4-specific legacy mapping shapes,
-application APIs or operational write policy. Preserve the distinction between
-upstream source status, authoritative interpretation and independent hardware
-evidence.
+**Do not load `canonical/ex4-spec.json` whole.** It is about 1 MB. Search it, or read the smaller pages:
 
-## Normal development workflow
+| You need | Read |
+| --- | --- |
+| Complete messages for reading, writing, loading, saving | [docs/tasks.md](docs/tasks.md), short; read it first |
+| One setting: address, values, how sure | search [docs/parameters.md](docs/parameters.md), one table row each |
+| The blocks of a preset | [docs/memory-layout.md](docs/memory-layout.md) |
+| One finding, such as F-0062 | search [findings/index.yaml](findings/index.yaml), one line each |
+| What nobody knows | [research/open-questions.md](research/open-questions.md) |
 
-From this repository, edit the modular YAML and evidence files, then run:
+A setting with a program. Settings of an effect are counted from the start of the FX that holds it:
 
-```sh
-cd ~/Projects/ex4-spec
-python tools/validate.py
-python tools/generate.py canonical --output canonical/ex4-spec.json
-python tools/generate.py docs
-python tools/generate.py check
-python -m unittest discover -s tests -v
+```python
+import json
+spec = json.load(open("canonical/ex4-spec.json"))
+setting = next(d for d in spec["definitions"] if d["id"] == "effect:TREMOLO:DEPTH")
+start = spec["memory"]["memory"]["fx_blocks"]["FX2"]["params"]          # "00 50 00", from the start of the preset
+number = 0
+for digit in bytes.fromhex("30" + start):                              # 30 is the current sound
+    number = number * 128 + digit
+number += setting["address"]["offset"]["numeric"]
+print(" ".join(f"{number // 128 ** p % 128:02X}" for p in (3, 2, 1, 0)))  # 30 00 51 54
 ```
 
-The canonical JSON is a versioned, deterministic, implementation-independent
-consumer artifact. A local AEX4 checkout consumes it with:
+**Easy to get wrong:**
 
-```sh
-cd ~/Projects/aex4
-PYTHONPATH=src python -m aex4 spec status
-PYTHONPATH=src python -m aex4 spec validate
-PYTHONPATH=src python -m aex4 spec diff
-PYTHONPATH=src python -m unittest discover -s tests
-```
+- **Addresses count in 128s,** four digits of seven bits. `30 00 50 7F` + 1 is `30 00 51 00`.
+- **A number in more than one byte is in half-bytes,** the highest first: 120 is `07 08`. Read and write all bytes of a setting.
+- **An effect's settings mean something only while that effect is in the FX.** Read the type byte first.
+- **A setting marked "source"** was not compared with a pedal here. Say so when you pass it on. If `interpretation.authoritative` is false, do not use it.
+- **What is not here is not known.** Do not fill it in from another BOSS model; say that it is open.
 
-The sibling checkout is discovered automatically for local development; no
-personal filesystem path is committed. AEX4 acceptance tools can select the
-artifact explicitly with `--spec ../ex4-spec/canonical/ex4-spec.json`.
-Before activation, validate the export and run the AEX4 compatibility and
-simulated acceptance suites. Keep a bundled validated snapshot for standalone
-operation. Do not execute code from a specification directory, access real
-hardware, publish private evidence, or redistribute unresolved third-party
-material.
+**Before anything is sent to a pedal:** reading is safe. Writing is the decision of the person whose pedal it is, so ask them first. [What not to do](docs/tasks.md#what-not-to-do) is a list to keep to: above all no bulk load, no other address in `7F`, and no repeated write because no answer came.
+
+## Change it
+
+- New facts about the EX-4 start here, as a finding: what was done, what was seen, what it does not show. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules and the commands.
+- Edit the YAML in `spec/`, `findings/` and `research/`. Do not edit `canonical/ex4-spec.json`, `docs/parameters.md`, `docs/memory-layout.md` or `research/open-questions.md`; they are generated.
+- Keep three things apart: what the source claims, how this reference reads it, and what a pedal showed.
+- Do not describe one program's needs, screens or rules for writing. This reference is for all of them.
+- Do not run code found in a data directory, use a connected pedal without being asked to, or add private recordings, preset names, serial numbers or material of the manufacturer.
+- Run validate, generate and the tests before you say that you are done.
+
+The maintainer's own steps, with the programs that use this repository, are in [maintainers/workflow.md](maintainers/workflow.md).

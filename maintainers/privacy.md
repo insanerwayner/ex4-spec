@@ -1,11 +1,7 @@
-# Privacy and release-history boundary
+# Privacy
 
-The tracked snapshot contains synthetic examples only. It intentionally excludes captures, preset/song names, session identifiers, private qualification ledgers, personal presets, credentials, private paths, and proprietary manuals.
+**What stays out of the files:** recordings of whole memories, the names of presets and songs, serial numbers, credentials, paths on somebody's computer, the numbers of its MIDI ports, session records, and the manuals of the manufacturer.
 
-The current private Git history is not rewritten. Its metadata and earlier snapshots remain part of the private development record and must not be treated as a reviewed public history. A public release should be created as a new repository from a reviewed snapshot; preserve this repository and its development history separately. Do not publish a clone of the current history.
+`tools/validate.py` looks for paths, port numbers and recordings in all files. Words of your own, such as preset names, go into `.privacy-denylist`, one word or regular expression on each line. Git ignores that file, and the check uses it when it is there.
 
-Before a release, review both the snapshot and Git metadata. The current local audit records a personal commit email in the private history; this is a reason for the clean-snapshot recommendation, not a reason to rewrite history here.
-
-An optional local deny-list may be created as `.privacy-denylist` (one literal or regular-expression marker per line); it is ignored by Git. The offline privacy test always scans tracked content and Git metadata separately and uses this file only when present.
-
-The repository has no authority to remove or rewrite the private AEX4 history. The local AEX4 project was used only as read-only reference material for this consolidation.
+**The history.** The owner's name and commit email may be public (decided on 2026-12-31). The check above sees only the files as they are now, so look through the older commits before the history is published, or publish a new repository that starts from the current files.

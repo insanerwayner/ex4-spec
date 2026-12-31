@@ -1,10 +1,13 @@
 # Timing and transport behavior
 
-The local records observed RQ1 echoes followed by DT1 replies; later workbench sessions showed that the echo follows the pedal's THRU settings and is absent with them off ([F-0030](../findings/index.yaml)). A later RawMIDI study measured a 100 ms quiet interval in one read-only session and reported that the interval dominated wall time. These observations are session-scoped and do not establish a device-wide maximum reply gap or a required timing value.
+How fast the pedal answers, and what the connection does. All of it was measured on one pedal and one computer. None of it is a promise about yours.
 
-One 284-exchange RawMIDI session then measured replies completing within about 22 ms and no non-realtime byte after any complete reply ([F-0028](../findings/index.yaml)). The quiet interval used there was a tested value; the figures are one pedal, one host, userspace timestamps.
+- **A short answer is there within milliseconds.** In 284 reads each answer was complete within about 22 ms, and nothing came after it ([F-0028](../findings/index.yaml)). Through a USB MIDI router the same reads gave the same answers, about 2 ms later ([F-0031](../findings/index.yaml)).
+- **The request may come back first.** That depends on the pedal's THRU settings; with both off, nothing came back ([F-0030](../findings/index.yaml)).
+- **Answers carry no request number.** They can be matched only by device, command, address and length. A late answer looks like the answer to a later request that is the same, and two programs cannot share the pedal (`exchange_identity` in the export's `protocol.transport`).
+- **The USB connection can drop.** On one computer it was gone for seconds at a time ([F-0029](../findings/index.yaml)). After a cable was pulled and put back it returned under the same name in about 8 seconds ([F-0031](../findings/index.yaml)).
 
-The frame carries no transaction identifier (see `exchange_identity` in the export's `protocol.transport`): replies are matched only by device, command, address and length, so a late reply can look like the answer to a later identical request and two hosts cannot share the pedal. Separately, one host lost the pedal's USB card for seconds at a time ([F-0029](../findings/index.yaml)). A later workbench session measured whole exchanges of about 102 ms directly connected including a 100 ms quiet interval, found identical replies through a USB MIDI router, and saw the card return under the same name about 8 seconds after a cable pull ([F-0031](../findings/index.yaml)); it is one pedal and one host, userspace timing.
+## How soon you can ask again
 
 Asking sooner does not always bring the next reply sooner. In 12,774 reads on one pedal and one host, a reply requested soon after another was held back, and the hold grew with the size of the previous reply ([F-0035](../findings/index.yaml)):
 
@@ -18,4 +21,8 @@ Asking sooner does not always bring the next reply sooner. In 12,774 reads on on
 
 This is close to 21 ms plus 0.32 ms per byte of the previous frame, directly connected. It appeared through a USB MIDI router too. The host was the same throughout, so a host-side cause is not excluded, and the request order was fixed.
 
-Response fragmentation and interleaved realtime are stream concerns, not timing guarantees. A client should use a bounded receive deadline chosen by its transport policy, retain partial bytes for diagnostics, and never turn a timeout into a write retry. The existing records do not establish a device-wide response gap, maximum frame size, or acknowledgement size.
+## For your program
+
+- Answers arrive in pieces, and clock bytes can stand between and inside them. Collect until `F7` ([protocol](protocol.md#receiving)).
+- Wait for an answer only until a fixed moment, also while the pedal keeps sending other things (F-0072). Choose the time yourself; the longest gap the pedal can leave is not known.
+- When no answer came, never repeat a write.

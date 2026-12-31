@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "encodings",
   "provenance": {
-    "source": "AEX4 mapping codecs and protocol implementation",
+    "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
     "source_status": "documented"
   },
   "address": {

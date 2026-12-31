@@ -4,21 +4,21 @@ Where the pedal showed something else than the source says, or than an earlier f
 
 ## STRUCTURE
 
-The source mapping labeled `02 00 00` as a confirmed five-value `STRUCTURE` selector. Stage 3F showed that selecting PARALLEL1 left this byte unchanged while eleven other bytes changed. The original single-byte interpretation was therefore contradicted and routing writes were blocked.
+The source had `02 00 00` as the structure, a confirmed list of five values. When PARALLEL1 was chosen on the pedal, that byte stayed as it was and eleven others changed (F-0001). So it is not the structure on its own.
 
-F-0015 later recorded an existing layout walk in which five displayed layouts correlated with a three-byte code: `02 00 00`, `01 50 03`, and `01 60 00`. The local AEX4 record also notes that an upstream audit independently arrived at the same three-byte code. This is a replication of the code, not a reversal of the earlier evidence: the single-byte selector interpretation remains incorrect, while the broader divider/mixer reading is supported but not audibly verified.
+Walking through all five structures showed a code of three bytes: `02 00 00`, `01 50 03` and `01 60 00` (F-0015). ex4-editor came to the same three bytes by itself. That the bytes tell about divider and mixer is likely, but nobody has listened for it.
 
-## CHAIN and utility placement
+## CHAIN and the places of NS and FV
 
-The upstream successor-list reading is consistent with corpus permutations and selected on-pedal arrangements, but a single successor cycle does not by itself explain branches. F-0016 adds observed branch markers; F-0018 shows that identical layout and PLACE values can accompany different CHAIN orders. The general placement rule is not resolved.
+The source reads CHAIN as a list in which each block names the next. Stored presets and arrangements tried on the pedal agree. It does not explain the branches by itself; F-0016 found the marks for them. F-0018 shows that the same structure and the same PLACE values can stand beside different orders, so the general rule is still open.
 
-## Confidence versus source labels
+## What the source calls confirmed
 
-The source mapping's `confirmed`, `assumed`, and `unknown` labels are preserved as `source_status`. They are not overwritten by `observed`, `replicated`, `disputed`, or `unknown` finding classifications. This prevents a corrected independent interpretation from silently rewriting source provenance.
+The labels of the source, `confirmed`, `assumed` and `unknown`, stay in the data as `source_status`. A finding does not change them, so that it stays visible who said what.
 
 ## A/B BALANCE display text (F-0022)
 
-The source mapping describes `memory:MIXER A/B BALANCE` as shown `A:B = (100-value):value`. Eight panel/read pairs from the verification workbench (stored 0, 25, 26, 49, 50, 51, 76, 100 against panel `100:0`, `100:50`, `100:52`, `100:98`, `100:100`, `98:100`, `48:100`, `0:100`) contradict that text and fit a saturating display, `A = min(100, 2*(100-value))` and `B = min(100, 2*value)`. Four of the eight were predicted before the read. The definition now carries the saturating text with the source text retained as `superseded_claim`; the stored `u8` range 0-100 is not in question, and the source label stays `assumed`. Eight points do not strictly exclude other piecewise forms.
+The source mapping describes `memory:MIXER A/B BALANCE` as shown `A:B = (100-value):value`. Eight values read while the screen showed them (stored 0, 25, 26, 49, 50, 51, 76, 100 against panel `100:0`, `100:50`, `100:52`, `100:98`, `100:100`, `98:100`, `48:100`, `0:100`) contradict that text and fit a saturating display, `A = min(100, 2*(100-value))` and `B = min(100, 2*value)`. Four of the eight were predicted before the read. The definition now carries the saturating text with the source text retained as `superseded_claim`; the stored `u8` range 0-100 is not in question, and the source label stays `assumed`. Eight points do not strictly exclude other piecewise forms.
 
 ## nib2 worked example (F-0023)
 

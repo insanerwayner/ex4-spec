@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "memory",
   "provenance": {
-    "source": "AEX4 local mapping and AEX4 sparse layout",
+    "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
     "source_status": "upstream-derived"
   },
   "memory": {

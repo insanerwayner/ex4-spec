@@ -293,6 +293,31 @@ class OfflineSpecTests(unittest.TestCase):
         titles = {re.sub(r"[^\w-]", "", line.lstrip("# ").lower().replace(" ", "-")) for line in page.splitlines() if line.startswith("#")}
         self.assertEqual({target for target in re.findall(r"\]\(#([^)]+)\)", page)} - titles, set())
 
+    def test_every_setting_says_who_first_mapped_it(self):
+        found = {d["id"]: d["source_claim"]["origin"] for d in normalized_definitions(self.modules)}
+        self.assertEqual(found["effect:TREMOLO:DEPTH"], "hungryjos/ex4-editor 804ca6c")
+        self.assertEqual(found["assignment:WAVE RATE"], "hungryjos/ex4-editor e609c63")
+        self.assertEqual(sum(o.startswith("this repository") for o in found.values()), 11)       # the README and ATTRIBUTION rest on this
+        import validate
+        broken, errors = copy.deepcopy(self.modules), []
+        broken["provenance"]["field_origins"]["exceptions"]["memory:NOT THERE"] = "x"
+        validate.validate_origins(broken, errors)
+        self.assertEqual(len(errors), 1)
+
+    def test_the_example_for_agents_gives_the_address(self):
+        code = re.search(r"```python\n(.*?)```", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.S)[1]
+        result = subprocess.run([sys.executable, "-c", code], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.stdout.strip(), "30 00 51 54", result.stderr)
+
+    def test_a_path_of_somebodys_computer_is_refused(self):
+        import validate
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "note.md").write_text("see /home/" + "someone/dump", encoding="utf-8")
+            errors = []
+            with unittest.mock.patch.object(validate, "ROOT", Path(directory)):
+                validate.validate_private_material(errors)
+            self.assertEqual(len(errors), 1, errors)
+
     def test_validation_command(self):
         result = subprocess.run([sys.executable, str(TOOLS / "validate.py")], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

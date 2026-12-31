@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "effects",
   "provenance": {
-    "source": "AEX4 local mapping and offline catalog tests",
+    "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
     "source_status": "upstream-derived"
   },
   "fx_types": {
@@ -195,7 +195,7 @@
     "_documentation": {
       "DELAY": {
         "only_for": "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows",
-        "source": "AEX4 local mapping and parameter guide footnotes",
+        "source": "hungryjos/ex4-editor 804ca6c and the Parameter Guide footnotes",
         "source_status": "upstream-derived"
       }
     },

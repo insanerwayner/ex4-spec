@@ -206,6 +206,7 @@ def interpretation_of(row: dict[str, Any], evidence: list[dict[str, Any]]) -> tu
 def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
     """Return stable field-level records for clients and coverage, with evidence joined by reference."""
     joined = evidence_index()
+    origins = modules.get("provenance", {}).get("field_origins", {})
     tables = modules.get("enumerations", {}).get("tables", {})
     result = []
     for row in definition_rows(modules):
@@ -247,7 +248,8 @@ def normalized_definitions(modules: dict[str, Any]) -> list[dict[str, Any]]:
             "address": {"space": space, "offset": offset, "width_bytes": width},
             "encoding": encoding,
             "condition": row.get("condition") or ({"only_for": row["only_for"]} if "only_for" in row else None),
-            "source_claim": {"status": row.get("source_status"), "source": modules.get(module_kind, {}).get("provenance", {}).get("source")},
+            "source_claim": {"status": row.get("source_status"), "source": modules.get(module_kind, {}).get("provenance", {}).get("source"),
+                             "origin": origins.get("exceptions", {}).get(source_id, origins.get("default"))},
             "interpretation": {"status": interpretation_status, "basis": basis, "authoritative": row.get("authoritative", interpretation_status != "contradicted"), "superseded_by": row.get("superseded_by"), "uncertainty": row.get("uncertainty")},
             "evidence_refs": [{"finding": e.get("finding"), "field": e.get("field"), "scope": e.get("scope")} for e in joined.get(source_id, [])],
         }

@@ -143,7 +143,7 @@
     },
     "provenance": {
       "as_of": "2026-12-18",
-      "source": "AEX4 local mapping, layout module, and memory-blocks record",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "documented"
     },
     "regions": [
@@ -2698,7 +2698,7 @@
     },
     "kind": "assignments",
     "provenance": {
-      "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+      "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0"
@@ -2737,7 +2737,8 @@
         "uncertainty": "F-0006: bytes 17-21 were constant across 1,024 recorded assignment records. Upstream revision e609c63 assigns bytes 20 and 21 (WAVE FORM, WAVE RATE) and leaves 17-19 unmapped; the meaning of 17-19 remains unknown."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "unknown"
       }
     },
@@ -2788,7 +2789,8 @@
         "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -2846,7 +2848,8 @@
         "uncertainty": "F-0039, F-0043, F-0056: stored 75 and 60 showed 75 and 60 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -2904,7 +2907,8 @@
         "uncertainty": "F-0039, F-0043, F-0056: stored 25 and 20 showed 25 and 20 for two 0-100 targets. The value is the target parameter's own stored value, also for signed, listed, scaled and switch targets and for note divisions above the plain range, compared with the panel for one target of each kind. An FX TYPE target is the exception: it counts in display order. The pedal sets both when TARGET changes (F-0055). MIN above MAX is accepted. One pedal."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -2960,7 +2964,8 @@
         "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -3003,7 +3008,8 @@
         "uncertainty": "F-0025, F-0024, F-0027: a one-byte read at record offset 5 is unanswered on all eight slots, and the pedal answers only a four-byte read there, which tracks the TARGET panel selection. PREF is byte 0 of the SYSTEM-ASSIGN record (F-0024), so the memory record has no PREF byte of its own. The source offset is retained for traceability and overlaps the TARGET unit; the row is non-authoritative and should not be planned. This inference rests on read behaviour and the TARGET pairings; the source label stays assumed."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "assumed"
       }
     },
@@ -3078,7 +3084,8 @@
         "uncertainty": "F-0026: the labels MEMORY É (index 1) and MEMORY Ç (index 2) look like text artefacts of the ▲ and ▼ glyphs; the panel showed ▲ at index 2 (slot A6, read through the SYSTEM record), and index 1 was paired by writing it to slot A7's temporary record from the host: the panel then showed MEMORY (down), so É is the down arrow and Ç the up arrow. That write also set MODE to 01 and TARGET to 00 00 00 00, and both returned when index 0 (ALL BYPASS) was written back, in four of four writes. The labels are kept as the source prints them. Index 4 (TAP TEMPO) was also paired with the panel, through the SYSTEM record. F-0054: written alone, every index from 0 to 25 set MODE, TARGET, MIN and MAX, listed in assignments.preset_records."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -3197,7 +3204,8 @@
         "uncertainty": "F-0034, F-0039: byte 02 showed CTL1(3) and byte 06 WAVE PEDAL. The other entries rest on the order of the Parameter Guide. One pedal."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "assumed"
       }
     },
@@ -3240,7 +3248,8 @@
         "uncertainty": "F-0039: bytes 00 and 01 showed OFF and ON on the panel, on A7. One pedal."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "assumed"
       }
     },
@@ -3308,7 +3317,8 @@
         "uncertainty": "F-0027: the value equals the position in the guide's TARGET list at 18 distinct positions (thirteen predicted before the read, all matched), including both ends of FX1 and the last entry of FX4 and of the list. The four-nibble width is a specification decision, not a measurement: the leading byte read 00 everywhere and no entry of a 1380-entry list can set it, so a four-nibble unit at offset 5 and a zero byte followed by a three-nibble unit at offset 6 give the same values; the pedal answers only the whole four-byte unit. Two interior positions were predicted from the spec's effect order (families in display order, fields by offset) and matched the panel (F-0039): 89 = FX1 AC BASS LEVEL and 780 = FX3 BASS SYNTH FREQ. The whole list is in assignments.target_list (F-0043). A loaded memory can hold another TARGET than the stored one (F-0044). The rest of the interior and any dependence on firmware are untested. One pedal. A host write of PRESET index 1 alone to A7 set TARGET to 00 00 00 00 (position 0), and writing index 0 (ALL BYPASS) back returned 00 05 06 03 (position 1379, MASTER / ALL BYPASS), in four of four writes; in PRESET mode TARGET follows the PRESET index. F-0055: a new TARGET also sets MIN and MAX; see target_list.set_ranges."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -3355,7 +3365,8 @@
         "uncertainty": "F-0039: with SOURCE = WAVE PEDAL on A7, bytes 00 and 02 showed SAW and SINE on the panel. TRI (01) is what every other record holds and was not compared. One pedal. Whether the byte matters with another SOURCE, and whether it is the same byte in a SYSTEM-ASSIGN record (offset 21 there), is untested. See U-BYTE-003."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor e609c63",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -3423,7 +3434,8 @@
         "uncertainty": "F-0039: raw 35 showed 35 and raw 109 showed 1/4 on the panel with SOURCE = WAVE PEDAL on A7. The other note values rest on the source's BPM_NOTES table. One pedal. See U-BYTE-003."
       },
       "source_claim": {
-        "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+        "origin": "hungryjos/ex4-editor e609c63",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
         "status": "confirmed"
       }
     },
@@ -3472,7 +3484,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3521,7 +3534,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3570,7 +3584,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3613,7 +3628,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3656,7 +3672,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3699,7 +3716,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3740,7 +3758,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3783,7 +3802,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3826,7 +3846,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3869,7 +3890,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3912,7 +3934,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3955,7 +3978,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -3998,7 +4022,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4039,7 +4064,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4082,7 +4108,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4125,7 +4152,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4187,7 +4215,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -4230,7 +4259,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4270,7 +4300,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4313,7 +4344,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4356,7 +4388,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4399,7 +4432,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4442,7 +4476,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4485,7 +4520,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4528,7 +4564,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4571,7 +4608,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4614,7 +4652,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4651,7 +4690,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4694,7 +4734,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4756,7 +4797,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4799,7 +4841,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4862,7 +4905,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4905,7 +4949,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4948,7 +4993,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -4991,7 +5037,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5034,7 +5081,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5077,7 +5125,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5120,7 +5169,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5163,7 +5213,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5225,7 +5276,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -5268,7 +5320,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5309,7 +5362,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5372,7 +5426,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5421,7 +5476,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5470,7 +5526,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5519,7 +5576,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5568,7 +5626,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5617,7 +5676,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5666,7 +5726,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5715,7 +5776,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5764,7 +5826,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5813,7 +5876,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5862,7 +5926,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5908,7 +5973,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5951,7 +6017,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -5994,7 +6061,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6034,7 +6102,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6077,7 +6146,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6120,7 +6190,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6160,7 +6231,8 @@
         "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6203,7 +6275,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6246,7 +6319,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6289,7 +6363,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "unknown"
       }
     },
@@ -6332,7 +6407,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6375,7 +6451,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6412,7 +6489,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6455,7 +6533,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6492,7 +6571,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6535,7 +6615,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6603,7 +6684,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6644,7 +6726,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6684,7 +6767,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -6727,7 +6811,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6770,7 +6855,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6810,7 +6896,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6872,7 +6959,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -6915,7 +7003,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -6958,7 +7047,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7001,7 +7091,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7044,7 +7135,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7095,7 +7187,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7142,7 +7235,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7185,7 +7279,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7229,7 +7324,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7272,7 +7368,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7315,7 +7412,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7358,7 +7456,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7401,7 +7500,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7444,7 +7544,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7487,7 +7588,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7530,7 +7632,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7596,7 +7699,8 @@
         "uncertainty": "The minimum is upstream's since 102a7e0 (it was 1). Inside an assignment the pedal gave 12 as the lowest value too (F-0055, F-0058); the parameter's own screen was not turned to its end here."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -7643,7 +7747,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7703,7 +7808,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7756,7 +7862,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7806,7 +7913,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7868,7 +7976,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7927,7 +8036,8 @@
         "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -7980,7 +8090,8 @@
         "uncertainty": "The TWIST MODE condition is an upstream source claim from revision e609c63 (2026-12-21); not independently observed."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8030,7 +8141,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8092,7 +8204,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8142,7 +8255,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8195,7 +8309,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8248,7 +8363,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8301,7 +8417,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8348,7 +8465,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8403,7 +8521,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8465,7 +8584,8 @@
         "uncertainty": "F-0040: the source mapping also listed WARP here. With 44 at this byte the panel showed WARP LEVEL 50; WARP uses offset 324."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8513,7 +8633,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8561,7 +8682,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8608,7 +8730,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8655,7 +8778,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8705,7 +8829,8 @@
         "uncertainty": "Source status changed from assumed to confirmed in upstream revision e609c63 (2026-12-21); no independent evidence here."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8752,7 +8877,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8805,7 +8931,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8856,7 +8983,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8909,7 +9037,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -8956,7 +9085,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9006,7 +9136,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9087,7 +9218,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9140,7 +9272,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9195,7 +9328,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9249,7 +9383,8 @@
         "uncertainty": "F-0040: the panel calls this LEVEL for both WARP and TWIST; the source name is kept so the reference stays stable. WARP read 50 and 72 on the panel with those values here, TWIST 38. The 0-100 range is the source range for TWIST; the ends are untested for WARP."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9299,7 +9434,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9352,7 +9488,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9403,7 +9540,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9457,7 +9595,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9506,7 +9645,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9549,7 +9689,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9598,7 +9739,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9647,7 +9789,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9690,7 +9833,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9739,7 +9883,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9788,7 +9933,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9837,7 +9983,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9886,7 +10033,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9935,7 +10083,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -9984,7 +10133,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10040,7 +10190,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10096,7 +10247,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10142,7 +10294,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10198,7 +10351,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10254,7 +10408,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10310,7 +10465,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10359,7 +10515,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10415,7 +10572,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10471,7 +10629,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10514,7 +10673,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10557,7 +10717,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10600,7 +10761,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10637,7 +10799,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10680,7 +10843,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10742,7 +10906,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10785,7 +10950,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10848,7 +11014,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10891,7 +11058,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10934,7 +11102,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -10977,7 +11146,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11020,7 +11190,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11063,7 +11234,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11106,7 +11278,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11149,7 +11322,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11192,7 +11366,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11235,7 +11410,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11278,7 +11454,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11321,7 +11498,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11370,7 +11548,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11419,7 +11598,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11468,7 +11648,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11517,7 +11698,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11566,7 +11748,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11615,7 +11798,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11664,7 +11848,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11710,7 +11895,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11753,7 +11939,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11790,7 +11977,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11833,7 +12021,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11895,7 +12084,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -11940,7 +12130,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -11991,7 +12182,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12061,7 +12253,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -12104,7 +12297,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12145,7 +12339,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12194,7 +12389,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12243,7 +12439,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12292,7 +12489,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12335,7 +12533,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12378,7 +12577,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12428,7 +12628,8 @@
         "uncertainty": "F-0051: was ?242. The Parameter Guide's TARGET list has HUMANIZER MANUAL between DEPTH and LEVEL, where this byte lies, and every stored slot holds 50, the guide's neutral setting. Never changed or compared with the panel. The condition comes from the guide."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "this repository, F-0051; the unnamed byte is in hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "unknown"
       }
     },
@@ -12468,7 +12669,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12530,7 +12732,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -12580,7 +12783,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide only; no stored preset tests it and the panel was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -12623,7 +12827,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12666,7 +12871,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12715,7 +12921,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12764,7 +12971,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12807,7 +13015,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12856,7 +13065,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12905,7 +13115,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12952,7 +13163,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -12995,7 +13207,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13038,7 +13251,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13081,7 +13295,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13124,7 +13339,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13167,7 +13383,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13210,7 +13427,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13253,7 +13471,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13296,7 +13515,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13342,7 +13562,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13385,7 +13606,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13458,7 +13680,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13501,7 +13724,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13544,7 +13768,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13587,7 +13812,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13655,7 +13881,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -13698,7 +13925,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13735,7 +13963,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -13778,7 +14007,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13815,7 +14045,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13852,7 +14083,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13895,7 +14127,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13932,7 +14165,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -13975,7 +14209,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14012,7 +14247,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14055,7 +14291,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14092,7 +14329,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14135,7 +14373,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14184,7 +14423,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14233,7 +14473,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14282,7 +14523,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14331,7 +14573,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14380,7 +14623,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14423,7 +14667,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14466,7 +14711,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14509,7 +14755,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14552,7 +14799,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14614,7 +14862,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14657,7 +14906,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14698,7 +14948,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14761,7 +15012,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14804,7 +15056,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14847,7 +15100,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14890,7 +15144,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14932,7 +15187,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -14975,7 +15231,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15037,7 +15294,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -15088,7 +15346,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15139,7 +15398,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15189,7 +15449,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -15240,7 +15501,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15310,7 +15572,8 @@
         "uncertainty": "F-0051: the condition comes from the Parameter Guide and fits the stored presets; what the panel shows was not compared."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -15353,7 +15616,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15394,7 +15658,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15437,7 +15702,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15480,7 +15746,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15517,7 +15784,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15560,7 +15828,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15609,7 +15878,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15646,7 +15916,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15689,7 +15960,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15736,7 +16008,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15783,7 +16056,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15830,7 +16104,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15877,7 +16152,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15920,7 +16196,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -15963,7 +16240,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16006,7 +16284,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16052,7 +16331,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16095,7 +16375,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16138,7 +16419,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16181,7 +16463,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16224,7 +16507,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16267,7 +16551,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16329,7 +16614,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -16372,7 +16658,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16415,7 +16702,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16458,7 +16746,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16501,7 +16790,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16563,7 +16853,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -16606,7 +16897,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16649,7 +16941,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16692,7 +16985,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16754,7 +17048,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -16794,7 +17089,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16837,7 +17133,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16882,7 +17179,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -16925,7 +17223,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -16968,7 +17267,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17011,7 +17311,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17054,7 +17355,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17097,7 +17399,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17159,7 +17462,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -17202,7 +17506,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17245,7 +17550,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17288,7 +17594,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17331,7 +17638,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17374,7 +17682,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17417,7 +17726,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17460,7 +17770,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17503,7 +17814,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17546,7 +17858,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17589,7 +17902,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17632,7 +17946,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17690,7 +18005,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17752,7 +18068,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -17795,7 +18112,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17838,7 +18156,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17881,7 +18200,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17924,7 +18244,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -17967,7 +18288,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18010,7 +18332,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18051,7 +18374,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18094,7 +18418,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18137,7 +18462,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18177,7 +18503,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -18220,7 +18547,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18263,7 +18591,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18306,7 +18635,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18349,7 +18679,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18392,7 +18723,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18460,7 +18792,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -18503,7 +18836,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18546,7 +18880,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18589,7 +18924,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18638,7 +18974,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18687,7 +19024,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18736,7 +19074,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18809,7 +19148,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -18858,7 +19198,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18907,7 +19248,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -18956,7 +19298,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19005,7 +19348,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19054,7 +19398,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19103,7 +19448,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19152,7 +19498,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19203,7 +19550,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and offline catalog tests",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19254,7 +19602,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19305,7 +19654,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19354,7 +19704,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19405,7 +19756,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19454,7 +19806,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19505,7 +19858,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19566,7 +19920,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19617,7 +19972,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and MEMORY MIDI listening records",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19655,7 +20011,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "unknown"
       }
     },
@@ -19699,7 +20056,8 @@
         "uncertainty": "The successor-list reading and selected branch markers are supported by corpus and on-screen observations; general placement, all node identities, and audio routing are not established."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -19748,7 +20106,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19803,7 +20162,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19858,7 +20218,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19913,7 +20274,8 @@
         "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -19957,7 +20319,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20001,7 +20364,8 @@
         "uncertainty": "F-0059: read 0 while the panel showed OFF and 1 while it showed ON, ten times, switched through an assignment. It was not written by a host as a setting of its own."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -20061,7 +20425,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20105,7 +20470,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20167,7 +20533,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20222,7 +20589,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20277,7 +20645,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20321,7 +20690,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20371,7 +20741,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20421,7 +20792,8 @@
         "uncertainty": "F-0022: eight panel/read pairs (stored 0, 25, 26, 49, 50, 51, 76, 100), four predicted before the read, fit the saturating form and not the source display text; 49 and 51 read 100:98 and 98:100 either side of the knee at 50. The stored range and u8 width are not in question. Rounding between the sampled values is unobserved."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20471,7 +20843,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20518,7 +20891,8 @@
         "uncertainty": "Upstream revision e609c63 (2026-12-21) no longer lists a MIXER MODE field: it drops these STEREO / PAN L/R values and maps this address as 'STRUCTURE (01 60 00)', described as part of STRUCTURE. That agrees with the three-byte layout code (F-0015); the values here are the imported 804ca6c source claim, kept for traceability and not supported by hardware evidence."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "assumed"
       }
     },
@@ -20568,7 +20942,8 @@
         "uncertainty": "F-0023: stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100, decoded as most-significant-first nibbles. Between 0 and 100 the display is unobserved."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20609,7 +20984,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20669,7 +21045,8 @@
         "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20724,7 +21101,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20768,7 +21146,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20823,7 +21202,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20864,7 +21244,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20919,7 +21300,8 @@
         "uncertainty": "Observed placement correlations have counterexamples and initialization effects; no general predecessor rule is exported."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -20974,7 +21356,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21012,7 +21395,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21067,7 +21451,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21114,7 +21499,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "this repository, F-0015",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "unknown"
       }
     },
@@ -21255,7 +21641,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21293,7 +21680,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21334,7 +21722,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21389,7 +21778,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21444,7 +21834,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21482,7 +21873,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21523,7 +21915,8 @@
         "uncertainty": "The byte remains part of the supported three-byte correlation; it is not a standalone five-value selector. Routing writes and audible semantics remain blocked. Upstream revision e609c63 (2026-12-21) now says the same as a source claim: 0 = SERIAL1, 1 = other, together with 01 50 03 and 01 60 00, and lists the same five codes as observed_codes in routing.layout_code. This is upstream agreement, not independent hardware evidence."
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21567,7 +21960,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping and AEX4 sparse layout",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21605,7 +21999,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21643,7 +22038,8 @@
         "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     },
@@ -21681,7 +22077,8 @@
         "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     },
@@ -21719,7 +22116,8 @@
         "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     },
@@ -21757,7 +22155,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21795,7 +22194,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21833,7 +22233,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "assumed"
       }
     },
@@ -21875,7 +22276,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21913,7 +22315,8 @@
         "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -21951,7 +22354,8 @@
         "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor e609c63",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22010,7 +22414,8 @@
         "uncertainty": "F-0021: reads 0F 0F = 255 as nibbles (1935 as a seven-bit pair) with the display at P128. F-0064: 128 was shown as P001; host writes of 2 and 4 were shown as U003 and U005, read back, and acted at once. The values between 128 and 255 are inferred. F-0069: a written value survives a power cycle."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22064,7 +22469,8 @@
         "uncertainty": "F-0021: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 00 00 with the display at U001. F-0064: a host write of 1 was shown as U002, read back, and acted at once. MIN above MAX is untested."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22102,7 +22508,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22151,7 +22558,8 @@
         "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049 and F-0067",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     },
@@ -22201,7 +22609,8 @@
         "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor e609c63",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22239,7 +22648,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "assumed"
       }
     },
@@ -22277,7 +22687,8 @@
         "uncertainty": "F-0049: named by its position in the Parameter Guide's MIDI SETTING list. Only 00 was ever read, and it was not compared with the panel."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     },
@@ -22332,7 +22743,8 @@
         "uncertainty": "F-0037: read 01 with the panel at CH2, and Program Changes were followed on channel 2 only. One setting; the other values follow from the pattern."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "assumed"
       }
     },
@@ -22373,7 +22785,8 @@
         "uncertainty": null
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22416,7 +22829,8 @@
         "uncertainty": "F-0049: the only MIDI SETTING left for this byte once the others are placed. It read 01 every time and was never compared with the panel."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "assumed"
       }
     },
@@ -22473,7 +22887,8 @@
         "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "hungryjos/ex4-editor 804ca6c",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "confirmed"
       }
     },
@@ -22528,7 +22943,8 @@
         "uncertainty": "F-0037: read 00 with the panel at CH1. One setting. The panel also offers RX CH, whose stored value is unknown."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "assumed"
       }
     },
@@ -22577,7 +22993,8 @@
         "uncertainty": "F-0067: changed alone on the panel to MIDI OUT, it read 01, and 00 again at OFF. USB OUT and MIDI&USB follow from F-0049, where both settings held the same value."
       },
       "source_claim": {
-        "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+        "origin": "this repository, F-0049 and F-0067",
+        "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
         "status": "unknown"
       }
     }
@@ -22601,7 +23018,7 @@
     "kind": "device",
     "provenance": {
       "as_of": "2026-12-18",
-      "source": "AEX4 local mapping and protocol records",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "documented"
     },
     "schema_version": "1.0"
@@ -28246,7 +28663,7 @@
       "_documentation": {
         "DELAY": {
           "only_for": "only_for = DELAY types (TYPE) for which the parameter is shown on screen; from the parameter guide footnotes, corrected with what the pedal shows",
-          "source": "AEX4 local mapping and parameter guide footnotes",
+          "source": "hungryjos/ex4-editor 804ca6c and the Parameter Guide footnotes",
           "source_status": "upstream-derived"
         }
       }
@@ -28490,7 +28907,7 @@
     },
     "kind": "effects",
     "provenance": {
-      "source": "AEX4 local mapping and offline catalog tests",
+      "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0"
@@ -28519,7 +28936,7 @@
     },
     "kind": "encodings",
     "provenance": {
-      "source": "AEX4 mapping codecs and protocol implementation",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "documented"
     },
     "schema_version": "1.0",
@@ -28529,7 +28946,7 @@
     "kind": "enumerations",
     "provenance": {
       "as_of": "2026-12-18",
-      "source": "AEX4 local mapping tables",
+      "source": "hungryjos/ex4-editor 804ca6c",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0",
@@ -31700,7 +32117,7 @@
         "firmware": "1.02 0065",
         "id": "F-0001",
         "limitations": "The byte meaning remains open; a feedback-looking response may have been an echo; no host-issued routing write was demonstrated",
-        "method": "Stage 3F temporary before/after/readback comparison",
+        "method": "Temporary before/after/readback comparison",
         "related": [
           "F-0002",
           "F-0004",
@@ -31727,7 +32144,7 @@
         "firmware": "1.02 0065",
         "id": "F-0002",
         "limitations": "Recall behavior was demonstrated for this configuration only; changes were operator front-panel changes, not host-issued writes",
-        "method": "Stage 3F restoration comparison",
+        "method": "Restoration comparison",
         "related": [
           "F-0001",
           "F-0016"
@@ -31795,7 +32212,7 @@
         "firmware": "1.02 0065",
         "id": "F-0004",
         "limitations": "Correlation does not establish control or meaning",
-        "method": "Offline corpus counts and Stage 3F comparison",
+        "method": "Offline corpus counts and the comparison of F-0001",
         "related": [
           "F-0015"
         ],
@@ -31972,7 +32389,7 @@
         "firmware": "1.02 0065",
         "id": "F-0009",
         "limitations": "Not generalized to enabled slots or other families",
-        "method": "Stage 3E temporary PAN to DELAY to PAN with readback",
+        "method": "Temporary PAN to DELAY to PAN with readback",
         "related": [
           "F-0011"
         ],
@@ -32010,7 +32427,7 @@
         "firmware": "1.02 0065",
         "id": "F-0010",
         "limitations": "No stored or persistent write evidence",
-        "method": "Stages 3A, 3B, and 3G guarded temporary transactions",
+        "method": "Guarded temporary transactions",
         "related": [],
         "remaining_unknowns": [],
         "scope": "TEMP name and BPM configurations recorded by AEX4",
@@ -32044,7 +32461,7 @@
         "firmware": "1.02 0065",
         "id": "F-0011",
         "limitations": "No generalized parameter coverage",
-        "method": "Stages 3C-3E guarded temporary transactions",
+        "method": "Guarded temporary transactions",
         "related": [
           "F-0009",
           "F-0020"
@@ -32192,7 +32609,7 @@
         "firmware": "1.02 0065",
         "id": "F-0015",
         "limitations": "One preset and firmware; not audibly/electrically verified; routing writes blocked",
-        "method": "Existing R1 layout walk and Stage 3F reproduction",
+        "method": "Walk through the five layouts, and reproduction in the comparison of F-0001",
         "related": [
           "F-0001",
           "F-0002",
@@ -32232,7 +32649,7 @@
         "firmware": "1.02 0065",
         "id": "F-0016",
         "limitations": "Utility identities and outside-branch arrangements remain uncertain",
-        "method": "Existing R1 CHAIN screen correlation",
+        "method": "Correlation with the CHAIN screen during the walk of F-0015",
         "related": [
           "F-0003",
           "F-0015",
@@ -32271,7 +32688,7 @@
         "firmware": "1.02 0065",
         "id": "F-0017",
         "limitations": "Only two operator front-panel moves and one layout; no host-issued routing write was demonstrated",
-        "method": "Existing R2 stepwise temporary comparisons",
+        "method": "Stepwise temporary comparisons",
         "related": [
           "F-0016"
         ],
@@ -32308,7 +32725,7 @@
         "firmware": "1.02 0065",
         "id": "F-0018",
         "limitations": "Exploratory operator front-panel sequence; no host-issued routing write, independent replication, or audio evidence",
-        "method": "Existing R3 ten-step temporary walk",
+        "method": "Ten-step temporary walk",
         "related": [
           "F-0005",
           "F-0016",
@@ -34068,7 +34485,7 @@
         "firmware": "1.02 0065",
         "id": "F-0071",
         "limitations": "The two backups hold mostly the same presets, so the cases are not independent. The panel results are of one preset, whose PLACE bytes were 00 07 09 before as well, so they may have been kept and not set. What 01 50 00 and 01 50 02 mean is unknown. Nothing was written for this; that complete sets are accepted rests on F-0041 and F-0045. This grants no write authority",
-        "method": "In two full backups the 25 routing bytes of all 256 memories (00 10 00 in full, 01 50 00 to 03, 01 60 00 and 02 00 00 to 03) were grouped by the structure that the layout code gives. They were then compared with the temporary sound as read before and after the operator chose PARALLEL1 and then SERIAL2 on the panel (Stage 3F). No device access",
+        "method": "In two full backups the 25 routing bytes of all 256 memories (00 10 00 in full, 01 50 00 to 03, 01 60 00 and 02 00 00 to 03) were grouped by the structure that the layout code gives. They were then compared with the temporary sound as read before and after the operator chose PARALLEL1 and then SERIAL2 on the panel (F-0001). No device access",
         "related": [
           "F-0002",
           "F-0015",
@@ -34955,11 +35372,11 @@
       "slot links",
       "browse versus recall versus save/update semantics"
     ],
-    "excluded": "No records, private captures, names, or proprietary editor resources are included",
+    "excluded": "No recordings, names or manufacturer software are included",
     "kind": "gear-suite",
-    "known": "The two larger private captures contained 100 records in regions 40-43, split into adjacent 240-byte frames; the purpose remains unknown",
+    "known": "The two larger recordings contained 100 records in regions 40-43, split into adjacent 240-byte frames; the purpose remains unknown",
     "provenance": {
-      "source": "AEX4 roadmap and protocol records",
+      "source": "this repository, from two recordings compared offline",
       "source_status": "known-unknown"
     },
     "schema_version": "1.0",
@@ -35609,7 +36026,7 @@
       "stride": "+4 on address byte 2 (7-bit carry); U128 = 34 00 00 00"
     },
     "provenance": {
-      "source": "AEX4 local mapping and AEX4 sparse layout",
+      "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0"
@@ -35737,7 +36154,7 @@
       }
     },
     "provenance": {
-      "source": "AEX4 local mapping and MEMORY MIDI listening records",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0"
@@ -35749,8 +36166,9 @@
       "relative_offsets": "numeric offsets are added with base-128 carry and re-encoded; they are not hexadecimal byte offsets",
       "repeated_offsets": "start + stride * (count - 1) in the declared addressing system; end is inclusive"
     },
-    "claim_layers": "source_claim preserves upstream status; interpretation preserves the specification's authoritative reading; evidence_refs preserve independent hardware evidence",
+    "claim_layers": "source_claim preserves upstream status, and its origin says who first mapped the setting; interpretation preserves the specification's authoritative reading; evidence_refs preserve independent hardware evidence",
     "interpretation_basis": "decision: stated in the module; evidence: derived, the field was read and its value matched the panel or what the pedal sent; source: nothing independent",
+    "license": "MIT. Copyright (c) 2026 The ex4-spec contributors, and for the settings, codes and lists from hungryjos/ex4-editor Copyright (c) 2026 The EX-4 editor contributors. Keep LICENSE and LICENSES/MIT.txt of the repository with a copy of this file.",
     "source_status_vocabulary": {
       "assumed": "carried from an upstream or documented interpretation without complete independent verification",
       "confirmed": "supported by the source record or an explicit verification record",
@@ -35758,13 +36176,13 @@
       "observed": "seen in an observation record; scope remains limited to that record",
       "supported": "supported by correlated evidence but not fully verified",
       "unknown": "no reliable interpretation is claimed",
-      "upstream-derived": "imported from an upstream/local mapping source"
+      "upstream-derived": "taken over from hungryjos/ex4-editor"
     }
   },
   "protocol": {
     "bulk": {
       "caution": "Do not replay a bulk dump automatically",
-      "observed": "Native bulk capture records are documented in AEX4; payloads and private captures are excluded"
+      "observed": "The pedal sends its user memories as DT1 messages; recordings of them are not published"
     },
     "checksum": {
       "equivalent": "(sum(body) + checksum) mod 128 == 0",
@@ -35795,7 +36213,7 @@
     },
     "kind": "protocol",
     "provenance": {
-      "source": "AEX4 docs/PROTOCOL.md and protocol implementation",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "documented"
     },
     "rq1": {
@@ -35830,7 +36248,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-31.1",
+  "revision": "2026-12-31.2",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -35982,7 +36400,7 @@
       ]
     },
     "provenance": {
-      "source": "AEX4 independent findings F-0015 through F-0018 and routing evidence record",
+      "source": "the findings of this repository, with the Parameter Guide for what each structure does; upstream_labels from hungryjos/ex4-editor",
       "source_status": "observed; supported but not fully verified"
     },
     "schema_version": "1.0",
@@ -36046,16 +36464,6 @@
   },
   "schema_version": "2.0",
   "source_artifacts": {
-    "later_audits": {
-      "recorded_revision_examples": [
-        {
-          "revision": "c8b7381",
-          "role": "later audit record that independently reproduced the three-byte routing code"
-        }
-      ],
-      "role": "AEX4 evidence and interpretation revisions, including F-0001 through F-0020",
-      "status": "local audit layer; not an upstream source revision"
-    },
     "latest_reviewed": {
       "repository": "hungryjos/ex4-editor",
       "reviewed": "2026-12-29",
@@ -36066,21 +36474,24 @@
         }
       ],
       "revision": "102a7e0",
-      "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
+      "role": "the latest revision of that map that was compared with this repository; its changes were taken over as claims of the source",
       "scope": "Ingested from 102a7e0: assumed-to-confirmed source status for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE, and the 12 ms minimum of DELAY ANALOG TIME. Its application code was read for one claim about CHAIN and PLACE (U-REL-001), and not copied. Ingested from e609c63: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Also ingested from e609c63, on 2026-12-22: the editor's targets.json as assignments.target_list (F-0043). Not ingested: application code and UI. The imported revision stays 804ca6c.",
-      "status": "upstream source revision; not independent hardware evidence"
-    },
-    "local_aex4_mapping": {
-      "role": "normalized local mapping record used as read-only consolidation input",
-      "sha256": "7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a",
-      "status": "source artifact identity, not an independent hardware claim"
+      "status": "upstream source revision; not independent hardware evidence",
+      "url": "https://github.com/hungryjos/ex4-editor/tree/102a7e0"
     },
     "original_import": {
       "copyright": "Copyright (c) 2026 The EX-4 editor contributors",
       "license": "MIT",
       "repository": "hungryjos/ex4-editor",
       "revision": "804ca6c",
-      "role": "original imported mapping revision recorded by the AEX4 independence audit"
+      "role": "the map of settings that this repository began with: names, addresses, ranges, effect codes and value lists",
+      "url": "https://github.com/hungryjos/ex4-editor/tree/804ca6c"
+    },
+    "this_repository": {
+      "basis": "tests with one pedal, firmware 1.02 0065; each finding names the program or person that made it",
+      "copyright": "Copyright (c) 2026 The ex4-spec contributors",
+      "license": "MIT",
+      "role": "the findings F-0001 and up, the corrections they led to, and the settings listed for it in definitions[].source_claim.origin"
     }
   },
   "system": {
@@ -36317,7 +36728,7 @@
     },
     "kind": "system",
     "provenance": {
-      "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+      "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
       "source_status": "upstream-derived"
     },
     "schema_version": "1.0"

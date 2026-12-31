@@ -2,42 +2,40 @@
   "schema_version": "1.0",
   "kind": "provenance",
   "provenance": {
-    "source": "AEX4 local provenance and release-readiness records",
+    "source": "this repository",
     "source_status": "documented",
-    "as_of": "2026-12-18"
+    "as_of": "2026-12-31"
   },
   "source_artifacts": {
     "original_import": {
       "repository": "hungryjos/ex4-editor",
       "revision": "804ca6c",
-      "role": "original imported mapping revision recorded by the AEX4 independence audit",
+      "role": "the map of settings that this repository began with: names, addresses, ranges, effect codes and value lists",
       "license": "MIT",
-      "copyright": "Copyright (c) 2026 The EX-4 editor contributors"
+      "copyright": "Copyright (c) 2026 The EX-4 editor contributors",
+      "url": "https://github.com/hungryjos/ex4-editor/tree/804ca6c"
     },
     "latest_reviewed": {
       "repository": "hungryjos/ex4-editor",
       "revision": "102a7e0",
       "reviewed": "2026-12-29",
-      "reviewed_before": [{"revision": "e609c63", "reviewed": "2026-12-21"}],
-      "role": "later upstream revision reviewed against the imported mapping; mapping.json changes recorded as source claims only",
+      "reviewed_before": [
+        {
+          "revision": "e609c63",
+          "reviewed": "2026-12-21"
+        }
+      ],
+      "role": "the latest revision of that map that was compared with this repository; its changes were taken over as claims of the source",
       "scope": "Ingested from 102a7e0: assumed-to-confirmed source status for MASTER KEY, MIXER A/B BALANCE, MIXER SPREAD, COMPRESSOR TYPE and OD/DS TYPE, and the 12 ms minimum of DELAY ANALOG TIME. Its application code was read for one claim about CHAIN and PLACE (U-REL-001), and not copied. Ingested from e609c63: ASSIGN WAVE FORM and WAVE RATE (bytes 20 and 21), SYSTEM LOCK, OUT LEVEL and the INPUT SETTING layout, assumed-to-confirmed source status for DELAY RANGE, BASS TOUCH WAH POLARITY and INPUT SETTING SET1-10, DELAY FALL TIME and FADE TIME conditions, and the STRUCTURE / MIXER MODE relabelling. Also ingested from e609c63, on 2026-12-22: the editor's targets.json as assignments.target_list (F-0043). Not ingested: application code and UI. The imported revision stays 804ca6c.",
-      "status": "upstream source revision; not independent hardware evidence"
+      "status": "upstream source revision; not independent hardware evidence",
+      "url": "https://github.com/hungryjos/ex4-editor/tree/102a7e0"
     },
-    "local_aex4_mapping": {
-      "role": "normalized local mapping record used as read-only consolidation input",
-      "sha256": "7bf32279c504f4f00350eb2266bddefcaaf48a704fabaea4b588377a",
-      "status": "source artifact identity, not an independent hardware claim"
-    },
-    "later_audits": {
-      "role": "AEX4 evidence and interpretation revisions, including F-0001 through F-0020",
-      "status": "local audit layer; not an upstream source revision",
-      "recorded_revision_examples": [{"revision": "c8b7381", "role": "later audit record that independently reproduced the three-byte routing code"}]
+    "this_repository": {
+      "role": "the findings F-0001 and up, the corrections they led to, and the settings listed for it in definitions[].source_claim.origin",
+      "basis": "tests with one pedal, firmware 1.02 0065; each finding names the program or person that made it",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 The ex4-spec contributors"
     }
-  },
-  "workbench_findings": {
-    "role": "F-0021 through F-0027: read-only verification findings from the EX-4 verification workbench, an independent client of this specification",
-    "status": "independent hardware evidence on one pedal; not an upstream source revision and not AEX4 evidence",
-    "scope": "observed against exports labelled s3, the label used until 2026-12-20 and shared by several different exports (identified by SHA-256; F-0021 to F-0025 on 2026-12-19, F-0026, F-0027 and the extensions of F-0022, F-0024 and F-0025 on 2026-12-20); the operator changed panel settings, the host sent reads only, no write, firmware 1.02 0065; raw captures and journals stay private"
   },
   "claim_layers": [
     "source_claim",
@@ -48,8 +46,30 @@
   ],
   "redistribution": {
     "upstream_notice_restored": true,
-    "manufacturer_derived_material": "unresolved",
-    "publication_blocker": true,
-    "note": "The upstream MIT notice does not settle rights in manufacturer-derived names, tables, or manual-derived value content."
+    "manufacturer_derived_material": "names of effects and settings, value lists and the order of the targets are used as facts that say which setting is meant",
+    "publication_blocker": false,
+    "decided": "by the owner: the target list on 2026-12-29, the names and value lists on 2026-12-31",
+    "note": "The licenses give no rights in names, documents or software of the manufacturer. None of its manuals, software or artwork is included."
+  },
+  "field_origins": {
+    "note": "Who first mapped a setting. A correction does not change this; the interpretation and the findings show it",
+    "default": "hungryjos/ex4-editor 804ca6c",
+    "exceptions": {
+      "assignment:WAVE FORM": "hungryjos/ex4-editor e609c63",
+      "assignment:WAVE RATE": "hungryjos/ex4-editor e609c63",
+      "effect:HUMANIZER:MANUAL": "this repository, F-0051; the unnamed byte is in hungryjos/ex4-editor 804ca6c",
+      "memory:ROUTING DIVIDER CODE": "this repository, F-0015",
+      "system:CTL1(3) CC": "this repository, F-0049",
+      "system:CTL2(4) CC": "this repository, F-0049",
+      "system:EXP CC": "this repository, F-0049",
+      "system:LOCK": "hungryjos/ex4-editor e609c63",
+      "system:MIDI IN THRU": "this repository, F-0049 and F-0067",
+      "system:OUT LEVEL": "hungryjos/ex4-editor e609c63",
+      "system:PDL2 CC": "this repository, F-0049",
+      "system:RX CH": "this repository, F-0049",
+      "system:SYNC": "this repository, F-0049",
+      "system:TX CH": "this repository, F-0049",
+      "system:USB IN THRU": "this repository, F-0049 and F-0067"
+    }
   }
 }

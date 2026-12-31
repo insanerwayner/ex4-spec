@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "routing",
   "provenance": {
-    "source": "AEX4 independent findings F-0015 through F-0018 and routing evidence record",
+    "source": "the findings of this repository, with the Parameter Guide for what each structure does; upstream_labels from hungryjos/ex4-editor",
     "source_status": "observed; supported but not fully verified"
   },
   "write_policy": {

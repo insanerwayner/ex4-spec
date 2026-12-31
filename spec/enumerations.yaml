@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "enumerations",
   "provenance": {
-    "source": "AEX4 local mapping tables",
+    "source": "hungryjos/ex4-editor 804ca6c",
     "source_status": "upstream-derived",
     "as_of": "2026-12-18"
   },

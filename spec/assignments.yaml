@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "assignments",
   "provenance": {
-    "source": "AEX4 local mapping, catalog definitions, and assignment findings",
+    "source": "hungryjos/ex4-editor 804ca6c, corrected with the findings of this repository; target_list from e609c63",
     "source_status": "upstream-derived"
   },
   "assignments": {

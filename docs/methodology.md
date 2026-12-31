@@ -1,25 +1,42 @@
-# Methodology and evidence model
+# How things are known here
 
-The repository began on 2026-12-18 from existing records of the AEX4 project. Since then it takes findings from programs that read and write a pedal, AEX4 and a verification workbench. It never touches a device itself.
+The repository began on 2026-12-18 with the map of [ex4-editor](https://github.com/hungryjos/ex4-editor) and the first tests of it. This page explains the words it uses.
 
-For each field, keep these questions separate:
+## Who tested
 
-| Axis | Values used in this baseline |
+Each finding names who made it. These are not different people:
+
+| Name | What it is |
 | --- | --- |
-| Address | known, unknown, or disputed |
-| Read behavior | unknown, observed, replicated |
-| Encoding | unknown, inferred, documented, observed |
-| Display correlation | unknown, observed, replicated, disputed |
-| Numeric boundaries | unknown, documented, observed |
-| Temporary write | unknown, observed, replicated |
-| Restoration | unknown, observed, replicated |
-| Persistent write | unknown, observed |
-| Audio behavior | unknown, observed |
+| **AEX4** | An editor for the EX-4, by the maintainer of this repository |
+| **Verification workbench** | A second program by the same maintainer, for trying one thing at a time |
+| **The operator** | The person at the pedal, who changed settings and typed what the screen showed |
 
-The evidence overlay additionally separates source status, semantic confidence, front-panel observation, host-issued read verification, host-issued temporary-write verification, restoration verification, persistent-write verification, audio verification, and independent replication. A front-panel observation is never represented as a host-issued write.
+"Independent" in a finding means that a separate program did it, or that it did not rest on ex4-editor. **It was always the same pedal and the same person.** That is why a reading from another pedal is worth so much ([research](research.md#is-your-pedal-like-ours)).
 
-The finding index records the applicable values. A claim can be `documented` in a source record and still be `unknown` for independent behavior. Direct demonstrations are scoped to the preset, slot, firmware, and operation recorded by AEX4; generalizations from a codec class or corpus are labeled as such.
+## How sure a finding is
 
-## Publication hygiene
+| Word | Meaning |
+| --- | --- |
+| observed | Seen, in the scope the finding gives |
+| replicated | Seen again in another test |
+| inferred | Follows from what was seen, but was not seen itself |
+| hypothesis | A guess that fits |
+| disputed | Something seen speaks against it |
 
-Sanitized summaries may mention addresses, block sizes, finding IDs, counts, and generic slot labels. They must not include raw SysEx streams, personal names, preset/song names, serial numbers, private paths, qualification ledgers, correspondence, credentials, or proprietary manuals.
+## What is kept apart
+
+A setting can be known in one way and unknown in another, so these are separate questions:
+
+- the address, and whether the pedal answers a read there,
+- how the value is stored, and whether it matched the screen,
+- how far the value goes at both ends,
+- whether a write to the current sound works, and whether it could be put back,
+- whether a write to a stored memory stays, and
+- how it sounds.
+
+`findings/index.yaml` answers them for each finding under `verification`, and `findings/evidence.yaml` for single settings. A change made on the panel never counts as a write by a program. What the source says about itself, such as "confirmed", stays beside all this and is not evidence.
+
+## What is not published
+
+Addresses, sizes, counts and single values are given. Whole recordings, preset names, serial numbers and pages of the manual are not ([privacy](../maintainers/privacy.md)).

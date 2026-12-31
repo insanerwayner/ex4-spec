@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "system",
   "provenance": {
-    "source": "AEX4 local mapping; SYSTEM behavior and extent findings",
+    "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
     "source_status": "upstream-derived"
   },
   "area": {

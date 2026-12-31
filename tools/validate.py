@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -326,7 +325,8 @@ def validate_links(errors: list[str]) -> None:
 
 def validate_private_material(errors: list[str]) -> None:
     forbidden_suffixes = {".syx", ".mid", ".midi"}
-    forbidden_text = ("/home/wayne/", "hw:2,0,0", "WORTHY", "JOY", "TEMP CHECK", "personal email")
+    # Signs of somebody's own computer. The tests hold made-up ones. Names of your own go into .privacy-denylist, which Git ignores.
+    forbidden = re.compile(r"/(?:home|Users)/[A-Za-z0-9._-]+|\bhw:\d")
     denylist_path = ROOT / ".privacy-denylist"
     denylist = []
     if denylist_path.exists():
@@ -334,7 +334,7 @@ def validate_private_material(errors: list[str]) -> None:
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts or "generated" in path.parts:
             continue
-        if path.resolve() == Path(__file__).resolve():
+        if path == denylist_path:
             continue
         if path.suffix.lower() in forbidden_suffixes:
             fail(errors, f"private material suffix present: {path.relative_to(ROOT)}")
@@ -343,9 +343,9 @@ def validate_private_material(errors: list[str]) -> None:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        for marker in forbidden_text:
-            if marker in text:
-                fail(errors, f"private-material marker {marker!r} in {path.relative_to(ROOT)}")
+        found = forbidden.search(text) if "tests" not in path.parts else None
+        if found:
+            fail(errors, f"private-material marker {found.group()!r} in {path.relative_to(ROOT)}")
         for marker in denylist:
             try:
                 matched = re.search(marker, text)
@@ -355,14 +355,16 @@ def validate_private_material(errors: list[str]) -> None:
                 fail(errors, f"local privacy deny-list marker {marker!r} in {path.relative_to(ROOT)}")
 
 
-def validate_git_metadata(errors: list[str]) -> None:
-    try:
-        result = subprocess.run(["git", "log", "--format=%an <%ae>", "-n", "20"], cwd=ROOT, text=True, capture_output=True, check=True)
-    except (OSError, subprocess.CalledProcessError) as exc:
-        fail(errors, f"git metadata audit unavailable: {exc}")
+def validate_origins(modules: dict[str, Any], errors: list[str]) -> None:
+    """Every setting names who first mapped it, and the exceptions name settings that exist."""
+    origins = modules.get("provenance", {}).get("field_origins")
+    if not isinstance(origins, dict) or not origins.get("default"):
+        fail(errors, "provenance.field_origins: missing")
         return
-    if not result.stdout.strip():
-        fail(errors, "git metadata audit: no recent commits found")
+    known = {":".join(filter(None, (row["domain"], row["family"], row["field"]))) for row in definition_rows(modules)}
+    for name in origins.get("exceptions", {}):
+        if name not in known:
+            fail(errors, f"provenance.field_origins: unknown definition {name}")
 
 
 def validate_target_list(modules: dict[str, Any], errors: list[str]) -> None:
@@ -489,6 +491,7 @@ def main(argv: list[str] | None = None) -> int:
         fail(errors, "REVISION: missing or not YYYY-MM-DD.N")
     validate_definitions(modules, errors)
     validate_target_list(modules, errors)
+    validate_origins(modules, errors)
     from generate import export_mapping
     generated = export_mapping(modules)
     if not validate_draft_schema(generated, normalized_schema, "generated canonical export", errors):
@@ -498,7 +501,6 @@ def main(argv: list[str] | None = None) -> int:
     validate_evidence(modules, errors)
     validate_links(errors)
     validate_private_material(errors)
-    validate_git_metadata(errors)
     if errors:
         for error in errors:
             print(f"ERROR: {error}")

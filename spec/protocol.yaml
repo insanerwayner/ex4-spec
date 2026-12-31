@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "kind": "protocol",
   "provenance": {
-    "source": "AEX4 docs/PROTOCOL.md and protocol implementation",
+    "source": "hungryjos/ex4-editor 804ca6c and the findings of this repository",
     "source_status": "documented"
   },
   "framing": {
@@ -63,7 +63,7 @@
     "display_conversion": "Use each field's encoding and UI metadata. For nib2/nib3/nib4, combine 4-bit nibbles most-significant first; for numeric fields apply the field's add/scale; index labels are field-specific. Do not infer display meaning from raw equality alone."
   },
   "bulk": {
-    "observed": "Native bulk capture records are documented in AEX4; payloads and private captures are excluded",
+    "observed": "The pedal sends its user memories as DT1 messages; recordings of them are not published",
     "caution": "Do not replay a bulk dump automatically"
   }
 }

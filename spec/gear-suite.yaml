@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "kind": "gear-suite",
   "provenance": {
-    "source": "AEX4 roadmap and protocol records",
+    "source": "this repository, from two recordings compared offline",
     "source_status": "known-unknown"
   },
   "source_status": "unknown",
-  "known": "The two larger private captures contained 100 records in regions 40-43, split into adjacent 240-byte frames; the purpose remains unknown",
-  "excluded": "No records, private captures, names, or proprietary editor resources are included",
+  "known": "The two larger recordings contained 100 records in regions 40-43, split into adjacent 240-byte frames; the purpose remains unknown",
+  "excluded": "No recordings, names or manufacturer software are included",
   "blocked_questions": [
     "entry boundaries",
     "identifiers and names",
