@@ -309,6 +309,59 @@ class OfflineSpecTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-c", code], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.stdout.strip(), "30 00 51 54", result.stderr)
 
+    def test_a_python_environment_in_the_folder_is_not_checked(self):
+        import validate
+        with tempfile.TemporaryDirectory() as directory:
+            for folder, extra in (("any-name", "pyvenv.cfg"), ("docs", "other.txt")):
+                (Path(directory) / folder / "lib").mkdir(parents=True)
+                (Path(directory) / folder / extra).write_text("", encoding="utf-8")
+                (Path(directory) / folder / "lib" / "a.md").write_text("see /home/" + "someone/dump and [this](missing.md)", encoding="utf-8")
+            with unittest.mock.patch.object(validate, "ROOT", Path(directory)):
+                self.assertEqual([p.relative_to(directory).as_posix() for p in validate.project_files()], ["docs/lib/a.md", "docs/other.txt"])
+                errors = []
+                validate.validate_private_material(errors)
+            self.assertEqual(len(errors), 1, errors)
+
+    def example(self):
+        sys.path.insert(0, str(ROOT / "examples"))
+        self.addCleanup(sys.path.remove, str(ROOT / "examples"))
+        import use_spec
+        return use_spec, use_spec.load()
+
+    def test_the_lookup_example_finds_every_setting_where_the_tables_have_it(self):
+        use, spec = self.example()
+        page = (ROOT / "docs" / "parameters.md").read_text(encoding="utf-8")
+        for setting in spec["definitions"]:
+            with self.subTest(setting["id"]):
+                self.assertEqual([d["id"] for d in use.find(spec, setting["id"])], [setting["id"]])
+                self.assertIn(setting["id"], use.describe(spec, setting))
+                found = use.places(spec, setting)
+                if setting["address"]["space"] in ("preset-relative", "system-relative"):
+                    self.assertIn(f"| {next(iter(found.values()))}", page)
+        by_id = {d["id"]: d for d in spec["definitions"]}
+        self.assertEqual(use.places(spec, by_id["effect:TREMOLO:DEPTH"])["FX2"], "30 00 51 54")
+        self.assertEqual(use.places(spec, by_id["assignment:SW"])["ASSIGN 7"], "30 03 00 00")
+        self.assertEqual(use.places(spec, by_id["memory-midi:CH"])["MIDI set 2"], "30 02 10 0D")
+        self.assertEqual(use.places(spec, by_id["system:SYSTEM-ASSIGN 1-8"])["system 8"], "10 01 60 00")
+        self.assertEqual(use.places(spec, by_id["system:GLOBAL EQ SET1/2/3"])["system 2"], "10 00 40 00")
+
+    def test_the_readme_shows_what_the_lookup_example_prints(self):
+        shown = re.search(r"```console\n\$ python (\S+) (.*?)\n(.*?)```", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)
+        result = subprocess.run([sys.executable, shown[1], *shown[2].split()], cwd=ROOT, text=True, encoding="utf-8", capture_output=True)
+        self.assertEqual(result.stdout, shown[3], result.stderr)
+
+    def test_the_lookup_example_reads_values(self):
+        use, spec = self.example()
+        for words, data, meant in (("memory master bpm", "07 08", "120"), ("effect tremolo rate", "6D", "1/4"), ("effect tremolo depth", "32", "50"),
+                                   ("effect tremolo depth", "7F", "127, outside the known range"), ("effect reverb type", "01", "HALL M"),
+                                   ("effect ac reso tone", "28", "-10"), ("effect reverb time", "19", "2.5"), ("effect limiter ratio", "00", "1:1"),
+                                   ("effect od/ds solo sw", "01", "ON"), ("memory name", "41 42" + " 20" * 14, "AB")):
+            with self.subTest(words):
+                setting, = use.find(spec, words)
+                self.assertEqual(use.meaning(spec, setting, bytes.fromhex(data)), meant)
+        with self.assertRaises(ValueError):
+            use.meaning(spec, use.find(spec, "memory master bpm")[0], b"\x07")
+
     def test_a_path_of_somebodys_computer_is_refused(self):
         import validate
         with tempfile.TemporaryDirectory() as directory:

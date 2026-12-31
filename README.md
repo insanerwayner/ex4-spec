@@ -6,7 +6,9 @@ Unofficial, and not connected with BOSS or Roland.
 
 ## Read your first setting
 
-Connect the pedal by USB and close every other program that uses it. On Linux with `alsa-utils`:
+You need Python 3.11 or newer, and there is nothing to install for the examples. The two that talk to a pedal use `amidi`, so they need Linux with `alsa-utils`.
+
+Connect the pedal by USB and close every other program that uses it:
 
 ```sh
 python examples/first_read.py          # lists the MIDI ports
@@ -21,6 +23,23 @@ Roland, EX-4       ask address      length       sum
 ```
 
 The pedal answers with command `12`, the address, and the 16 letters. [first_read.py](examples/first_read.py) is one short page; `request()` and `answer()` are all another MIDI library needs.
+
+## Use the data in your own program
+
+All settings are in one file, [`canonical/ex4-spec.json`](canonical/ex4-spec.json). [use_spec.py](examples/use_spec.py) goes from a name to the address and the meaning of the bytes. It needs neither a pedal nor `amidi`:
+
+```console
+$ python examples/use_spec.py master bpm --bytes 07 08
+memory:MASTER BPM
+  current sound  30 02 00 06
+  bytes          2
+  range          40 to 250, stored as 40 to 250
+  stored as      nib2
+  how sure       compared with a pedal, often at one or two values (F-0010, F-0023, F-0039)
+  07 08 means    120
+```
+
+Copy its functions into your program, or read [interfacing](docs/interfacing.md) for what else is in the file.
 
 ## Find your way
 
@@ -65,10 +84,20 @@ Everything was seen on **one pedal, with firmware 1.02 0065**. Nothing here is a
 
 The most useful thing you can add is a reading from another pedal. [CONTRIBUTING](CONTRIBUTING.md) says how.
 
-The data is in `spec/` and `findings/`, as YAML that is also valid JSON. The export, the parameter table and the open questions are made from it:
+**Edit** the data in `spec/`, `findings/` and `research/unknowns.yaml`; it is YAML that is also valid JSON. **Do not edit** `canonical/ex4-spec.json`, `docs/parameters.md`, `docs/memory-layout.md` or `research/open-questions.md`; they are made from it.
+
+The checks need one package, `jsonschema`. Once, in the folder of the repository:
 
 ```sh
-python tools/validate.py                                                  # needs the jsonschema package
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "jsonschema>=4.18"
+```
+
+After each change:
+
+```sh
+python tools/validate.py
 python tools/generate.py canonical --output canonical/ex4-spec.json
 python tools/generate.py docs
 python tools/generate.py check

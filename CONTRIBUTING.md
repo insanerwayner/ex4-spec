@@ -30,7 +30,7 @@ Do not send:
 - **An unknown byte is called unknown,** not reserved.
 - **Seeing a write work is not permission to write.** Say what was tried and how it was put back.
 
-Then:
+Then, with `jsonschema` installed ([how](README.md#work-on-this-repository)):
 
 ```sh
 python tools/validate.py

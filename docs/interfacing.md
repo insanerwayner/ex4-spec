@@ -6,7 +6,7 @@ For anybody who writes an editor, a controller or a test tool. This page says wh
 
 1. **[Common tasks](tasks.md)** has complete messages for the usual things, and what to look out for. It may be all you need.
 2. **[Protocol](protocol.md)** explains a message, with one request and its answer in full, and [addressing](addressing.md) how addresses count.
-3. **The export,** `canonical/ex4-spec.json`, for the data. Keep a copy with your program and note its `revision`, so that you know what your program was built on. Its `metadata` explains the words it uses.
+3. **The export,** `canonical/ex4-spec.json`, for the data. Keep a copy with your program and note its `revision`, so that you know what your program was built on. Its `metadata` explains the words it uses. [use_spec.py](../examples/use_spec.py) looks up a setting in it, from the name to the address and the meaning of its bytes; start from that.
 4. **[Timing](timing.md),** before you decide how long to wait.
 5. **What may be sent.** Nothing here promises that a write is safe. `protocol.semantics` in the export marks writes to stored memories, system settings and routing as blocked, which means: not cleared for everybody. Common tasks shows the ones that worked, how, and how to go back. Whether your program sends them is your decision, and that of its user. [Never replay a dump](bulk.md).
 

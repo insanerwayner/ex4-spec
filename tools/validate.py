@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -311,8 +312,8 @@ def validate_ids(errors: list[str]) -> None:
 
 
 def validate_links(errors: list[str]) -> None:
-    for path in sorted(ROOT.rglob("*.md")):
-        if ".git" in path.parts or "generated" in path.parts:
+    for path in project_files():
+        if path.suffix != ".md":
             continue
         for target in LINK.findall(path.read_text(encoding="utf-8")):
             target = target.split("#", 1)[0]
@@ -323,6 +324,15 @@ def validate_links(errors: list[str]) -> None:
                 fail(errors, f"{path.relative_to(ROOT)}: broken documentation link {target}")
 
 
+def project_files() -> list[Path]:
+    """Every file of the project. Git's own folder, made files and Python environments, whatever they are called, are not part of it."""
+    found = []
+    for folder, folders, files in os.walk(ROOT):
+        folders[:] = [name for name in folders if name not in (".git", "generated") and not (Path(folder) / name / "pyvenv.cfg").exists()]
+        found += [Path(folder) / name for name in files]
+    return sorted(found)
+
+
 def validate_private_material(errors: list[str]) -> None:
     forbidden_suffixes = {".syx", ".mid", ".midi"}
     # Signs of somebody's own computer. The tests hold made-up ones. Names of your own go into .privacy-denylist, which Git ignores.
@@ -331,10 +341,8 @@ def validate_private_material(errors: list[str]) -> None:
     denylist = []
     if denylist_path.exists():
         denylist = [line.strip() for line in denylist_path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts or "generated" in path.parts:
-            continue
-        if path == denylist_path:
+    for path in project_files():
+        if path.name == ".git" or path == denylist_path:
             continue
         if path.suffix.lower() in forbidden_suffixes:
             fail(errors, f"private material suffix present: {path.relative_to(ROOT)}")
