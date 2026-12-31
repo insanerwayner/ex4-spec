@@ -38,7 +38,7 @@ F0 41 10 01 06 14 12 30 02 00 06 07 04 3D F7            answered: 07 04 = 7 × 1
 ```
 
 - **An answer has command `12`** and the same device ID, model and address, the length you asked for, and a correct checksum. Take nothing else for one.
-- **The request may come back first**, exactly as sent, when the pedal passes on what it receives (its THRU settings, F-0030). Accept an answer with or without it.
+- **The request may come back first**, exactly as sent, when the pedal passes on what it receives (its THRU settings, F-0030) or when something on the way to it does (F-0079). Accept an answer with or without it.
 - **There is no request number.** A late answer looks like the answer to a later, identical request. Let one program at a time talk to the pedal, and ask one thing at a time.
 - **A write is not confirmed** (F-0032). Read back what you wrote.
 

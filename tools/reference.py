@@ -19,6 +19,7 @@ TEXT = {"memory:name": ("16 characters", "ASCII, spaces at the end"), "memory:CH
         "memory:MIXER SPREAD": ("100:0 to 0:100", "0 to 200, 100 = 0:0; between 0 and 100 not compared"),
         "assignment:TARGET": ("the setting it moves", "its place in the TARGET list, 0 to 1379"), "assignment:PREF?": ("", "part of TARGET"),
         "assignment:MIN": ("as the target shows its value", "as the target stores it"), "assignment:MAX": ("as the target shows its value", "as the target stores it"),
+        "system:FOOTSW setting (on/off)": ("▼&▲ SW: OFF, MEM/MAN", "0, 1"),
         "system:MEM EXTENT MIN": ("U001 to P128", "0 = U001, 127 = U128, 128 = P001"), "system:MEM EXTENT MAX": ("U001 to P128", "0 = U001, 127 = U128, 128 = P001, 255 = P128"),
         "system:SYSTEM-ASSIGN 1-8": ("eight assignments", "PREF (0 MEMORY, 1 SYSTEM), then the 22 bytes of an [assignment](#assignments)")}
 SHORT = 7        # a list of up to this many names stands in the table; a longer one stands below it

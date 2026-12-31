@@ -119,7 +119,7 @@
           "offset": 4,
           "status": "contradicted by F-0026"
         },
-        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
+        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. F-0076: the same in A2, A3, A5 and A6. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
         "values": [
           "PRESET",
           "MANUAL"
@@ -176,7 +176,7 @@
           "offset": 1,
           "status": "contradicted by F-0026"
         },
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. F-0076: the same in A2, A3, A5 and A6. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
         "values": [
           "TOGGLE",
           "MOMENT"

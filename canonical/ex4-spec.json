@@ -223,7 +223,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
+          "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. F-0076: the same in A2, A3, A5 and A6. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot.",
           "values": [
             "PRESET",
             "MANUAL"
@@ -266,7 +266,7 @@
             "kind": "list",
             "values": "self"
           },
-          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
+          "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. F-0076: the same in A2, A3, A5 and A6. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded.",
           "values": [
             "TOGGLE",
             "MOMENT"
@@ -2776,6 +2776,11 @@
           "field": "assignment.ASSIGN MODE.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed MANUAL, MANUAL; one pedal"
+        },
+        {
+          "field": "assignment.ASSIGN_MODE.session_1231",
+          "finding": "F-0076",
+          "scope": "assignments 2, 3, 5 and 6, changed alone or with SW; one pedal"
         }
       ],
       "family": "",
@@ -2786,7 +2791,7 @@
         "basis": "decision",
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
+        "uncertainty": "F-0026: with PREF=MEMORY, PRESET to MANUAL changed only record offset 1 on slots A1, A4, A7 and A8, and restoring the panel returned it; the A7 prediction was fixed before the read. Source offset 4 tracked MODE instead. F-0076: the same in A2, A3, A5 and A6. The SYSTEM-record alignment (byte 2) is inferred from A8, not observed per slot."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -2951,6 +2956,11 @@
           "field": "assignment.MODE.preset",
           "finding": "F-0054",
           "scope": "followed all 26 PRESET writes as the guide prints; not written itself; one pedal"
+        },
+        {
+          "field": "assignment.MODE.session_1231",
+          "finding": "F-0076",
+          "scope": "assignments 2, 3, 5 and 6, changed alone; one pedal"
         }
       ],
       "family": "",
@@ -2961,7 +2971,7 @@
         "basis": "decision",
         "status": "observed",
         "superseded_by": null,
-        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. Slots A2, A3, A5 and A6 are untested for the swap. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded."
+        "uncertainty": "F-0026: TOGGLE to MOMENT changed only record offset 4 on slots A1, A4, A7 and A8 with ASSIGN MODE=MANUAL; the A7 prediction was fixed before the read. Source offset 1 tracked ASSIGN MODE instead. F-0076: the same in A2, A3, A5 and A6. The byte is populated in PRESET records too (inferred from SYSTEM byte 5: 01 for TAP TEMPO and MEMORY ▲, 00 for the four TOGGLE presets), so the encoding's 'only with MANUAL' describes what the panel exposes, not the stored byte. A host write of PRESET index 1 (MEMORY down) alone to A7 set MODE to 01, with SOURCE, ASSIGN MODE and SW unchanged, in four of four writes, and writing index 0 back returned it to 00; so the byte follows the PRESET index and is 01 for MEMORY down as well as the presets above. F-0054: it was 1 for indices 1, 2, 4, 10 to 13 and 17 to 25 and 0 for the others, as the guide prints. F-0057: for index 10 it depends on the effect in FX1, and was 0 with VIBRATO and TREMOLO. F-0059: a TOGGLE assignment that starts at MIN acts at the first press after the memory is loaded."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -21995,23 +22005,41 @@
       "domain": "system",
       "encoding": {
         "display_range": null,
-        "enumeration": null,
-        "name": "u8, GREEN = 3",
+        "enumeration": [
+          "FULL",
+          "RED",
+          "BLUE",
+          "GREEN",
+          "YELLOW",
+          "ORANGE",
+          "PINK",
+          "PURPLE",
+          "LIGHT BLUE",
+          "CYAN",
+          "WHITE"
+        ],
+        "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.COLOR.session_1231",
+          "finding": "F-0077",
+          "scope": "FULL read 00, PINK 06 and WHITE 0A; eleven names in the order of the menu; one pedal"
+        }
+      ],
       "family": "",
       "field": "COLOR",
       "id": "system:COLOR",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0077: 0, 6 and 10 were compared; the others follow from the order of the menu. The imported source had GREEN = 3 only; its later program has the same list."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -22158,14 +22186,20 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.EXP_HOLD.session_1231",
+          "finding": "F-0077",
+          "scope": "OFF read 00 and ON 01, changed and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "EXP HOLD",
       "id": "system:EXP HOLD",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
         "uncertainty": null
       },
@@ -22190,23 +22224,32 @@
       "domain": "system",
       "encoding": {
         "display_range": null,
-        "enumeration": null,
-        "name": "u8 0/1",
+        "enumeration": [
+          "OFF",
+          "MEM/MAN"
+        ],
+        "name": "u8, index",
         "nibbles": null,
         "raw_range": null,
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.FOOTSW_setting_(on/off).session_1231",
+          "finding": "F-0077",
+          "scope": "OFF read 00 and MEM/MAN 01, changed and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "FOOTSW setting (on/off)",
       "id": "system:FOOTSW setting (on/off)",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "F-0077: whether pressing the two switches ▼ and ▲ together changes between memory and manual mode; the Parameter Guide calls it ▼&▲ SW, under FOOTSW SETTING. The source had the name used here, and 0 or 1. It is not the mode the switches are in."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -22230,20 +22273,26 @@
       "encoding": {
         "display_range": null,
         "enumeration": null,
-        "name": "u8: 0 = OFF?, 1-3 = SET1-SET3",
+        "name": "u8: 0 = OFF, 1-3 = SET1-SET3",
         "nibbles": null,
         "raw_range": null,
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.GLOBAL_EQ_SELECT.session_1231",
+          "finding": "F-0077",
+          "scope": "OFF read 00 and SET1 01, changed and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "GLOBAL EQ SELECT",
       "id": "system:GLOBAL EQ SELECT",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
         "uncertainty": null
       },
@@ -22279,14 +22328,20 @@
         "special_values": null,
         "width_bytes": 8
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.GLOBAL_EQ_SET1/2/3.session_1231",
+          "finding": "F-0077",
+          "scope": "the eight values of SET1 agree with the screen; SET2 and SET3 were not compared; one pedal"
+        }
+      ],
       "family": "",
       "field": "GLOBAL EQ SET1/2/3",
       "id": "system:GLOBAL EQ SET1/2/3",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
         "uncertainty": null
       },
@@ -22318,16 +22373,22 @@
         "special_values": null,
         "width_bytes": 21
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.INPUT_SETTING_SET1-10.session_1231",
+          "finding": "F-0077",
+          "scope": "SET1: +0 dB read 0A, +3 dB 0D, GUITAR 00; the other sets were not compared; one pedal"
+        }
+      ],
       "family": "",
       "field": "INPUT SETTING SET1-10",
       "id": "system:INPUT SETTING SET1-10",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
+        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). F-0077: SET1 with GAIN +0 and +3 dB and TYPE GUITAR compared; the other sets and BASS were not."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -22357,16 +22418,22 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.LOCK.session_1231",
+          "finding": "F-0077",
+          "scope": "OFF read 00 and ON 01, changed and back; one pedal"
+        }
+      ],
       "family": "",
       "field": "LOCK",
       "id": "system:LOCK",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0077: OFF and ON compared."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor e609c63",
@@ -22611,6 +22678,11 @@
           "field": "system.out_level.width",
           "finding": "F-0036",
           "scope": "two-byte read at the field start answers 06 05 = 101 (one-byte read unanswered); not compared with the panel; one pedal"
+        },
+        {
+          "field": "system.OUT_LEVEL.session_1231",
+          "finding": "F-0077",
+          "scope": "screen 32, read 02 00; one pedal"
         }
       ],
       "family": "",
@@ -22618,10 +22690,10 @@
       "id": "system:OUT LEVEL",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. F-0077: 02 00 was shown as 32. The range limits are untested."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor e609c63",
@@ -22788,14 +22860,20 @@
         "special_values": null,
         "width_bytes": 1
       },
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "field": "system.S/R_MODE.session_1231",
+          "finding": "F-0077",
+          "scope": "STEREO I/O read 00 and SEND/RETURN 01; one pedal"
+        }
+      ],
       "family": "",
       "field": "S/R MODE",
       "id": "system:S/R MODE",
       "interpretation": {
         "authoritative": true,
-        "basis": "source",
-        "status": "source_only",
+        "basis": "evidence",
+        "status": "correlated",
         "superseded_by": null,
         "uncertainty": null
       },
@@ -22889,6 +22967,11 @@
           "field": "system.system_assign.parts5_6",
           "finding": "F-0024",
           "scope": "parts 5 (TAP TEMPO) and 6 (MEMORY ▲) with PREF=SYSTEM: preset index, TARGET position and mode byte agree with the panel and the guide; parts 2-4 agree with the guide without a panel label for the function"
+        },
+        {
+          "field": "system.SYSTEM-ASSIGN_1-8.session_1231",
+          "finding": "F-0076",
+          "scope": "records 2, 3 and 5 compared with the screen by SOURCE and PRESET; one pedal"
         }
       ],
       "family": "",
@@ -22899,7 +22982,7 @@
         "basis": "decision",
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
+        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels, and since F-0076 parts 2 and 3 too; part 4 only agrees with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -32121,6 +32204,186 @@
         "scope": "0:0 in the middle; no byte read; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:FOOTSW setting (on/off)",
+        "field": "system.FOOTSW_setting_(on/off).session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and MEM/MAN 01, changed and back; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:S/R MODE",
+        "field": "system.S/R_MODE.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "STEREO I/O read 00 and SEND/RETURN 01; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:EXP HOLD",
+        "field": "system.EXP_HOLD.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and ON 01, changed and back; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:LOCK",
+        "field": "system.LOCK.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and ON 01, changed and back; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:COLOR",
+        "field": "system.COLOR.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "FULL read 00, PINK 06 and WHITE 0A; eleven names in the order of the menu; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:OUT LEVEL",
+        "field": "system.OUT_LEVEL.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "screen 32, read 02 00; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:INPUT SETTING SET1-10",
+        "field": "system.INPUT_SETTING_SET1-10.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "SET1: +0 dB read 0A, +3 dB 0D, GUITAR 00; the other sets were not compared; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:GLOBAL EQ SELECT",
+        "field": "system.GLOBAL_EQ_SELECT.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "observed",
+        "scope": "OFF read 00 and SET1 01, changed and back; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "assumed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:GLOBAL EQ SET1/2/3",
+        "field": "system.GLOBAL_EQ_SET1/2/3.session_1231",
+        "finding": "F-0077",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "the eight values of SET1 agree with the screen; SET2 and SET3 were not compared; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:ASSIGN MODE",
+        "field": "assignment.ASSIGN_MODE.session_1231",
+        "finding": "F-0076",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "assignments 2, 3, 5 and 6, changed alone or with SW; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "assignment:MODE",
+        "field": "assignment.MODE.session_1231",
+        "finding": "F-0076",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "assignments 2, 3, 5 and 6, changed alone; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "system:SYSTEM-ASSIGN 1-8",
+        "field": "system.SYSTEM-ASSIGN_1-8.session_1231",
+        "finding": "F-0076",
+        "front_panel_observation": "observed",
+        "host_read": "verified",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "records 2, 3 and 5 compared with the screen by SOURCE and PRESET; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -32707,6 +32970,13 @@
               "F-0052"
             ],
             "question": "general chain rules and node 8"
+          },
+          {
+            "answer": "It is S/R",
+            "answered_by": [
+              "F-0078"
+            ],
+            "question": "node 8 on the CHAIN screen"
           }
         ],
         "attribution": "AEX4 independent",
@@ -32722,7 +32992,7 @@
           "F-0018"
         ],
         "remaining_unknowns": [
-          "general chain rules, and node 8 on the CHAIN screen"
+          "general chain rules"
         ],
         "scope": "U005 TEMP arrangements",
         "title": "CHAIN is on-screen block arrangement with branch markers",
@@ -33033,6 +33303,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "The same two offsets",
+            "answered_by": [
+              "F-0076"
+            ],
+            "question": "slots A2, A3, A5 and A6"
+          }
+        ],
         "attribution": "EX-4 verification workbench (independent client of this specification)",
         "classification": "observed",
         "firmware": "1.02 0065",
@@ -33045,7 +33324,6 @@
           "F-0027"
         ],
         "remaining_unknowns": [
-          "slots A2, A3, A5 and A6",
           "an isolating panel change in a SYSTEM record",
           "firmware scope"
         ],
@@ -33381,6 +33659,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "The number as decoded: 02 00 was shown as 32",
+            "answered_by": [
+              "F-0077"
+            ],
+            "question": "the panel text for this value"
+          }
+        ],
         "attribution": "EX-4 verification workbench (independent client of this specification)",
         "classification": "observed",
         "firmware": "1.02 0065",
@@ -33391,7 +33678,6 @@
           "F-0021"
         ],
         "remaining_unknowns": [
-          "the panel text for this value",
           "the range limits",
           "firmware scope"
         ],
@@ -33947,6 +34233,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "It is S/R",
+            "answered_by": [
+              "F-0078"
+            ],
+            "question": "node 8 on the CHAIN screen in SEND/RETURN mode"
+          }
+        ],
         "attribution": "AEX4 (offline comparison of the Parameter Guide with stored presets)",
         "classification": "inferred",
         "firmware": "1.02 0065",
@@ -33961,7 +34256,6 @@
           "F-0045"
         ],
         "remaining_unknowns": [
-          "node 8 on the CHAIN screen in SEND/RETURN mode",
           "which of A and B is L and which is R"
         ],
         "scope": "256 stored memories. A utility directly follows node 8 in 224 cases, always NS2, and its PLACE is 5 (SEND/RETURN) in 223; the exception has DIV(B), the place before node 8. The guide gives separate inputs to SERIAL2 and PARALLEL3, whose second code byte is 1, and separate outputs to SERIAL2 and PARALLEL2, whose third is 1",
@@ -34222,6 +34516,13 @@
               "F-0075"
             ],
             "question": "whether MASTER KEY's own screen uses the same names"
+          },
+          {
+            "answer": "Hz below 1 kHz and kHz above, seen in the global EQ",
+            "answered_by": [
+              "F-0077"
+            ],
+            "question": "the units of the frequency lists"
           }
         ],
         "attribution": "EX-4 verification workbench (independent client of this specification)",
@@ -34235,8 +34536,7 @@
           "F-0056"
         ],
         "remaining_unknowns": [
-          "the names of AC RESO TYPE on the panel",
-          "the units of the frequency lists"
+          "the names of AC RESO TYPE on the panel"
         ],
         "scope": "One pedal, through a USB MIDI router, 2026-12-26, temporary record A8 with PREF = MEMORY and SW = OFF. 42 targets agree with this specification at both values: nine lists of types (REVERB TYPE 1 and 7: HALL M and SHIMMER), ten frequency lists, 17 rates and times with a note division, and PITCH SHIFT 2:MODE, S-BEND PITCH, TOUCH WAH POLARITY, CHORUS WAVEFORM, HUMANIZER SENS and MANUAL. MASTER KEY 1 is shown as Db (Bbm), where the source has C# (A#m), and 11 as B (G#m). The operator then turned MIN through all twelve names: C (Am), Db (Bbm), D (Bm), Eb (Cm), E (C#m), F (Dm), F# (D#m), G (Em), Ab (Fm), A (F#m), Bb (Gm), B (G#m)",
         "title": "The panel names of 43 assignment targets at two values each, for lists and scales the source only assumes; MASTER KEY 1 is shown as Db (Bbm)",
@@ -34709,6 +35009,151 @@
           "numeric_boundaries": "unknown",
           "persistent_write": "unknown",
           "read_behavior": "unknown",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0076",
+        "limitations": "The changes were in the temporary sound; ASSIGN MODE and MODE were not changed in a SYSTEM record. One change each way at most",
+        "method": "The operator changed one setting at a time on the pedal, with PREF at MEMORY and the assignment switched off, and the whole record in the temporary sound was read after each step. What should move was said before each reading",
+        "related": [
+          "F-0024",
+          "F-0026",
+          "F-0054"
+        ],
+        "remaining_unknowns": [
+          "an isolating panel change in a SYSTEM record"
+        ],
+        "scope": "One pedal, 2026-12-31, over a wireless MIDI connection with a router behind it, reads only. ASSIGN MODE from PRESET to MANUAL changed offset 1 from 00 to 01 in 2, 3 and 5, and in 6 from MANUAL to PRESET and back. MODE from TOGGLE to MOMENT changed offset 4 from 00 to 01 in 2, 3 and 6, and in 5 from MOMENT to TOGGLE the other way. SW, switched off in the same step as another setting, changed offset 0. With F-0026 this is every one of the eight. When 6 went to PRESET, which was ALL BYPASS, MODE went back to TOGGLE with it, as F-0054 has it. Before the changes the SYSTEM records of 2, 3 and 5 were compared with the screen by name: CTL1(3) with FX4 OFF/ON, CC#3 with ALL BYPASS, and CC#95 with MEMORY up. PREF of these three was put back to SYSTEM, and their records then equalled the first reading",
+        "title": "ASSIGN MODE is at offset 1 and MODE at offset 4 in assignments 2, 3, 5 and 6 as well",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0077",
+        "limitations": "COLOR was read at three of eleven values; the others follow from the order. Not changed: OUT LEVEL, TYPE, and the values of the EQ except MID FREQ, which was not read while it was changed. Not compared: input sets 2 to 10, EQ SET2 and SET3. The operator first gave the mode the switches were in, MEMORY, for 10 00 00 04, and then corrected it. S/R MODE was last read at SEND/RETURN; that it was put back was not read",
+        "method": "The bytes were read first. The operator then said what the screen showed, before being told the bytes. After that the operator changed settings, often several between two readings, each to a value or in a direction that told them apart, and the blocks were read again",
+        "related": [
+          "F-0036",
+          "F-0060",
+          "F-0064"
+        ],
+        "remaining_unknowns": [
+          "TYPE BASS",
+          "input sets 2 to 10, and EQ SET2 and SET3",
+          "the range limits of OUT LEVEL"
+        ],
+        "scope": "One pedal, 2026-12-31, over a wireless MIDI connection with a router behind it, reads only. 10 00 00 04, which the Parameter Guide calls the SW of the two switches together on its page FOOTSW SETTING: OFF 0, MEM/MAN 1. S/R MODE: STEREO I/O 0, SEND/RETURN 1. EXP HOLD and LOCK: OFF 0, ON 1. COLOR: FULL 0, PINK 6, WHITE 10, in the order of the menu FULL, RED, BLUE, GREEN, YELLOW, ORANGE, PINK, PURPLE, LIGHT BLUE, CYAN, WHITE, which is also the order in ex4-editor. OUT LEVEL 02 00: 32. INPUT SETTING: SET1, its GAIN +0 dB 0A and +3 dB 0D, its TYPE GUITAR 0. GLOBAL EQ SELECT: OFF 0, SET1 1. GLOBAL EQ SET1 14 14 17 01 14 00 1D 14: 0 dB, 0 dB, 4.00kHz, 1, 0 dB, FLAT, FLAT, 0 dB. The next frequency below 1 kHz was shown as 800Hz",
+        "title": "Nine system settings read as the screen shows them; the byte at 10 00 00 04 is the setting for pressing both switches, OFF or MEM/MAN, and COLOR has eleven names",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0078",
+        "limitations": "One move, in one structure, not across the split or the join. Not saved, and not checked by ear",
+        "method": "With S/R MODE at SEND/RETURN, CHAIN was read. The operator then said where the CHAIN screen shows S/R, moved it one place to the left, said where it was, and CHAIN was read again",
+        "related": [
+          "F-0016",
+          "F-0045",
+          "F-0052"
+        ],
+        "remaining_unknowns": [
+          "S/R in the other structures, and in the shared part"
+        ],
+        "scope": "One pedal, 2026-12-31, over a wireless MIDI connection with a router behind it, reads only. PARALLEL1. First: S/R on the lower path, right of FX4 and before MIX; CHAIN 01 02 03 05 08 09 04 00 0B 0A 06 07, so the lower path was NS2, FX4, 8, 11. Then: S/R left of FX4 and right of DIV; CHAIN 01 02 03 05 0B 09 08 00 04 0A 06 07, so it was NS2, 8, FX4, 11. The PLACE bytes and the four bytes at 01 50 00 did not change. The screen does not draw NS2, which stood between the start of the lower path and S/R",
+        "title": "Node 8 of CHAIN is S/R: it moved in CHAIN as the S/R block moved on the screen",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "observed",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0079",
+        "limitations": "So something else on the connection can send a request back. Which part does it, the wireless link, the router or another device behind it, was not tested. It says nothing against F-0030, where nothing came back over USB with both OFF",
+        "method": "The two bytes from 10 00 60 04 were read, and the capture of a request that got no answer was looked at",
+        "related": [
+          "F-0030",
+          "F-0067"
+        ],
+        "remaining_unknowns": [
+          "what sends the request back"
+        ],
+        "scope": "One pedal, 2026-12-31, over a wireless MIDI connection with a router behind it, reads only. 10 00 60 04 and 05 read 00 00, OFF for both (F-0067). The request came back exactly as sent",
+        "title": "Requests came back although both THRU settings of the pedal were OFF, over a wireless connection with a router",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "EX-4 verification workbench and the operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0080",
+        "limitations": "Asked once, with a time limit of one second, and only with 7F 00 00 01 at 0. A silent address may still answer another length",
+        "method": "One read of one byte at each address",
+        "related": [
+          "F-0019",
+          "F-0065"
+        ],
+        "remaining_unknowns": [
+          "whether it answers while 7F 00 00 01 is 1"
+        ],
+        "scope": "One pedal, 2026-12-31, over a wireless MIDI connection with a router behind it, reads only. 7F 00 00 01 read 00. The request for 7F 00 00 02 got no answer within a second; other reads before and after it were answered",
+        "title": "A one-byte read at 7F 00 00 02 was not answered while 7F 00 00 01 was 0",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
           "restoration": "unknown",
           "temporary_write": "unknown"
         }
@@ -35505,6 +35950,45 @@
           "unknowns": [
             "U-ENC-003",
             "U-ENC-005"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-31.5",
+          "client": "EX-4 verification workbench",
+          "definition_refs": [
+            "system:FOOTSW setting (on/off)",
+            "system:S/R MODE",
+            "system:EXP HOLD",
+            "system:LOCK",
+            "system:COLOR",
+            "system:OUT LEVEL",
+            "system:INPUT SETTING SET1-10",
+            "system:GLOBAL EQ SELECT",
+            "system:GLOBAL EQ SET1/2/3",
+            "assignment:ASSIGN MODE",
+            "assignment:MODE",
+            "system:SYSTEM-ASSIGN 1-8"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0076",
+            "F-0077",
+            "F-0078",
+            "F-0079",
+            "F-0080"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0076 to F-0080 from one journaled session of reads, with what the operator said the screen showed. Prose, because most of it is changes on the pedal in blocks with several settings.",
+          "received": "2026-12-31",
+          "submission_id": "2026-12-31-pedal-session",
+          "unknowns": [
+            "U-BYTE-002",
+            "U-ENC-006",
+            "U-ENC-007",
+            "U-ROUTE-001",
+            "U-PROTO-002",
+            "U-ADDR-001",
+            "U-ADDR-002"
           ]
         }
       ],
@@ -36425,7 +36909,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-31.4",
+  "revision": "2026-12-31.5",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -36443,7 +36927,7 @@
         },
         "8": {
           "candidate": "S/R",
-          "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN; not shown on the CHAIN screen in the recorded walk",
+          "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN. F-0078: in SEND/RETURN mode it moved in CHAIN as S/R moved on the CHAIN screen, once, in PARALLEL1",
           "status": "supported",
           "unknown_ref": "U-ROUTE-001"
         },
@@ -36475,9 +36959,10 @@
         "F-0017",
         "F-0018",
         "F-0045",
-        "F-0052"
+        "F-0052",
+        "F-0078"
       ],
-      "source_status": "observed on U005, and with one new order in each structure (F-0045); node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
+      "source_status": "observed on U005, and with one new order in each structure (F-0045); node 8 inferred from stored presets (F-0052) and then seen to move with S/R (F-0078); general placement rules remain uncertain"
     },
     "complete_sets": {
       "exceptions": "01 50 00 to 02 are 00 00 01 in six SERIAL1 memories and 01 00 00 in one PARALLEL1 memory of each backup.",
@@ -36677,9 +37162,23 @@
       "_doc": "SYSTEM area, base 10 00 00 00. The pedal stores it immediately (no WRITE).",
       "fields": {
         "COLOR": {
-          "encoding": "u8, GREEN = 3",
+          "encoding": "u8, index",
           "offset": "00 00 08",
-          "source_status": "confirmed"
+          "source_status": "confirmed",
+          "uncertainty": "F-0077: 0, 6 and 10 were compared; the others follow from the order of the menu. The imported source had GREEN = 3 only; its later program has the same list.",
+          "values": [
+            "FULL",
+            "RED",
+            "BLUE",
+            "GREEN",
+            "YELLOW",
+            "ORANGE",
+            "PINK",
+            "PURPLE",
+            "LIGHT BLUE",
+            "CYAN",
+            "WHITE"
+          ]
         },
         "CTL1(3) CC": {
           "encoding": "u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown",
@@ -36708,12 +37207,17 @@
           "source_status": "confirmed"
         },
         "FOOTSW setting (on/off)": {
-          "encoding": "u8 0/1",
+          "encoding": "u8, index",
           "offset": "00 00 04",
-          "source_status": "confirmed"
+          "source_status": "confirmed",
+          "uncertainty": "F-0077: whether pressing the two switches ▼ and ▲ together changes between memory and manual mode; the Parameter Guide calls it ▼&▲ SW, under FOOTSW SETTING. The source had the name used here, and 0 or 1. It is not the mode the switches are in.",
+          "values": [
+            "OFF",
+            "MEM/MAN"
+          ]
         },
         "GLOBAL EQ SELECT": {
-          "encoding": "u8: 0 = OFF?, 1-3 = SET1-SET3",
+          "encoding": "u8: 0 = OFF, 1-3 = SET1-SET3",
           "offset": "00 20 00",
           "source_status": "assumed"
         },
@@ -36728,13 +37232,13 @@
           "length": 21,
           "offset": "00 10 00",
           "source_status": "confirmed",
-          "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
+          "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). F-0077: SET1 with GAIN +0 and +3 dB and TYPE GUITAR compared; the other sets and BASS were not."
         },
         "LOCK": {
           "encoding": "u8, 0 = OFF, 1 = ON",
           "offset": "00 00 07",
           "source_status": "confirmed",
-          "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
+          "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0077: OFF and ON compared."
         },
         "MEM EXTENT MAX": {
           "encoding": "nib2, 119 = U120; 128 = P001, 255 = P128; default 255",
@@ -36789,7 +37293,7 @@
             "min": 1,
             "nibbles": 2
           },
-          "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
+          "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. F-0077: 02 00 was shown as 32. The range limits are untested."
         },
         "PDL1 CC": {
           "encoding": "u8, value = CC# (assumed)",
@@ -36862,7 +37366,7 @@
             "stride": "00 10 00"
           },
           "source_status": "confirmed",
-          "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
+          "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels, and since F-0076 parts 2 and 3 too; part 4 only agrees with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
         },
         "TX CH": {
           "encoding": "u8, channel - 1; the stored value of the option RX CH is unknown",

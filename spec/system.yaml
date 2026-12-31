@@ -30,8 +30,10 @@
       },
       "FOOTSW setting (on/off)": {
         "offset": "00 00 04",
-        "encoding": "u8 0/1",
-        "source_status": "confirmed"
+        "encoding": "u8, index",
+        "values": ["OFF", "MEM/MAN"],
+        "source_status": "confirmed",
+        "uncertainty": "F-0077: whether pressing the two switches ▼ and ▲ together changes between memory and manual mode; the Parameter Guide calls it ▼&▲ SW, under FOOTSW SETTING. The source had the name used here, and 0 or 1. It is not the mode the switches are in."
       },
       "EXP HOLD": {
         "offset": "00 00 06",
@@ -42,12 +44,14 @@
         "offset": "00 00 07",
         "encoding": "u8, 0 = OFF, 1 = ON",
         "source_status": "confirmed",
-        "uncertainty": "Added from upstream revision e609c63 (2026-12-21); no independent evidence here."
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0077: OFF and ON compared."
       },
       "COLOR": {
         "offset": "00 00 08",
-        "encoding": "u8, GREEN = 3",
-        "source_status": "confirmed"
+        "encoding": "u8, index",
+        "values": ["FULL", "RED", "BLUE", "GREEN", "YELLOW", "ORANGE", "PINK", "PURPLE", "LIGHT BLUE", "CYAN", "WHITE"],
+        "source_status": "confirmed",
+        "uncertainty": "F-0077: 0, 6 and 10 were compared; the others follow from the order of the menu. The imported source had GREEN = 3 only; its later program has the same list."
       },
       "OUT LEVEL": {
         "offset": "00 00 09",
@@ -64,18 +68,18 @@
           "add": 0,
           "nibbles": 2
         },
-        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. The value was not compared with the panel, so the meaning and the range limits are untested."
+        "uncertainty": "Added from upstream revision e609c63 (2026-12-21). F-0036: answers a two-byte read at its own start and ignores a one-byte read, so it is two wire bytes of two nibbles; read 06 05 = 101, inside the source range. F-0077: 02 00 was shown as 32. The range limits are untested."
       },
       "INPUT SETTING SET1-10": {
         "offset": "00 10 00",
         "length": 21,
         "encoding": "byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS)",
         "source_status": "confirmed",
-        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). No independent evidence here; the GAIN value coding is not stated as a stored-byte range."
+        "uncertainty": "Source status changed from assumed to confirmed, and the byte layout was added, in upstream revision e609c63 (2026-12-21). F-0077: SET1 with GAIN +0 and +3 dB and TYPE GUITAR compared; the other sets and BASS were not."
       },
       "GLOBAL EQ SELECT": {
         "offset": "00 20 00",
-        "encoding": "u8: 0 = OFF?, 1-3 = SET1-SET3",
+        "encoding": "u8: 0 = OFF, 1-3 = SET1-SET3",
         "source_status": "assumed"
       },
       "GLOBAL EQ SET1/2/3": {
@@ -174,7 +178,7 @@
         "encoding": "23 bytes: byte 0 = PREF (0 MEMORY, 1 SYSTEM), bytes 1-22 = same layout as the memory ASSIGN",
         "source_status": "confirmed",
         "interpretation_status": "correlated",
-        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels; parts 2-4 only agree with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
+        "uncertainty": "F-0024, F-0026, F-0027: bytes 1-22 equal the 22-byte memory record on A8 in PRESET (so memory offset n is SYSTEM byte n+1), and byte 0 is the only PREF. Parts 1, 5 and 6 are paired with panel labels, and since F-0076 parts 2 and 3 too; part 4 only agrees with the Parameter Guide's preset and TARGET positions, with no panel label for the function. Parts 7 and 8 were not used because PREF=MEMORY makes the panel read the TEMP record. The mode bytes sit at the swapped offsets (byte 2 ASSIGN MODE, byte 5 MODE) by alignment, not by an isolating panel change in this record. F-0046: a whole-record write is accepted, but one that changed TARGET read back with another MIN and MAX."
       },
       "S/R MODE": {
         "offset": "00 00 05",

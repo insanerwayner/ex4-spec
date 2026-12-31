@@ -9,9 +9,9 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### What does the pedal report at 7F 00 00 02, and what else does 7F 00 00 01 change?
 
-`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked (F-0065). On another BOSS model that address is the running mode, and 02 a tuner; the EX-4 has no tuner that is visible or advertised (operator statement, 2026-12-31), so that meaning does not carry over. It also reports each new value of a setting that is moving, most likely by a WAVE PEDAL assignment (F-0072); whether it does so for a knob is open. Whether the 1 goes back to 0 after unplugging or switching off is open too.
+`U-ADDR-001` With 7F 00 00 01 at 1 the pedal obeys the memory select command (F-0062). It then sent 02 at 7F 00 00 02 once, unasked (F-0065). With it at 0, one read of 7F 00 00 02 got no answer (F-0080). On another BOSS model that address is the running mode, and 02 a tuner; the EX-4 has no tuner that is visible or advertised (operator statement, 2026-12-31), so that meaning does not carry over. It also reports each new value of a setting that is moving, most likely by a WAVE PEDAL assignment (F-0072); whether it does so for a knob is open. Whether the 1 goes back to 0 after unplugging or switching off is open too.
 
-- Read one byte at 7F 00 00 02 with the pedal on its play screen, in a menu, while an effect is edited and on the CHAIN screen. This only reads.
+- With 7F 00 00 01 at 1, read one byte at 7F 00 00 02 with the pedal on its play screen, in a menu, while an effect is edited and on the CHAIN screen. Set the first byte back to 0 afterwards.
 - Read 7F 00 00 01 after a program that set it to 1 has ended, after unplugging, and after switching off and on.
 
 ### Does each byte of the layout code have a meaning of its own, and what are the two bytes beside it?
@@ -29,14 +29,14 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### What do the numbers in CHAIN stand for in every structure?
 
-`U-ROUTE-001` Byte n names the block after block n. 1 to 7 are FX1 to FX4, NS1, NS2 and FV. 9 to 11 are where the path splits and joins: read while blocks were moved in one structure (F-0016), and one new order written in each of the five showed on the screen as intended (F-0045). 8 is S/R by inference (F-0052); it was never moved, nor seen on the CHAIN screen.
+`U-ROUTE-001` Byte n names the block after block n. 1 to 7 are FX1 to FX4, NS1, NS2 and FV. 9 to 11 are where the path splits and joins: read while blocks were moved in one structure (F-0016), and one new order written in each of the five showed on the screen as intended (F-0045). 8 is S/R: with S/R MODE at SEND/RETURN it moved in CHAIN as S/R did on the screen, once, in PARALLEL1 (F-0078).
 
-- Set S/R MODE to SEND/RETURN, move S/R on the CHAIN screen, and read CHAIN after each step.
 - In PARALLEL1, PARALLEL2 and PARALLEL3, move one effect past the points where the path splits and joins, and read CHAIN after each step.
+- With S/R MODE at SEND/RETURN, move S/R into the shared part and to the other path, and do the same in the other structures.
 
 ### Which settings make the pedal send a request back?
 
-`U-PROTO-002` With both THRU settings off nothing came back; with USB IN THRU at USB OUT every request did (F-0030), and writes too (F-0032). With both at MIDI&USB there is one early record of it, never repeated (F-0030). MIDI OUT was not looked at. Through a USB MIDI router some readings then ended in double answers, for a reason that was not found (F-0034).
+`U-PROTO-002` With both THRU settings off nothing came back; with USB IN THRU at USB OUT every request did (F-0030), and writes too (F-0032). With both at MIDI&USB there is one early record of it, never repeated (F-0030). MIDI OUT was not looked at. Through a USB MIDI router some readings then ended in double answers, for a reason that was not found (F-0034). Over a wireless connection with a router requests came back with both THRU settings off, so the pedal is not the only thing that can do it (F-0079).
 
 - Connect the pedal directly, so that no other device can send the request back. Go through the choices of MIDI IN THRU and USB IN THRU one at a time, and note whether the request comes back. The two bytes from 10 00 60 04 say how they are set (F-0067).
 
@@ -67,7 +67,7 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### Does every place in the TARGET list control what the list says?
 
-`U-ADDR-002` TARGET is the place of a setting in the list of the guide (F-0027). The ranges that the pedal sets fit the whole of FX1 (F-0055), and 43 targets in FX1 showed the values that belong to them (F-0060), but others with equal ranges side by side could still be swapped. In the SYSTEM records only assignments 1, 5 and 6 were compared by name (F-0024).
+`U-ADDR-002` TARGET is the place of a setting in the list of the guide (F-0027). The ranges that the pedal sets fit the whole of FX1 (F-0055), and 43 targets in FX1 showed the values that belong to them (F-0060), but others with equal ranges side by side could still be swapped. In the SYSTEM records assignments 1, 2, 3, 5 and 6 were compared by name (F-0024, F-0076).
 
 - Choose a target on the pedal whose neighbour has the same range, read the four bytes, and look the number up.
 
@@ -77,12 +77,6 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 - Give a switch the target FX TYPE, turn that FX off, press the switch, and see whether the FX comes on.
 - Assign a setting, change the effect, press the switch, and see whether anything moves.
-
-### Are ASSIGN MODE and MODE in the same place in all eight assignments?
-
-`U-BYTE-002` Seen for assignments 1, 4, 7 and 8 (F-0026).
-
-- With PREF at MEMORY and the assignment off, change ASSIGN MODE and then MODE of assignments 2, 3, 5 and 6 on the pedal. Read the record after each step.
 
 ### What are bytes 17 to 19 of an assignment for?
 
@@ -97,18 +91,12 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 - Turn each to its lowest value on its own screen, and read it.
 - Turn the LEVEL of a DELAY of the type WARP to its highest value, and read it.
 
-### With which unit does the pedal show frequencies?
+### Do the other input sets and the other two sets of the global EQ read as the screen shows them?
 
-`U-ENC-007` The digits of ten frequency lists were compared; Hz, kHz and MHz may have been mixed up while they were written down (F-0060).
+`U-ENC-006` The settings from 10 00 00 04 to 10 00 00 0A, the first input set and SET1 of the global EQ do (F-0077). COLOR was read at three of its eleven values, and TYPE only at GUITAR.
 
-- Write down how the pedal shows one frequency below and one above 1 kHz, with the unit.
-
-### Do the other system settings read as the screen shows them?
-
-`U-ENC-006` OUT LEVEL, S/R MODE, EXP HOLD, FOOTSW, LOCK, COLOR, the input settings and the global EQ stand as the source has them. None was compared with the screen; of OUT LEVEL only the width is known (F-0036). COLOR has a name for one value, GREEN, and that 0 of GLOBAL EQ SELECT is OFF is a guess of the source.
-
-- Read the 31 bytes from 10 00 00 00, the 21 from 10 00 10 00, the one at 10 00 20 00 and the 8 from 10 00 30 00, and compare them with the menus.
-- Go through the choices of COLOR, and write down the name and the byte of each.
+- Set TYPE of an input set to BASS, and the GAIN of SET2 and SET10 to values of their own, and read the 21 bytes from 10 00 10 00.
+- Give each of the eight values of the global EQ SET2 and SET3 one of its own, and read the 8 bytes from 10 00 40 00 and from 10 00 50 00.
 
 ### What does byte 154 of CHORUS do?
 
@@ -213,5 +201,7 @@ What one person with one pedal cannot answer.
 - **Which settings does the pedal show for each type of the COMPRESSOR?** All types show ATTACK, SUSTAIN, LEVEL, TONE, RATIO and DIRECT; X-BASS has THRESHOLD in place of SUSTAIN (F-0068, `U-ENUM-001`).
 - **Does one byte choose the structure, or three?** The three-byte code. The single-byte reading stays recorded as contradicted (F-0015, F-0041, F-0052, `U-CON-001`).
 - **How many bytes does a setting of two half-bytes take?** The export takes the width from the number of nibbles. Where another field follows it starts two bytes later, also after the fields that were not read (F-0021, F-0023, F-0036, `U-ENC-002`).
+- **Are ASSIGN MODE and MODE in the same place in all eight assignments?** Yes: ASSIGN MODE at offset 1 and MODE at offset 4 (F-0026, F-0076, `U-BYTE-002`).
 - **What are the assignment presets MEMORY É and MEMORY Ç?** MEMORY ▼ and MEMORY ▲. The arrows were garbled in the source, whose spelling the data keeps (F-0026, F-0034, `U-ENUM-002`).
 - **Does the KEY screen say Db (Bbm) or C# (A#m)?** Db (Bbm), on its own screen as in an assignment. The data keeps the spelling of the source (F-0060, F-0075, `U-ENC-005`).
+- **With which unit does the pedal show frequencies?** Hz below 1 kHz and kHz from there, such as 800Hz and 4.00kHz, as the tables have it. Seen in the global EQ (F-0077, `U-ENC-007`).

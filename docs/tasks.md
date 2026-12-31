@@ -10,7 +10,7 @@ All of this was seen on **one pedal with firmware 1.02 0065**. The numbers in br
 - **Reading changes nothing.** Begin there.
 - **Writing is at your own risk.** This page says what worked, not that it is safe. The pedal does not confirm a write, so read back what you wrote (F-0032).
 - **Back up first.** Read a memory completely and keep it in a file before you write to it. A write to a stored memory or to a system setting counts at once, without WRITE on the pedal.
-- **A request may come back before its answer**, depending on the pedal's THRU settings (F-0030). An echo starts with the same bytes but has command `11`; the answer has `12`.
+- **A request may come back before its answer**, depending on the pedal's THRU settings (F-0030) or on what is between it and the computer (F-0079). An echo starts with the same bytes but has command `11`; the answer has `12`.
 
 ## Read
 

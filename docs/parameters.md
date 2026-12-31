@@ -88,10 +88,10 @@ Eight records of 22 bytes. Assignment 1 starts at `30 02 20 00`, the next ones `
 | Byte | Bytes | Setting | On the screen | Stored | Only with | Known |
 | --- | ---: | --- | --- | --- | --- | --- |
 | 0 | 1 | SW | OFF, ON | 0, 1 |  | compared (F-0039) |
-| 1 | 1 | ASSIGN MODE | 0 = PRESET; 1 = MANUAL | the number |  | compared (F-0026, F-0039) |
+| 1 | 1 | ASSIGN MODE | 0 = PRESET; 1 = MANUAL | the number |  | compared (F-0026, F-0039, F-0076) |
 | 2 | 1 | PRESET | 26 names, see below | the number |  | compared (F-0034, F-0054) |
 | 3 | 1 | SOURCE | 70 names, see below | the number |  | compared (F-0034, F-0039) |
-| 4 | 1 | MODE | 0 = TOGGLE; 1 = MOMENT | the number |  | compared (F-0026, F-0039, F-0054) |
+| 4 | 1 | MODE | 0 = TOGGLE; 1 = MOMENT | the number |  | compared (F-0026, F-0039, F-0054, F-0076) |
 | 5 | 1 | PREF? |  | part of TARGET |  | **wrong** (F-0025) |
 | 5 | 4 | TARGET | the setting it moves | its place in the TARGET list, 0 to 1379 |  | compared (F-0025, F-0027, F-0039, F-0055, F-0057, F-0061) |
 | 9 | 4 | MIN | as the target shows its value | as the target stores it |  | compared (F-0039, F-0056, F-0058, F-0060) |
@@ -112,15 +112,15 @@ For all memories. The pedal keeps a change at once.
 | --- | ---: | --- | --- | --- | --- |
 | 10 00 00 00 | 2 | MEM EXTENT MIN | U001 to P128 | 0 = U001, 127 = U128, 128 = P001 | compared (F-0014, F-0021, F-0064) |
 | 10 00 00 02 | 2 | MEM EXTENT MAX | U001 to P128 | 0 = U001, 127 = U128, 128 = P001, 255 = P128 | compared (F-0014, F-0021, F-0064, F-0069) |
-| 10 00 00 04 | 1 | FOOTSW setting (on/off) | OFF, ON | 0, 1 | source |
-| 10 00 00 05 | 1 | S/R MODE | 0 = STEREO I/O; 1 = SEND/RETURN | the number | source |
-| 10 00 00 06 | 1 | EXP HOLD | OFF, ON | 0, 1 | source |
-| 10 00 00 07 | 1 | LOCK | OFF, ON | 0, 1 | source |
-| 10 00 00 08 | 1 | COLOR |  | u8, GREEN = 3 | source |
-| 10 00 00 09 | 2 | OUT LEVEL | 1 to 200 | as shown | source (F-0036) |
-| 10 00 10 00 | 21 | INPUT SETTING SET1-10 |  | byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS) | source |
-| 10 00 20 00 | 1 | GLOBAL EQ SELECT |  | u8: 0 = OFF?, 1-3 = SET1-SET3 | source |
-| 10 00 30 00, 10 00 40 00, 10 00 50 00 | 8 | GLOBAL EQ SET1/2/3 |  | 8 bytes: LOW GAIN (+20 dB), HIGH GAIN (+20), MID FREQ (FREQ_20_12k5), MID Q (EQ_Q), MID GAIN (+20), LOW CUT (FLAT_FREQ_20_12k5), HIGH CUT (FREQ_20_12k5_FLAT), LEVEL (+20) | source |
+| 10 00 00 04 | 1 | FOOTSW setting (on/off) | ▼&▲ SW: OFF, MEM/MAN | 0, 1 | compared (F-0077) |
+| 10 00 00 05 | 1 | S/R MODE | 0 = STEREO I/O; 1 = SEND/RETURN | the number | compared (F-0077) |
+| 10 00 00 06 | 1 | EXP HOLD | OFF, ON | 0, 1 | compared (F-0077) |
+| 10 00 00 07 | 1 | LOCK | OFF, ON | 0, 1 | compared (F-0077) |
+| 10 00 00 08 | 1 | COLOR | 11 names, see below | the number | compared (F-0077) |
+| 10 00 00 09 | 2 | OUT LEVEL | 1 to 200 | as shown | compared (F-0036, F-0077) |
+| 10 00 10 00 | 21 | INPUT SETTING SET1-10 |  | byte 0 = INPUT SET (0 = SET1); bytes 1-10 = GAIN SET1-10 (10 = 0 dB, -10..+10); bytes 11-20 = TYPE SET1-10 (0 = GUITAR, 1 = BASS) | compared (F-0077) |
+| 10 00 20 00 | 1 | GLOBAL EQ SELECT |  | u8: 0 = OFF, 1-3 = SET1-SET3 | compared (F-0077) |
+| 10 00 30 00, 10 00 40 00, 10 00 50 00 | 8 | GLOBAL EQ SET1/2/3 |  | 8 bytes: LOW GAIN (+20 dB), HIGH GAIN (+20), MID FREQ (FREQ_20_12k5), MID Q (EQ_Q), MID GAIN (+20), LOW CUT (FLAT_FREQ_20_12k5), HIGH CUT (FREQ_20_12k5_FLAT), LEVEL (+20) | compared (F-0077) |
 | 10 00 60 00 | 1 | RX CH | 16 names, see below | the number | compared |
 | 10 00 60 01 | 1 | TX CH | 16 names, see below | the number | compared |
 | 10 00 60 02 | 1 | SYNC | 0 = AUTO; 1 = INTERNAL; 2 = MIDI (AUTO); 3 = USB (AUTO) | the number | inferred |
@@ -132,7 +132,9 @@ For all memories. The pedal keeps a change at once.
 | 10 00 60 08 | 1 | CTL1(3) CC |  | u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown | inferred |
 | 10 00 60 09 | 1 | CTL2(4) CC |  | u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown | inferred |
 | 10 00 60 0A | 1 | EXP CC |  | u8, 0 = OFF; the stored form of CC#1-31 and CC#64-95 is unknown | inferred |
-| 10 00 70 00 and 7 more, 00 10 00 apart | 23 | SYSTEM-ASSIGN 1-8 | eight assignments | PREF (0 MEMORY, 1 SYSTEM), then the 22 bytes of an [assignment](#assignments) | compared (F-0024) |
+| 10 00 70 00 and 7 more, 00 10 00 apart | 23 | SYSTEM-ASSIGN 1-8 | eight assignments | PREF (0 MEMORY, 1 SYSTEM), then the 22 bytes of an [assignment](#assignments) | compared (F-0024, F-0076) |
+
+**COLOR:** 0 FULL, 1 RED, 2 BLUE, 3 GREEN, 4 YELLOW, 5 ORANGE, 6 PINK, 7 PURPLE, 8 LIGHT BLUE, 9 CYAN, 10 WHITE
 
 **RX CH:** 0 CH1, 1 CH2, 2 CH3, 3 CH4, 4 CH5, 5 CH6, 6 CH7, 7 CH8, 8 CH9, 9 CH10, 10 CH11, 11 CH12, 12 CH13, 13 CH14, 14 CH15, 15 CH16
 

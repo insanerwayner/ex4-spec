@@ -5,7 +5,7 @@ How the pedal stores the order of its blocks and which of the five structures th
 - **The structure is three bytes in three places:** `02 00 00`, `01 50 03` and `01 60 00`, counted from the start of a preset. Together they matched the structure on the screen in all five cases (F-0015). ex4-editor first had `02 00 00` alone as the structure, which did not hold ([corrected readings](../findings/contradictions.md#structure)).
 - **CHAIN,** 16 bytes at `00 10 00`, is the order of the blocks. It works as a list in which each block names the next, with marks where the path divides and joins (F-0003, F-0016).
 - **NS1, NS2 and FV** also have a PLACE byte each. In nearly all stored presets it names the block just before them, with a few exceptions (F-0045, F-0018). In SERIAL1 the screen follows the PLACE bytes and not CHAIN (F-0045).
-- **Which number is which block:** 8 is send/return, inferred from 223 of 224 stored cases (F-0052). 9 to B are the points where the path splits and joins, most likely the divider, the border between the two paths, and the mixer. They were read while blocks were moved in SERIAL2 (F-0016, F-0017), and one new order written in each structure showed on the screen as intended (F-0045).
+- **Which number is which block:** 8 is send/return: it moved in CHAIN when S/R was moved on the screen (F-0078), and 223 of 224 stored cases fit (F-0052). 9 to B are the points where the path splits and joins, most likely the divider, the border between the two paths, and the mixer. They were read while blocks were moved in SERIAL2 (F-0016, F-0017), and one new order written in each structure showed on the screen as intended (F-0045).
 
 ## What each structure does
 
