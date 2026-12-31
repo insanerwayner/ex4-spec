@@ -2,7 +2,7 @@
 
 *Copy this file and fill it in. Leave a part empty when you do not know; that is better than a guess.*
 
-**Question:** what you wanted to know, with its number if it has one, such as U-ENC-005
+**Question:** what you wanted to know, with its number if it has one, such as U-ENC-004
 
 **Pedal and firmware:** EX-4, version as the pedal shows it
 

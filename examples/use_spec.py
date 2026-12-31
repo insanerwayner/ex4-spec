@@ -14,6 +14,8 @@ from pathlib import Path
 EXPORT = Path(__file__).resolve().parents[1] / "canonical" / "ex4-spec.json"
 KNOWN = {"source_only": "from the source, not compared with a pedal here", "contradicted": "wrong", "inferred": "follows from other evidence",
          **dict.fromkeys(("observed", "correlated", "supported"), "compared with a pedal, often at one or two values")}
+PAIRS = {"memory:MIXER A/B BALANCE": lambda n: (min(100, 2 * (100 - n)), min(100, 2 * n)),    # shown as two numbers, F-0022 and F-0023
+         "memory:MIXER SPREAD": lambda n: (max(0, 100 - n), max(0, n - 100))}
 CURRENT, SYSTEM = "30 00 00 00", "10 00 00 00"      # the current sound, and the settings of the whole pedal
 
 
@@ -68,7 +70,9 @@ def names(spec: dict, setting: dict) -> dict[int, str]:
     if "value_tables." in encoding["name"]:
         listed = tables[encoding["name"].split("value_tables.")[1]]["values"]
     pairs = listed.items() if isinstance(listed, dict) else enumerate(listed)
-    return {int(k): str(v) for k, v in [*pairs, *(encoding["special_values"] or {}).items()]}
+    shown = [entry["values"] for entry in spec["assignments"]["assignments"]["target_list"]["panel_values"]["entries"]
+             if entry["definition_ref"] == setting["id"] and entry.get("differs")]      # where the pedal has another name than the source
+    return {int(k): str(v) for k, v in [*pairs, *(encoding["special_values"] or {}).items(), *(pair for values in shown for pair in values.items())]}
 
 
 def meaning(spec: dict, setting: dict, data: bytes) -> str:
@@ -90,6 +94,8 @@ def meaning(spec: dict, setting: dict, data: bytes) -> str:
     (low, high), (first, last) = encoding["raw_range"], encoding["display_range"]
     if not low <= stored <= high:
         return f"{stored}, outside the known range"
+    if setting["id"] in PAIRS:
+        return "{}:{}".format(*PAIRS[setting["id"]](stored))
     return f"{first + (stored - low) * (last - first) / (high - low):g}"
 
 

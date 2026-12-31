@@ -20520,6 +20520,11 @@
           "field": "memory.MASTER KEY.stored_panel",
           "finding": "F-0039",
           "scope": "panel showed Eb (Cm); one pedal"
+        },
+        {
+          "field": "memory.master_key.screen",
+          "finding": "F-0075",
+          "scope": "one step above C (Am) its own screen showed Db (Bbm), the source has C# (A#m); no byte read; one pedal"
         }
       ],
       "family": "",
@@ -20530,7 +20535,7 @@
         "basis": "evidence",
         "status": "correlated",
         "superseded_by": null,
-        "uncertainty": null
+        "uncertainty": "The names are the source's. For 1 the pedal shows Db (Bbm), in an assignment (F-0060) and on its own screen (F-0075); see assignments.target_list.panel_values."
       },
       "source_claim": {
         "origin": "hungryjos/ex4-editor 804ca6c",
@@ -20779,6 +20784,11 @@
           "field": "memory.mixer_ab_balance.display",
           "finding": "F-0022",
           "scope": "eight panel/read pairs at stored 0, 25, 26, 49, 50, 51, 76, 100; display fits min(100, 2*(100-value)) : min(100, 2*value); four pairs predicted before the read"
+        },
+        {
+          "field": "memory.mixer_ab_balance.centre",
+          "finding": "F-0075",
+          "scope": "100:100 in the middle; no byte read; one pedal"
         }
       ],
       "family": "",
@@ -20929,6 +20939,11 @@
           "field": "memory.mixer_spread.nibble_order",
           "finding": "F-0023",
           "scope": "stored 0, 100, 189, 200 against panel 100:0, 0:0, 0:89, 0:100; left of centre observed only at the far end"
+        },
+        {
+          "field": "memory.mixer_spread.centre",
+          "finding": "F-0075",
+          "scope": "0:0 in the middle; no byte read; one pedal"
         }
       ],
       "family": "",
@@ -32061,6 +32076,51 @@
         "scope": "01 to 02 in a stored memory, shown after FX2; CHAIN written before it stayed; one pedal",
         "semantic_confidence": "correlated",
         "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MASTER KEY",
+        "field": "memory.master_key.screen",
+        "finding": "F-0075",
+        "front_panel_observation": "observed",
+        "host_read": "not_tested",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "one step above C (Am) its own screen showed Db (Bbm), the source has C# (A#m); no byte read; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER A/B BALANCE",
+        "field": "memory.mixer_ab_balance.centre",
+        "finding": "F-0075",
+        "front_panel_observation": "observed",
+        "host_read": "not_tested",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "100:100 in the middle; no byte read; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
+      },
+      {
+        "audio_verification": "not_tested",
+        "definition_ref": "memory:MIXER SPREAD",
+        "field": "memory.mixer_spread.centre",
+        "finding": "F-0075",
+        "front_panel_observation": "observed",
+        "host_read": "not_tested",
+        "host_temporary_write": "not_tested",
+        "independent_replication": "not_tested",
+        "persistent_write": "not_tested",
+        "restoration": "not_tested",
+        "scope": "0:0 in the middle; no byte read; one pedal",
+        "semantic_confidence": "correlated",
+        "source_status": "confirmed"
       }
     ],
     "kind": "evidence-overlay",
@@ -34155,6 +34215,15 @@
         }
       },
       {
+        "answered_later": [
+          {
+            "answer": "It does for Db (Bbm), the one the source names differently",
+            "answered_by": [
+              "F-0075"
+            ],
+            "question": "whether MASTER KEY's own screen uses the same names"
+          }
+        ],
         "attribution": "EX-4 verification workbench (independent client of this specification)",
         "classification": "observed",
         "firmware": "1.02 0065",
@@ -34166,7 +34235,6 @@
           "F-0056"
         ],
         "remaining_unknowns": [
-          "whether MASTER KEY's own screen uses the same names",
           "the names of AC RESO TYPE on the panel",
           "the units of the frequency lists"
         ],
@@ -34614,6 +34682,35 @@
           "read_behavior": "observed",
           "restoration": "unknown",
           "temporary_write": "observed"
+        }
+      },
+      {
+        "attribution": "The operator",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0075",
+        "limitations": "Screen only. That KEY one step above C is stored as 1 rests on F-0060 and on the order of the list. The operator had been told both possible answers for BALANCE and KEY, and the expected one for SPREAD, before looking",
+        "method": "The operator set each on its own screen and wrote down what it showed: MASTER KEY one step up from C (Am), and MIXER A/B BALANCE and MIXER SPREAD in the middle. No byte was read",
+        "related": [
+          "F-0022",
+          "F-0023",
+          "F-0060"
+        ],
+        "remaining_unknowns": [
+          "the other names on MASTER KEY's own screen"
+        ],
+        "scope": "One pedal, 2026-12-31. MASTER KEY: Db (Bbm), the name that an assignment to it showed (F-0060), where the source has C# (A#m). A/B BALANCE: 100:100, as in F-0022, where the source text gives 50:50. SPREAD: 0:0, as in F-0023",
+        "title": "MASTER KEY's own screen says Db (Bbm) for the key above C; A/B BALANCE shows 100:100 and SPREAD 0:0 in the middle",
+        "verification": {
+          "address": "unknown",
+          "audio_behavior": "unknown",
+          "display_correlation": "observed",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "unknown",
+          "restoration": "unknown",
+          "temporary_write": "unknown"
         }
       }
     ],
@@ -35388,6 +35485,27 @@
           "unknowns": [
             "U-ALG-001"
           ]
+        },
+        {
+          "answered_in_revision": "2026-12-31.4",
+          "client": "The operator",
+          "definition_refs": [
+            "memory:MASTER KEY",
+            "memory:MIXER A/B BALANCE",
+            "memory:MIXER SPREAD"
+          ],
+          "disposition": "accepted",
+          "findings": [
+            "F-0075"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0075. Prose, because nothing was read over MIDI.",
+          "received": "2026-12-31",
+          "submission_id": "2026-12-31-three-screens",
+          "unknowns": [
+            "U-ENC-003",
+            "U-ENC-005"
+          ]
         }
       ],
       "kind": "intake-ledger",
@@ -35579,6 +35697,7 @@
             "kind": "list",
             "values": "self"
           },
+          "uncertainty": "The names are the source's. For 1 the pedal shows Db (Bbm), in an assignment (F-0060) and on its own screen (F-0075); see assignments.target_list.panel_values.",
           "values": [
             "C (Am)",
             "C# (A#m)",
@@ -36306,7 +36425,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-31.3",
+  "revision": "2026-12-31.4",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",

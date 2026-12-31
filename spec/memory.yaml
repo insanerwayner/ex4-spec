@@ -59,6 +59,7 @@
           "B (G#m)"
         ],
         "source_status": "confirmed",
+        "uncertainty": "The names are the source's. For 1 the pedal shows Db (Bbm), in an assignment (F-0060) and on its own screen (F-0075); see assignments.target_list.panel_values.",
         "ui": {
           "kind": "list",
           "values": "self"

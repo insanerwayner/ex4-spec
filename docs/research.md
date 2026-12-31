@@ -47,7 +47,7 @@ Which of the two bytes at `10 00 60 04` is MIDI IN THRU, and which is USB IN THR
 
 That became [F-0067](../findings/index.yaml), and the question was settled. The whole method is: expect, read, change one thing, read, change back, read. If your expectation was wrong, that is a result too, and often the better one.
 
-**Now you.** These are as short, and still open: what the KEY screen calls the key above C (`U-ENC-005`), how far down DRIVE goes on its own screen (`U-ENC-004`), and whether ASSIGN MODE sits in the same place in assignments 2, 3, 5 and 6 (`U-BYTE-002`). The steps are in the [open questions](../research/open-questions.md).
+**Now you.** These are as short, and still open: what the pedal calls each choice of COLOR (`U-ENC-006`), how far down DRIVE goes on its own screen (`U-ENC-004`), and whether ASSIGN MODE sits in the same place in assignments 2, 3, 5 and 6 (`U-BYTE-002`). The steps are in the [open questions](../research/open-questions.md).
 
 To find where an unknown setting lives, watch a whole block instead, such as the 13 bytes from `30 02 00 00` or the 11 from `10 00 60 00`. [memory-layout.md](memory-layout.md) lists the blocks. Do not read across a gap between two blocks.
 

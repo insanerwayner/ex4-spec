@@ -355,6 +355,8 @@ class OfflineSpecTests(unittest.TestCase):
         for words, data, meant in (("memory master bpm", "07 08", "120"), ("effect tremolo rate", "6D", "1/4"), ("effect tremolo depth", "32", "50"),
                                    ("effect tremolo depth", "7F", "127, outside the known range"), ("effect reverb type", "01", "HALL M"),
                                    ("effect ac reso tone", "28", "-10"), ("effect reverb time", "19", "2.5"), ("effect limiter ratio", "00", "1:1"),
+                                   ("memory master key", "01", "Db (Bbm)"), ("memory mixer a/b balance", "19", "100:50"), ("memory mixer a/b balance", "32", "100:100"),
+                                   ("memory mixer a/b balance", "4C", "48:100"), ("memory mixer spread", "06 04", "0:0"), ("memory mixer spread", "0B 0D", "0:89"),
                                    ("effect od/ds solo sw", "01", "ON"), ("memory name", "41 42" + " 20" * 14, "AB")):
             with self.subTest(words):
                 setting, = use.find(spec, words)

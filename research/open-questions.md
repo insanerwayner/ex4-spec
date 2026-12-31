@@ -60,7 +60,7 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### What does the screen show for A/B BALANCE and SPREAD between the values that were compared?
 
-`U-ENC-003` BALANCE was compared at 0, 25, 26, 49, 50, 51, 76 and 100 and fits A = min(100, 2 × (100 - value)), B = min(100, 2 × value) (F-0022). SPREAD was compared at 0, 100, 189 and 200 (F-0023). Upstream marks both confirmed and still describes BALANCE as (100 - value):value.
+`U-ENC-003` BALANCE was compared at 0, 25, 26, 49, 50, 51, 76 and 100 and fits A = min(100, 2 × (100 - value)), B = min(100, 2 × value) (F-0022). SPREAD was compared at 0, 100, 189 and 200 (F-0023). The middle of both was seen again on 2026-12-31 (F-0075). Upstream marks both confirmed and still describes BALANCE as (100 - value):value.
 
 - Set BALANCE to a few other values on the pedal, and read the byte for each.
 - Do the same with SPREAD below the middle.
@@ -97,12 +97,11 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 - Turn each to its lowest value on its own screen, and read it.
 - Turn the LEVEL of a DELAY of the type WARP to its highest value, and read it.
 
-### Does the KEY screen say Db (Bbm) or C# (A#m)?
+### With which unit does the pedal show frequencies?
 
-`U-ENC-005` An assignment to KEY showed Db (Bbm) for the value 1 (F-0060). The source has C# (A#m), and upstream marks its list confirmed. The unit shown with frequencies is not recorded either.
+`U-ENC-007` The digits of ten frequency lists were compared; Hz, kHz and MHz may have been mixed up while they were written down (F-0060).
 
-- Set KEY to the one above C on the pedal, write down the name, and read the byte.
-- Write down how the pedal shows one frequency below and one above 1 kHz.
+- Write down how the pedal shows one frequency below and one above 1 kHz, with the unit.
 
 ### Do the other system settings read as the screen shows them?
 
@@ -215,3 +214,4 @@ What one person with one pedal cannot answer.
 - **Does one byte choose the structure, or three?** The three-byte code. The single-byte reading stays recorded as contradicted (F-0015, F-0041, F-0052, `U-CON-001`).
 - **How many bytes does a setting of two half-bytes take?** The export takes the width from the number of nibbles. Where another field follows it starts two bytes later, also after the fields that were not read (F-0021, F-0023, F-0036, `U-ENC-002`).
 - **What are the assignment presets MEMORY É and MEMORY Ç?** MEMORY ▼ and MEMORY ▲. The arrows were garbled in the source, whose spelling the data keeps (F-0026, F-0034, `U-ENUM-002`).
+- **Does the KEY screen say Db (Bbm) or C# (A#m)?** Db (Bbm), on its own screen as in an assignment. The data keeps the spelling of the source (F-0060, F-0075, `U-ENC-005`).

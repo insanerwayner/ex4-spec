@@ -15,6 +15,8 @@ KNOWN = {"observed": "compared", "correlated": "compared", "supported": "compare
 TEXT = {"memory:name": ("16 characters", "ASCII, spaces at the end"), "memory:CHAIN": ("the order of the blocks", "[routing](routing.md)"),
         "memory:STRUCTURE": ("", "first byte of the [layout code](routing.md), not a choice of five"), "memory:ROUTING DIVIDER CODE": ("", "second byte of the [layout code](routing.md)"),
         "memory:MIXER MODE": ("", "third byte of the [layout code](routing.md)"),
+        "memory:MIXER A/B BALANCE": ("100:0 to 0:100", "0 to 100, 50 = 100:100; below that A stays at 100 and B is twice the number, above it B stays at 100"),
+        "memory:MIXER SPREAD": ("100:0 to 0:100", "0 to 200, 100 = 0:0; between 0 and 100 not compared"),
         "assignment:TARGET": ("the setting it moves", "its place in the TARGET list, 0 to 1379"), "assignment:PREF?": ("", "part of TARGET"),
         "assignment:MIN": ("as the target shows its value", "as the target stores it"), "assignment:MAX": ("as the target shows its value", "as the target stores it"),
         "system:MEM EXTENT MIN": ("U001 to P128", "0 = U001, 127 = U128, 128 = P001"), "system:MEM EXTENT MAX": ("U001 to P128", "0 = U001, 127 = U128, 128 = P001, 255 = P128"),

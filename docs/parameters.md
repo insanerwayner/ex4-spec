@@ -34,8 +34,8 @@ The effect blocks are under [Effects](#effects).
 | 30 01 60 00 | 1 | MIXER MODE |  | third byte of the [layout code](routing.md) | source (F-0015) |
 | 30 01 60 01 | 1 | MIXER A LEVEL | 0 to 100 | as shown | source (F-0033) |
 | 30 01 60 02 | 1 | MIXER B LEVEL | 0 to 100 | as shown | source (F-0033) |
-| 30 01 60 03 | 1 | MIXER A/B BALANCE | 0 to 100 | as shown | compared (F-0022) |
-| 30 01 60 04 | 2 | MIXER SPREAD | 0 to 200 | as shown | compared (F-0023) |
+| 30 01 60 03 | 1 | MIXER A/B BALANCE | 100:0 to 0:100 | 0 to 100, 50 = 100:100; below that A stays at 100 and B is twice the number, above it B stays at 100 | compared (F-0022, F-0075) |
+| 30 01 60 04 | 2 | MIXER SPREAD | 100:0 to 0:100 | 0 to 200, 100 = 0:0; between 0 and 100 not compared | compared (F-0023, F-0075) |
 | 30 01 70 00 | 1 | S/R SW | OFF, ON | 0, 1 | source |
 | 30 01 70 01 | 1 | S/R MODE | 0 = NORMAL; 1 = DIRECT MIX | the number | source |
 | 30 01 70 02 | 2 | S/R SEND LEVEL | 0 to 200 | as shown | source (F-0033, F-0038) |
@@ -48,7 +48,7 @@ The effect blocks are under [Effects](#effects).
 | 30 02 00 03 | 1 | FV PLACE | 10 names, see below | the number | compared (F-0018) |
 | 30 02 00 04 | 2 | MASTER MEM LEVEL | 1 to 200 | as shown | compared (F-0033, F-0039) |
 | 30 02 00 06 | 2 | MASTER BPM | 40 to 250 | as shown | compared (F-0010, F-0023, F-0039) |
-| 30 02 00 08 | 1 | MASTER KEY | 12 names, see below | the number | compared (F-0033, F-0039) |
+| 30 02 00 08 | 1 | MASTER KEY | 12 names, see below | the number | compared (F-0033, F-0039, F-0075) |
 | 30 02 00 09 | 1 | MASTER CARRYOVER | OFF, ON | 0, 1 | source (F-0033) |
 | 30 02 00 0A | 1 | MASTER TEMPO HOLD | OFF, ON | 0, 1 | source (F-0033) |
 | 30 02 00 0B | 1 | MASTER SEAM LEVEL | 0 to 100 | as shown | compared (F-0033, F-0039) |
