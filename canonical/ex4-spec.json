@@ -32454,6 +32454,13 @@
               "F-0061"
             ],
             "question": "all other fields and enabled type changes"
+          },
+          {
+            "answer": "Accepted once, from DELAY to TREMOLO in FX2",
+            "answered_by": [
+              "F-0074"
+            ],
+            "question": "a type change written by a host in an FX that is on"
           }
         ],
         "attribution": "AEX4 independent",
@@ -32466,9 +32473,7 @@
           "F-0009",
           "F-0020"
         ],
-        "remaining_unknowns": [
-          "a type change written by a host in an FX that is on"
-        ],
+        "remaining_unknowns": [],
         "scope": "Specific FX2, FX3, and disabled FX1 cases",
         "title": "Temporary FX switch, one PLATE level, and one type change were verified",
         "verification": {
@@ -33928,6 +33933,13 @@
               "F-0061"
             ],
             "question": "whether the type change alone alters the parameter block"
+          },
+          {
+            "answer": "Accepted once, from DELAY to TREMOLO in FX2",
+            "answered_by": [
+              "F-0074"
+            ],
+            "question": "a host write of the type of an enabled effect"
           }
         ],
         "attribution": "AEX4 (independent client of this specification)",
@@ -33942,7 +33954,6 @@
           "F-0039"
         ],
         "remaining_unknowns": [
-          "a host write of the type of an enabled effect",
           "other effects and slots",
           "the same for a host write"
         ],
@@ -34572,6 +34583,37 @@
           "read_behavior": "replicated",
           "restoration": "unknown",
           "temporary_write": "unknown"
+        }
+      },
+      {
+        "attribution": "AEX4 (journal of one sending)",
+        "classification": "observed",
+        "firmware": "1.02 0065",
+        "id": "F-0074",
+        "limitations": "One change of type in an FX that was on, one way. The settings were not read between the write of the type and that of the first 243 bytes, so only for the 112 bytes after them is it shown that the type alone changes nothing. What the screen showed and how it sounded was not recorded. This grants no write authority",
+        "method": "The host read the whole temporary sound, wrote only the blocks that differ, each once, and read each one back before the next. Then it read the whole temporary sound again and compared it with what it meant to send",
+        "related": [
+          "F-0009",
+          "F-0011",
+          "F-0053",
+          "F-0061"
+        ],
+        "remaining_unknowns": [
+          "what is heard at the moment of the change",
+          "other effects, and FX1, FX3 and FX4 while they are on"
+        ],
+        "scope": "One pedal, through a USB MIDI router, 2026-12-28 03:04 UTC, seven blocks. The two bytes of FX2 at 30 00 40 00 went from 01 2C (on, DELAY) to 01 1F (on, TREMOLO). After that the first 243 bytes of the settings of FX2 were written, in which only RISE TIME of TREMOLO differed, from 39 to 0. In the same sending FX4, which was off, went from VIBRATO to REVERB. Every block read back as sent, and at the end all 30 blocks were as intended. The second part of the settings of FX2, 112 bytes with most settings of DELAY, was not written and had not changed",
+        "title": "A host changed the type of an effect in an FX that was on, in the temporary sound",
+        "verification": {
+          "address": "observed",
+          "audio_behavior": "unknown",
+          "display_correlation": "unknown",
+          "encoding": "unknown",
+          "numeric_boundaries": "unknown",
+          "persistent_write": "unknown",
+          "read_behavior": "observed",
+          "restoration": "unknown",
+          "temporary_write": "observed"
         }
       }
     ],
@@ -35329,6 +35371,22 @@
           "submission_id": "2026-12-30-memories-above-u008",
           "unknowns": [
             "U-PERSIST-001"
+          ]
+        },
+        {
+          "answered_in_revision": "2026-12-31.3",
+          "client": "AEX4",
+          "definition_refs": [],
+          "disposition": "accepted",
+          "findings": [
+            "F-0074"
+          ],
+          "origin": "handoff",
+          "reason": "Recorded as F-0074 from the journal of one sending to the temporary sound, found while the open questions were compared with the records. Prose, because the write was of whole blocks and not of single fields.",
+          "received": "2026-12-31",
+          "submission_id": "2026-12-31-type-of-an-fx-that-is-on",
+          "unknowns": [
+            "U-ALG-001"
           ]
         }
       ],
@@ -36248,7 +36306,7 @@
       "validation": "Reject unexpected device/model/command/address/length/checksum; stop on ambiguity"
     }
   },
-  "revision": "2026-12-31.2",
+  "revision": "2026-12-31.3",
   "routing": {
     "chain": {
       "interpretation_status": "inferred",
@@ -36256,12 +36314,12 @@
       "node_uncertainty": {
         "10": {
           "candidate": "branch boundary",
-          "scope": "recorded U005 arrangements only",
+          "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)",
           "status": "supported"
         },
         "11": {
           "candidate": "MIX",
-          "scope": "recorded U005 arrangements only",
+          "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)",
           "status": "supported"
         },
         "8": {
@@ -36272,7 +36330,7 @@
         },
         "9": {
           "candidate": "DIV",
-          "scope": "recorded U005 arrangements only",
+          "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)",
           "status": "supported"
         }
       },
@@ -36297,9 +36355,10 @@
         "F-0016",
         "F-0017",
         "F-0018",
+        "F-0045",
         "F-0052"
       ],
-      "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
+      "source_status": "observed on U005, and with one new order in each structure (F-0045); node 8 inferred from stored presets (F-0052); general placement rules remain uncertain"
     },
     "complete_sets": {
       "exceptions": "01 50 00 to 02 are 00 00 01 in six SERIAL1 memories and 01 00 00 in one PARALLEL1 memory of each backup.",

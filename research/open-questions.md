@@ -23,7 +23,7 @@ You need the pedal, its screen and [read.py](../examples/read.py). The computer 
 
 ### Does the pedal hide the settings that the guide limits to one type, voice or mode?
 
-`U-ALG-001` It does for the COMPRESSOR (F-0068). The other conditions of the guide are recorded (F-0051) and not compared with the pedal. An assignment that changes the effect leaves all settings in place (F-0061). A host changed the type of an effect in an FX that was off (F-0053); for one that is on there is no finding yet.
+`U-ALG-001` It does for the COMPRESSOR (F-0068). The other conditions of the guide are recorded (F-0051) and not compared with the pedal. An assignment that changes the effect leaves all settings in place (F-0061). A host changed the type in an FX that was off (F-0053), and once in one that was on (F-0074).
 
 - For PITCH SHIFT, HARMONIST, FEEDBACKER and HUMANIZER, change the voice or mode on the pedal and write down which settings appear and disappear.
 

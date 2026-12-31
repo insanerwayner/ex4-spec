@@ -81,19 +81,20 @@
       "10": "BRANCH-BOUNDARY",
       "11": "MIX"
     },
-    "source_status": "observed on U005; node 8 inferred from stored presets (F-0052); general placement rules remain uncertain",
+    "source_status": "observed on U005, and with one new order in each structure (F-0045); node 8 inferred from stored presets (F-0052); general placement rules remain uncertain",
     "interpretation_status": "inferred",
     "node_uncertainty": {
       "8": {"candidate": "S/R", "status": "supported", "scope": "F-0052: in 223 of 224 stored cases a utility that directly follows this node has PLACE = SEND/RETURN; not shown on the CHAIN screen in the recorded walk", "unknown_ref": "U-ROUTE-001"},
-      "9": {"candidate": "DIV", "status": "supported", "scope": "recorded U005 arrangements only"},
-      "10": {"candidate": "branch boundary", "status": "supported", "scope": "recorded U005 arrangements only"},
-      "11": {"candidate": "MIX", "status": "supported", "scope": "recorded U005 arrangements only"}
+      "9": {"candidate": "DIV", "status": "supported", "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)"},
+      "10": {"candidate": "branch boundary", "status": "supported", "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)"},
+      "11": {"candidate": "MIX", "status": "supported", "scope": "U005 arrangements read while blocks were moved (F-0016, F-0017), and one new order written in each of the four structures with two paths, which the screen showed as intended (F-0045)"}
     },
     "related_findings": [
       "F-0003",
       "F-0016",
       "F-0017",
       "F-0018",
+      "F-0045",
       "F-0052"
     ]
   },

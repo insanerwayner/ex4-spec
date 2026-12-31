@@ -64,7 +64,7 @@ F0 41 10 01 06 14 12 30 02 00 06 07 08 39 F7
 
 The pedal uses it at once (F-0053). Nothing is saved, and loading any memory discards it. Wait a moment, 100 ms worked, then read the setting back.
 
-- **Another effect:** write its code to the type byte of the FX. The settings of every effect have their own place in the block, so they are kept (F-0009, F-0061).
+- **Another effect:** write its code to the type byte of the FX. The settings of every effect have their own place in the block, so they are kept (F-0009, F-0061). It also worked in an FX that was on (F-0074).
 - **Assignments:** a new PRESET also sets MODE, TARGET, MIN and MAX (F-0054). A new TARGET sets MIN and MAX to a range of its own (F-0055), so write TARGET first and the range after it.
 
 ## Load a memory
