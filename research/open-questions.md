@@ -116,7 +116,7 @@ The computer writes to the current sound. Loading a memory undoes it.
 
 ### By which rule do NS1, NS2 and FV get their place, and does the current sound change its order when PLACE is written?
 
-`U-REL-001` PLACE names the block before them in nearly all stored presets (F-0045), with exceptions (F-0005, F-0018). In SERIAL1 the screen follows PLACE and not CHAIN (F-0045); which of them the sound follows is unknown. Upstream says since 102a7e0 that the pedal makes an order of its own when a PLACE byte is written, and that OUTPUT is the very end. In a stored memory it did not: CHAIN stayed as written (F-0070).
+`U-REL-001` PLACE names the block before them in nearly all stored presets (F-0045), with exceptions (F-0005, F-0018). In SERIAL1 the screen follows PLACE and not CHAIN (F-0045); which of them the sound follows is unknown. Upstream says since 102a7e0 that the pedal makes an order of its own when a PLACE byte is written, and that OUTPUT is the very end. In the current sound ex4-editor therefore sends all of CHAIN after it. In a stored memory it did not: CHAIN stayed as written (F-0070).
 
 - Without writing: move NS1 step by step on the pedal, and read CHAIN and the three PLACE bytes after each step.
 - Write one PLACE byte in the current sound, and read CHAIN again.
@@ -138,11 +138,11 @@ Back up first, and use a memory or setting you can put back. See [common tasks](
 - With an extent of U001 to U005, load U010 with a Program Change and see where the switches go from there.
 - Read the extent that the pedal has when its last memory is a preset memory other than P001 and P128.
 
-### Which writes does the pedal accept that nobody has tried?
+### Which writes does the pedal accept that were not tried here?
 
-`U-WRITE-001` Tried: stored memories (F-0038, F-0050, F-0073), complete routing (F-0041, F-0045), SYSTEM ASSIGN records (F-0046), the memory number and the select command (F-0062), and the memory extent (F-0064). Of the system settings, only the extent was looked at again after switching off (F-0069).
+`U-WRITE-001` Tried: stored memories (F-0038, F-0050, F-0073), complete routing (F-0041, F-0045), SYSTEM ASSIGN records (F-0046), the memory number and the select command (F-0062), and the memory extent (F-0064). Of the system settings, only the extent was looked at again after switching off (F-0069). ex4-editor (b99cc74) also writes S/R MODE, EXP HOLD, LOCK, COLOR, OUT LEVEL, the input settings and the global EQ, one setting in a message, and reads each back; its author notes that S/R MODE worked and showed at once. That is their claim, not repeated here.
 
-- Every other system setting, GEAR SUITE and the program map are untried. Begin with a system setting you can see on the screen and set back by hand, and read it first.
+- Repeat what ex4-editor does with one system setting that you can see on the screen and set back by hand, such as COLOR: read it, write another value, look, read, and put it back. GEAR SUITE and the program map are untried as far as we know.
 - After a write to a SYSTEM ASSIGN record, switch the pedal off and on, and read the record again.
 
 ### What does a memory send when only part of its Memory MIDI is set?

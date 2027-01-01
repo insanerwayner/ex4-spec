@@ -129,5 +129,6 @@ The pedal uses it at once. Never let the first be above the last, not even betwe
 ## What not to do
 
 - **Do not send a bulk dump back to the pedal.** Loading one is not understood ([bulk.md](bulk.md)).
-- **Do not write to `40` to `43`** (GEAR SUITE), or to system settings other than the memory extent and the eight assignments. Nobody has tried it.
+- **Do not write to `40` to `43`** (GEAR SUITE). We know of nobody who has tried it.
+- **Take care with the other system settings.** Only the memory extent and the eight assignments were written here. HungryJos's [ex4-editor](https://github.com/hungryjos/ex4-editor) also writes S/R MODE, EXP HOLD, LOCK, COLOR, OUT LEVEL, the input settings and the global EQ: one setting in a message, then it reads it back. Its author notes that S/R MODE works and shows on the pedal at once. That was their test, not ours. Such a write counts for all memories, OUT LEVEL can make it loud, and before S/R MODE that editor asks you to unplug INPUT R and OUTPUT R, because of feedback.
 - **Do not repeat a write because no answer came.** The pedal never confirms one.
